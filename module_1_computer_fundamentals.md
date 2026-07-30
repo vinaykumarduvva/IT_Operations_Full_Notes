@@ -4,6 +4,14 @@ This document provides an exhaustive, progressive learning path covering the fou
 
 ---
 
+## What is computer?
+Computer is an <b>electronic</b> machine that takes <b>data</b> as input, processes it using <b>set instructions</b>, and gives back a useful result as output. It works using two main parts: 
+
+### Hardware (the physical pieces you can touch) 
+
+### Software (the programs that tell the machine what to do).
+
+
 ## 1. Monitor (Display)
 
 ### Precise Topic Nomenclature
