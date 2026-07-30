@@ -508,3 +508,4 @@ A data storage device that includes flash memory with an integrated Universal Se
 ### Critical Analysis
 **Merits:** Incredibly portable; plug-and-play universal compatibility.
 **Limitations:** Easy to lose; significant security risk if unencrypted (can be easily stolen or used to introduce malware).
+
