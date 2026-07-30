@@ -365,6 +365,8 @@ A small digital video camera connected to a computer, designed to capture live v
 ### Formal Definition
 An acoustic-to-electric transducer or sensor that converts sound waves in the air into electrical signals, which the computer's sound card then digitizes.
 
+<img src="./images/microphone.jpg" alt="Microphone" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+
 ### Functional Utilities
 - **Audio Capture:** Recording voice memos, podcasts, or enabling live communication.
 
@@ -389,6 +391,8 @@ An acoustic-to-electric transducer or sensor that converts sound waves in the ai
 ### Formal Definition
 A peripheral machine that makes a persistent representation of graphics or text, usually on paper. The most common modern types are inkjet and laser printers.
 
+<img src="./images/printer.jpg" alt="Printer" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+
 ### Functional Utilities
 - **Physical Output:** Converting digital documents into physical "hard copies".
 
@@ -412,6 +416,8 @@ A peripheral machine that makes a persistent representation of graphics or text,
 ### Formal Definition
 A device that optically scans images, printed text, handwriting, or objects and converts them to a digital two-dimensional image.
 
+<img src="./images/scanner.jpg" alt="Scanner" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+
 ### Functional Utilities
 - **Digitization:** Converting physical media into digital files (PDFs, JPEGs).
 
@@ -434,6 +440,8 @@ A device that optically scans images, printed text, handwriting, or objects and 
 
 ### Formal Definition
 A networking device that forwards data packets between computer networks. Routers perform the traffic directing functions on the Internet by reading the destination IP address in a packet and determining the best path.
+
+<img src="./images/router.jpg" alt="Router" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Packet Routing:** Moving data between different networks (e.g., your home LAN and the ISP's WAN).
@@ -459,6 +467,8 @@ A networking device that forwards data packets between computer networks. Router
 ### Formal Definition
 A hardware device that converts data from a digital format, intended for communication directly between devices with specialized wiring, into a format suitable for a transmission medium such as telephone lines or radio (modulation), and vice versa (demodulation).
 
+<img src="./images/modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+
 ### Functional Utilities
 - **Signal Conversion:** Translating the digital 1s and 0s of your computer into analog signals (like DOCSIS for cable or fiber optic light pulses) required by your Internet Service Provider.
 
@@ -481,6 +491,8 @@ A hardware device that converts data from a digital format, intended for communi
 
 ### Formal Definition
 A data storage device that includes flash memory with an integrated Universal Serial Bus (USB) interface. It is typically removable, rewritable, and much smaller than an optical disc.
+
+<img src="./images/usb_flash_drive.jpg" alt="USB Flash Drive" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Portable Storage:** Easy transfer of files between disconnected or "air-gapped" computers.
