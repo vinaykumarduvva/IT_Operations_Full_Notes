@@ -461,10 +461,11 @@ A networking device that forwards data packets between computer networks. Router
 ### Precise Topic Nomenclature
 **Modem**: Modulator-Demodulator.
 
+<img src="./images/modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+
 ### Formal Definition
 A hardware device that converts data from a digital format, intended for communication directly between devices with specialized wiring, into a format suitable for a transmission medium such as telephone lines or radio (modulation), and vice versa (demodulation).
 
-<img src="./images/modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Signal Conversion:** Translating the digital 1s and 0s of your computer into analog signals (like DOCSIS for cable or fiber optic light pulses) required by your Internet Service Provider.
