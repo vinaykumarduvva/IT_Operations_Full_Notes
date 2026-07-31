@@ -17,7 +17,7 @@ This module explores the foundational theories and practical mechanisms of how c
 ### Formal Definition
 The **Sender** is the device or computer that initiates the communication and sends the data **message** to the destination.
 
-<img src="./images/sender_comp.jpg" alt="**Sender**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/sender_comp.jpg" alt="Sender" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Data Generation:** Originates the information that needs to be transferred.
@@ -43,7 +43,7 @@ The **Sender** is the device or computer that initiates the communication and se
 ### Formal Definition
 The **Receiver** is the device that is the intended target of the **message** transmitted by the **sender**.
 
-<img src="./images/receiver_comp.jpg" alt="**Receiver**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/receiver_comp.jpg" alt="Receiver" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Data Consumption:** Accepts the incoming data.
@@ -69,7 +69,7 @@ The **Receiver** is the device that is the intended target of the **message** tr
 ### Formal Definition
 The **Message** is the actual information, data, or content being communicated between the **sender** and the **receiver**.
 
-<img src="./images/message_comp.jpg" alt="**Message**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/message_comp.jpg" alt="Message" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Information Transfer:** Carries the meaningful content (text, audio, video).
@@ -94,7 +94,7 @@ The **Message** is the actual information, data, or content being communicated b
 ### Formal Definition
 The **Transmission Medium** is the physical path or physical space (like air) through which the **message** travels from **sender** to **receiver**.
 
-<img src="./images/transmission_medium_comp.jpg" alt="**Transmission Medium**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/transmission_medium_comp.jpg" alt="Transmission Medium" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Signal Carriage:** Physically moves electrical, optical, or radio signals.
@@ -119,7 +119,7 @@ The **Transmission Medium** is the physical path or physical space (like air) th
 ### Formal Definition
 A **Protocol** is a strict set of rules and conventions that govern how data is formatted, transmitted, and received across a network. It ensures that regardless of internal differences, devices can understand each other.
 
-<img src="./images/protocol_comp.jpg" alt="**Protocol**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/protocol_comp.jpg" alt="Protocol" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Standardization:** Creates a universal language for computers.
@@ -145,7 +145,7 @@ A **Protocol** is a strict set of rules and conventions that govern how data is 
 ### Formal Definition
 **Bandwidth** is the maximum rate of data transfer across a given path. It is a measure of capacity, not speed, typically expressed in bits per second (bps).
 
-<img src="./images/bandwidth_comp.jpg" alt="**Bandwidth**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/bandwidth_comp.jpg" alt="Bandwidth" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Data Volume:** Determines how much data can flow at a single moment.
@@ -170,7 +170,7 @@ A **Protocol** is a strict set of rules and conventions that govern how data is 
 ### Formal Definition
 **Latency** is the time it takes for a data **packet** to travel from the **sender** to the **receiver**. It is a measure of delay.
 
-<img src="./images/latency_comp.jpg" alt="**Latency**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/latency_comp.jpg" alt="Latency" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Responsiveness:** Determines how "snappy" a network feels.
@@ -195,7 +195,7 @@ A **Protocol** is a strict set of rules and conventions that govern how data is 
 ### Formal Definition
 A **Packet** is a small, formatted unit of data transmitted over a network. Large messages are broken down into thousands of these smaller packets before transmission and reassembled at the destination.
 
-<img src="./images/packet_comp.jpg" alt="**Packet**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/packet_comp.jpg" alt="Packet" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Efficient Routing:** Small packets can take different routes to avoid network congestion.
@@ -221,7 +221,7 @@ A **Packet** is a small, formatted unit of data transmitted over a network. Larg
 ### Formal Definition
 A **Node** is any physical device within a network that is capable of creating, receiving, or transmitting data over a communications channel.
 
-<img src="./images/node_comp.jpg" alt="**Node**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/node_comp.jpg" alt="Node" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Network Participation:** Acts as an endpoint or a redistribution point in the network.
@@ -246,7 +246,7 @@ A **Node** is any physical device within a network that is capable of creating, 
 ### Formal Definition
 An **Encoder** is a device, circuit, or software program that converts data or signals into a specific format (code) required for secure or efficient transmission.
 
-<img src="./images/encoder_comp.jpg" alt="**Encoder**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/encoder_comp.jpg" alt="Encoder" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Compression:** Reduces file size for faster transmission.
@@ -272,7 +272,7 @@ An **Encoder** is a device, circuit, or software program that converts data or s
 ### Formal Definition
 A **Decoder** performs the reverse operation of an **encoder**. It translates the encoded transmission back into its original, usable format for the **receiver**.
 
-<img src="./images/decoder_comp.jpg" alt="**Decoder**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/decoder_comp.jpg" alt="Decoder" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Reconstruction:** Rebuilds the data so it can be understood by the destination device or human.
@@ -346,7 +346,7 @@ A **Hub** is a legacy, unintelligent networking device used to connect multiple 
 ### Formal Definition
 A **Bridge** is a device that connects two separate local area networks (LANs) to make them act as a single, larger LAN. It filters traffic based on MAC addresses to keep local traffic local.
 
-<img src="./images/bridge_comp.jpg" alt="**Bridge**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/bridge_comp.jpg" alt="Bridge" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Network Merging:** Joins two distinct physical networks.
@@ -407,7 +407,7 @@ A **Bridge** is a device that connects two separate local area networks (LANs) t
 ### Formal Definition
 **TCP/IP** is the fundamental suite of communication protocols used to interconnect network devices on the internet. **IP** handles the address and routing, while **TCP** ensures the data arrives reliably and in the correct order.
 
-<img src="./images/tcpip_comp.jpg" alt="**TCP/IP**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/tcpip_comp.jpg" alt="TCP/IP" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Reliable Delivery:** **TCP** forces the **receiver** to acknowledge receipt; if not, it resends the data.
@@ -433,7 +433,7 @@ A **Bridge** is a device that connects two separate local area networks (LANs) t
 ### Formal Definition
 The **OSI Model** is a conceptual framework used to describe the functions of a networking system. It characterizes computing functions into a universal set of rules and requirements in 7 distinct layers (Physical, Data Link, Network, Transport, Session, Presentation, Application).
 
-<img src="./images/osi_model_comp.jpg" alt="**OSI Model**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/osi_model_comp.jpg" alt="OSI Model" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Troubleshooting:** Helps engineers isolate network problems.
@@ -459,7 +459,7 @@ The **OSI Model** is a conceptual framework used to describe the functions of a 
 ### Formal Definition
 **Full-Duplex** transmission means data can be transmitted in both directions on a **signal** carrier at the exact same time.
 
-<img src="./images/fullduplex_comp.jpg" alt="**Full-Duplex**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/fullduplex_comp.jpg" alt="Full-Duplex" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Simultaneous Comm:** **Sender** and **receiver** can talk and listen continuously.
@@ -484,7 +484,7 @@ The **OSI Model** is a conceptual framework used to describe the functions of a 
 ### Formal Definition
 **Half-Duplex** transmission means data can flow in both directions, but only in one direction at a time. The devices take turns transmitting.
 
-<img src="./images/halfduplex_comp.jpg" alt="**Half-Duplex**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/halfduplex_comp.jpg" alt="Half-Duplex" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Shared Medium Usage:** Prevents collisions on a single shared channel.
