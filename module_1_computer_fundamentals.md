@@ -362,7 +362,7 @@ A small digital video camera connected to a computer, designed to capture live v
 ### Formal Definition
 An acoustic-to-electric transducer or sensor that converts sound waves in the air into electrical signals, which the computer's sound card then digitizes.
 
-<img src="./images/microphone.jpg" alt="Microphone" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/Microphone.jpg" alt="Microphone" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Audio Capture:** Recording voice memos, podcasts, or enabling live communication.
@@ -461,7 +461,7 @@ A networking device that forwards data packets between computer networks. Router
 ### Precise Topic Nomenclature
 **Modem**: Modulator-Demodulator.
 
-<img src="./images/modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/Modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Formal Definition
 A hardware device that converts data from a digital format, intended for communication directly between devices with specialized wiring, into a format suitable for a transmission medium such as telephone lines or radio (modulation), and vice versa (demodulation).
