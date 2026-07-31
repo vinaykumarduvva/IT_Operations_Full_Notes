@@ -9,7 +9,7 @@ The **Internet** is a massive, globally connected network of computer networks. 
 
 ---
 
-## 1. **Modem**
+## 1. Modem
 
 ### Precise Topic Nomenclature
 **Modem**: Modulator-Demodulator.
@@ -17,7 +17,7 @@ The **Internet** is a massive, globally connected network of computer networks. 
 ### Formal Definition
 A **Modem** is a hardware device that converts data from a digital format into an analog format suitable for a transmission medium (like telephone lines or cable) and vice versa. 
 
-<img src="./images/modem_comp.jpg" alt="**Modem**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/modem.jpg" alt="Modem" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Signal Conversion:** Translates digital signals to analog, and analog back to digital.
@@ -26,7 +26,7 @@ A **Modem** is a hardware device that converts data from a digital format into a
 - **ISP Connection:** Connecting a home or office network to an **Internet Service Provider** (ISP).
 
 ### Practical Examples
-- A cable **modem** receiving an analog signal from your cable provider and converting it into a digital signal your **router** understands.
+- A cable **modem** receiving an analog signal from your cable provider and converting it into a digital signal your router understands.
 
 ### Critical Analysis
 **Merits:** Bridges the gap between analog infrastructure and digital networks.
@@ -34,7 +34,7 @@ A **Modem** is a hardware device that converts data from a digital format into a
 
 ---
 
-## 2. **Router**
+## 2. Router
 
 ### Precise Topic Nomenclature
 **Router**: Layer 3 Network Device.
@@ -42,7 +42,7 @@ A **Modem** is a hardware device that converts data from a digital format into a
 ### Formal Definition
 A **Router** is a networking device that forwards data **packets** between different computer networks. It reads the destination **IP Address** and determines the most efficient path for the data to travel.
 
-<img src="./images/router_comp.jpg" alt="**Router**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/router.jpg" alt="Router" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Traffic Direction:** Directs data from your local network to the broader **Internet**.
@@ -60,15 +60,15 @@ A **Router** is a networking device that forwards data **packets** between diffe
 
 ---
 
-## 3. **Switch**
+## 3. Switch
 
 ### Precise Topic Nomenclature
-**Switch**: Layer 2 Network **Switch**, Ethernet **Switch**.
+**Switch**: Layer 2 Network Switch, Ethernet Switch.
 
 ### Formal Definition
 A **Switch** is a networking device that connects multiple devices together on a single local area network (LAN). Unlike a **hub**, a **switch** intelligently sends data only to the specific device that needs it.
 
-<img src="./images/switch_comp.jpg" alt="Network **Switch**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/switch_comp.jpg" alt="Network Switch" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Local Routing:** Directs traffic between devices within the same network.
@@ -86,7 +86,7 @@ A **Switch** is a networking device that connects multiple devices together on a
 
 ---
 
-## 4. **Network Interface Card** (NIC)
+## 4. Network Interface Card (NIC)
 
 ### Precise Topic Nomenclature
 **NIC**: Network Interface Controller, Network Adapter.
@@ -112,7 +112,7 @@ A **NIC** is a hardware component that allows a computer to connect to a network
 
 ---
 
-## 5. **Firewall**
+## 5. Firewall
 
 ### Precise Topic Nomenclature
 **Firewall**: Network Security System.
@@ -120,7 +120,7 @@ A **NIC** is a hardware component that allows a computer to connect to a network
 ### Formal Definition
 A **Firewall** is a security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It acts as a barrier between a trusted internal network and an untrusted external network (like the **Internet**).
 
-<img src="./images/firewall_comp.jpg" alt="**Firewall**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/firewall_comp.jpg" alt="Firewall" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Traffic Filtering:** Blocks malicious traffic or unauthorized access.
@@ -138,7 +138,7 @@ A **Firewall** is a security system that monitors and controls incoming and outg
 
 ---
 
-## 6. **Internet Service Provider** (ISP)
+## 6. Internet Service Provider (ISP)
 
 ### Precise Topic Nomenclature
 **ISP**: Internet Access Provider.
@@ -164,7 +164,7 @@ An **ISP** is a company that provides individuals and organizations access to th
 
 ---
 
-## 7. **IP Address**
+## 7. IP Address
 
 ### Precise Topic Nomenclature
 **IP Address**: Internet Protocol Address.
@@ -172,7 +172,7 @@ An **ISP** is a company that provides individuals and organizations access to th
 ### Formal Definition
 An **IP Address** is a unique string of numbers separated by periods (IPv4) or colons (IPv6) that identifies each computer using the Internet Protocol to communicate over a network.
 
-<img src="./images/ip_address_comp.jpg" alt="**IP Address**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/ip_address_comp.jpg" alt="IP Address" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Device Identification:** Acts like a digital street address for a device.
@@ -190,7 +190,7 @@ An **IP Address** is a unique string of numbers separated by periods (IPv4) or c
 
 ---
 
-## 8. **Domain Name System** (DNS)
+## 8. Domain Name System (DNS)
 
 ### Precise Topic Nomenclature
 **DNS**: Name Server, The Internet's Phonebook.
@@ -216,7 +216,7 @@ An **IP Address** is a unique string of numbers separated by periods (IPv4) or c
 
 ---
 
-## 9. **Uniform Resource Locator** (URL)
+## 9. Uniform Resource Locator (URL)
 
 ### Precise Topic Nomenclature
 **URL**: Web Address, URI.
@@ -242,7 +242,7 @@ A **URL** is a reference to a web resource that specifies its location on a comp
 
 ---
 
-## 10. **Hypertext Transfer Protocol** (**HTTP/HTTPS**)
+## 10. Hypertext Transfer Protocol (HTTP/HTTPS)
 
 ### Precise Topic Nomenclature
 **HTTP/HTTPS**: Web Protocol, Secure HTTP.
@@ -268,7 +268,7 @@ A **URL** is a reference to a web resource that specifies its location on a comp
 
 ---
 
-## 11. **Web Browser**
+## 11. Web Browser
 
 ### Precise Topic Nomenclature
 **Web Browser**: Browser, Internet Client.
@@ -276,7 +276,7 @@ A **URL** is a reference to a web resource that specifies its location on a comp
 ### Formal Definition
 A **Web Browser** is a software application for accessing information on the World Wide Web. When a user requests a web page, the browser retrieves the necessary content from a **Web Server** and displays the page on the user's device.
 
-<img src="./images/browser_comp.jpg" alt="**Web Browser**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/browser_comp.jpg" alt="Web Browser" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Rendering:** Translates HTML, CSS, and JavaScript into a visual interface.
@@ -289,12 +289,12 @@ A **Web Browser** is a software application for accessing information on the Wor
 - Using Google Chrome, Mozilla Firefox, or Apple Safari to view this document online.
 
 ### Critical Analysis
-**Merits:** The primary graphical **gateway** for humans to interact with the internet.
+**Merits:** The primary graphical gateway for humans to interact with the internet.
 **Limitations:** Can be very resource-intensive (heavy RAM usage) depending on the complexity of the web pages.
 
 ---
 
-## 12. **Web Server**
+## 12. Web Server
 
 ### Precise Topic Nomenclature
 **Web Server**: HTTP Server, Hosting Server.
@@ -302,7 +302,7 @@ A **Web Browser** is a software application for accessing information on the Wor
 ### Formal Definition
 A **Web Server** is computer software and underlying hardware that accepts requests via HTTP (or HTTPS) and serves static or dynamic web content back to the client (**Web Browser**).
 
-<img src="./images/webserver_comp.jpg" alt="**Web Server**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/webserver_comp.jpg" alt="Web Server" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Hosting:** Stores website files (HTML, images, stylesheets).
@@ -320,7 +320,7 @@ A **Web Server** is computer software and underlying hardware that accepts reque
 
 ---
 
-## 13. **Fiber Optic Cable**
+## 13. Fiber Optic Cable
 
 ### Precise Topic Nomenclature
 **Fiber Optic Cable**: Optical Fiber, Fiber.
@@ -328,7 +328,7 @@ A **Web Server** is computer software and underlying hardware that accepts reque
 ### Formal Definition
 A **Fiber Optic Cable** is a network cable that contains strands of glass fibers inside an insulated casing. They are designed for long-distance, very high-performance data networking, transmitting data via pulses of light.
 
-<img src="./images/fiber_comp.jpg" alt="**Fiber Optic Cable**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/fiber_comp.jpg" alt="Fiber Optic Cable" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **High-Speed Transmission:** Moves data at nearly the speed of light.
@@ -346,7 +346,7 @@ A **Fiber Optic Cable** is a network cable that contains strands of glass fibers
 
 ---
 
-## 14. **Coaxial Cable**
+## 14. Coaxial Cable
 
 ### Precise Topic Nomenclature
 **Coaxial Cable**: Coax.
@@ -354,7 +354,7 @@ A **Fiber Optic Cable** is a network cable that contains strands of glass fibers
 ### Formal Definition
 A **Coaxial Cable** is a type of electrical cable consisting of an inner conductor surrounded by a concentric conducting shield, with the two separated by a dielectric (insulating) material. Traditionally used for cable television and broadband internet.
 
-<img src="./images/coax_comp.jpg" alt="**Coaxial Cable**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/coax_comp.jpg" alt="Coaxial Cable" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Broadband Delivery:** Carries high-frequency electrical signals over short to medium distances.
@@ -371,7 +371,7 @@ A **Coaxial Cable** is a type of electrical cable consisting of an inner conduct
 
 ---
 
-## 15. **Ethernet Cable**
+## 15. Ethernet Cable
 
 ### Precise Topic Nomenclature
 **Ethernet Cable**: Twisted Pair Cable, RJ45 Cable, CAT6.
@@ -379,7 +379,7 @@ A **Coaxial Cable** is a type of electrical cable consisting of an inner conduct
 ### Formal Definition
 An **Ethernet Cable** is the most common type of network cable used on a wired network. It connects devices together within a local area network (LAN), like PCs, routers, and switches.
 
-<img src="./images/ethernet_comp.jpg" alt="**Ethernet Cable**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/ethernet_comp.jpg" alt="Ethernet Cable" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Local Connectivity:** Provides reliable, wired connections for LAN devices.
@@ -397,7 +397,7 @@ An **Ethernet Cable** is the most common type of network cable used on a wired n
 
 ---
 
-## 16. **Wi-Fi Access Point**
+## 16. Wi-Fi Access Point
 
 ### Precise Topic Nomenclature
 **Wi-Fi Access Point**: WAP, Wireless Access Point.
@@ -405,7 +405,7 @@ An **Ethernet Cable** is the most common type of network cable used on a wired n
 ### Formal Definition
 A **Wi-Fi Access Point** is a networking hardware device that allows other Wi-Fi devices to connect to a wired network. It acts as a wireless transmitter and receiver of radio signals.
 
-<img src="./images/wap_comp.jpg" alt="**Wi-Fi Access Point**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/wap_comp.jpg" alt="Wi-Fi Access Point" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Wireless Coverage:** Broadcasts a Wi-Fi signal across an area.
@@ -423,7 +423,7 @@ A **Wi-Fi Access Point** is a networking hardware device that allows other Wi-Fi
 
 ---
 
-## 17. **Satellite Link**
+## 17. Satellite Link
 
 ### Precise Topic Nomenclature
 **Satellite Link**: Satellite Internet, SATCOM.
@@ -431,7 +431,7 @@ A **Wi-Fi Access Point** is a networking hardware device that allows other Wi-Fi
 ### Formal Definition
 A **Satellite Link** involves transmitting internet data via a communication satellite orbiting the Earth. A dish on the ground sends and receives signals to the satellite, which relays it back to an Earth station.
 
-<img src="./images/satellite_comp.jpg" alt="**Satellite Link**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/satellite_comp.jpg" alt="Satellite Link" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Remote Access:** Provides internet anywhere on the globe, regardless of physical infrastructure.
@@ -448,7 +448,7 @@ A **Satellite Link** involves transmitting internet data via a communication sat
 
 ---
 
-## 18. **Repeater**
+## 18. Repeater
 
 ### Precise Topic Nomenclature
 **Repeater**: Network Extender, Signal Booster.
@@ -456,7 +456,7 @@ A **Satellite Link** involves transmitting internet data via a communication sat
 ### Formal Definition
 A **Repeater** is a network device used to regenerate or replicate a signal. It receives a weakened signal, boosts its strength, and retransmits it to extend the distance the signal can travel.
 
-<img src="./images/repeater_comp.jpg" alt="**Repeater**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/repeater_comp.jpg" alt="Repeater" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Range Extension:** Pushes a network signal beyond its standard physical limits.
@@ -473,15 +473,15 @@ A **Repeater** is a network device used to regenerate or replicate a signal. It 
 
 ---
 
-## 19. **Gateway**
+## 19. Gateway
 
 ### Precise Topic Nomenclature
-**Gateway**: Default **Gateway**, Network **Gateway**.
+**Gateway**: Default Gateway, Network Gateway.
 
 ### Formal Definition
 A **Gateway** is a network node that acts as an entrance to another network. It often performs protocol conversion, allowing networks with different architectures and protocols to communicate.
 
-<img src="./images/gateway_comp.jpg" alt="**Gateway**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/gateway_comp.jpg" alt="Gateway" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Protocol Translation:** Translates data from one format to another.
@@ -499,15 +499,15 @@ A **Gateway** is a network node that acts as an entrance to another network. It 
 
 ---
 
-## 20. **Proxy Server**
+## 20. Proxy Server
 
 ### Precise Topic Nomenclature
 **Proxy Server**: Proxy, Forward Proxy.
 
 ### Formal Definition
-A **Proxy Server** is a system or **router** that provides a **gateway** between users and the internet. It acts as an intermediary, intercepting requests from clients and forwarding them to the destination server on their behalf.
+A **Proxy Server** is a system or router that provides a gateway between users and the internet. It acts as an intermediary, intercepting requests from clients and forwarding them to the destination server on their behalf.
 
-<img src="./images/proxy_comp.jpg" alt="**Proxy Server**" width="200" align="right" style="margin: 10px; margin-top: -40px;">
+<img src="./images/proxy_comp.jpg" alt="Proxy Server" width="200" align="right" style="margin: 10px; margin-top: -40px;">
 
 ### Functional Utilities
 - **Anonymity:** Hides the client's true **IP Address** from the destination server.
@@ -527,7 +527,7 @@ A **Proxy Server** is a system or **router** that provides a **gateway** between
 
 ## Supplementary Topics
 
-### 21. **Virtual Private Network** (VPN)
+### 21. Virtual Private Network (VPN)
 
 ### Precise Topic Nomenclature
 **VPN**: Secure Tunnel.
