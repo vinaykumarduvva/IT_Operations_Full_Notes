@@ -18,54 +18,54 @@ Each module builds perfectly on the last. By following this roadmap, you will tr
 Your journey starts at the physical and logical foundations of computing and the internet.
 
 ```text
- ┌─────────────────┐       ┌─────────────────┐
- │   Module 1      │       │   Module 2      │
- │ Computer        │ ────▶ │ Operating       │
- │ Fundamentals    │       │ Systems         │
- └─────────────────┘       └─────────────────┘
-                                   │
-                                   ▼
- ┌─────────────────┐       ┌─────────────────┐
- │   Module 4      │       │   Module 3      │
- │ Computer        │ ◀──── │ Internet &      │
- │ Communications  │       │ Its Components  │
- └─────────────────┘       └─────────────────┘
+ ┌──────────────────┐       ┌──────────────────┐
+ │     Module 1     │       │     Module 2     │
+ │ Computer         │ ────▶ │ Operating        │
+ │ Fundamentals     │       │ Systems          │
+ └──────────────────┘       └──────────────────┘
+                                      │
+                                      ▼
+ ┌──────────────────┐       ┌──────────────────┐
+ │     Module 4     │       │     Module 3     │
+ │ Computer         │ ◀──── │ Internet &       │
+ │ Communications   │       │ Its Components   │
+ └──────────────────┘       └──────────────────┘
 ```
 
 ### Phase 2: Cloud & IT Infrastructure
 Once you understand the basics, we zoom out to see how the world builds massive data centers.
 
 ```text
-                           ┌─────────────────┐
-                           │   Module 5      │
-                   ┌─────▶ │ Cloud Computing │
-                   │       │ Fundamentals    │
-                   │       └─────────────────┘
-                   │               │
-                   │               ▼
-                   │       ┌─────────────────┐
-    (From Module 4)│       │   Module 6      │
-                   └────── │ Cloud Platforms │
-                           │ AWS/GCP/Azure   │
-                           └─────────────────┘
+                            ┌──────────────────┐
+                            │     Module 5     │
+                    ┌─────▶ │ Cloud Computing  │
+                    │       │ Fundamentals     │
+                    │       └──────────────────┘
+                    │                │
+                    │                ▼
+                    │       ┌──────────────────┐
+     (From Module 4)│       │     Module 6     │
+                    └────── │ Cloud Platforms  │
+                            │ AWS/GCP/Azure    │
+                            └──────────────────┘
 ```
 
 ### Phase 3: Advanced Engineering Methodologies (SRE & DevOps)
 Finally, you learn how to automate, scale, and maintain these global systems reliably.
 
 ```text
-                           ┌─────────────────┐
-                           │   Module 7      │
-                   ┌─────▶ │ Site Reliability│
-                   │       │ Engineering     │
-                   │       └─────────────────┘
-                   │               │
-                   │               ▼
-                   │       ┌─────────────────┐
-    (From Module 6)│       │   Module 8      │
-                   └────── │ DevOps          │
-                           │ Methodologies   │
-                           └─────────────────┘
+                            ┌──────────────────┐
+                            │     Module 7     │
+                    ┌─────▶ │ Site Reliability │
+                    │       │ Engineering      │
+                    │       └──────────────────┘
+                    │                │
+                    │                ▼
+                    │       ┌──────────────────┐
+     (From Module 6)│       │     Module 8     │
+                    └────── │ DevOps           │
+                            │ Methodologies    │
+                            └──────────────────┘
 ```
 
 ---
