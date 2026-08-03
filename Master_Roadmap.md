@@ -78,10 +78,10 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 
 | Status | Module | Description | Link |
 |--------|--------|-------------|------|
-| ✅ | **Module 1** | **Computer Fundamentals:** Explains CPU, RAM, Von Neumann architecture, and binary. | [1. Computer_Fundamentals.md](./1.%20Computer_Fundamentals.md) |
-| ✅ | **Module 2** | **Operating Systems:** Deep dive into kernels, Linux, processes, and memory management. | [2. Operating_Systems.md](./2.%20Operating_Systems.md) |
-| ✅ | **Module 3** | **Internet & Its Components:** Routers, switches, IPs, DNS, and HTTP/HTTPS. | [3. Internet & Componets.md](./3.%20Internet%20&%20Componets.md) |
-| ✅ | **Module 4** | **Computer Communications:** The OSI model, TCP/IP, error detection, and signals. | [4. Computer_Communications.md](./4.%20Computer_Communications.md) |
+| ✅ | **Module 1** | **Computer Fundamentals:** Explains CPU, RAM, Von Neumann architecture, and binary. | [1. Computer_Fundamentals.md](./Core_Engineering_Fundamentals/1.%20Computer_Fundamentals.md) |
+| ✅ | **Module 2** | **Operating Systems:** Deep dive into kernels, Linux, processes, and memory management. | [2. Operating_Systems.md](./Core_Engineering_Fundamentals/2.%20Operating_Systems.md) |
+| ✅ | **Module 3** | **Internet & Its Components:** Routers, switches, IPs, DNS, and HTTP/HTTPS. | [3. Internet & Componets.md](./Core_Engineering_Fundamentals/3.%20Internet%20&%20Componets.md) |
+| ✅ | **Module 4** | **Computer Communications:** The OSI model, TCP/IP, error detection, and signals. | [4. Computer_Communications.md](./Core_Engineering_Fundamentals/4.%20Computer_Communications.md) |
 
 ### Phase 2: Cloud & IT Infrastructure
 
@@ -109,4 +109,4 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 5. All content is modularized so you can learn step-by-step without feeling overwhelmed.
 
 ### 4.2 Your Next Step
-Begin your journey by clicking on **[Module 1: Computer Fundamentals](./1.%20Computer_Fundamentals.md)**. Happy studying!
+Begin your journey by clicking on **[Module 1: Computer Fundamentals](./Core_Engineering_Fundamentals/1.%20Computer_Fundamentals.md)**. Happy studying!
