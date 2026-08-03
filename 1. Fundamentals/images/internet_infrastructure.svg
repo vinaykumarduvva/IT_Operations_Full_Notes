@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#081120"/><stop offset="100%" stop-color="#11203a"/></linearGradient>
+    <linearGradient id="user" x1="0" x2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fb7185"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="1400" height="900" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1280" height="780" rx="26" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.25"/>
+  <text x="90" y="120" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">Internet Infrastructure Flow</text>
+  <text x="90" y="160" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">From the user's device to the ISP, DNS, and the web server</text>
+
+  <g filter="url(#shadow)">
+    <rect x="110" y="300" width="170" height="210" rx="22" fill="url(#user)"/>
+    <text x="145" y="360" fill="#fff7ed" font-size="25" font-family="Segoe UI, Arial" font-weight="700">User Device</text>
+    <text x="140" y="400" fill="#ffedd5" font-size="20" font-family="Segoe UI, Arial">Laptop / Phone</text>
+    <text x="140" y="435" fill="#ffedd5" font-size="20" font-family="Segoe UI, Arial">Browser</text>
+
+    <rect x="360" y="250" width="190" height="130" rx="22" fill="#1d4ed8"/>
+    <text x="392" y="305" fill="#eff6ff" font-size="24" font-family="Segoe UI, Arial" font-weight="700">Modem</text>
+    <text x="390" y="340" fill="#dbeafe" font-size="18" font-family="Segoe UI, Arial">Signal conversion</text>
+
+    <rect x="360" y="420" width="190" height="130" rx="22" fill="#0f766e"/>
+    <text x="393" y="475" fill="#ecfeff" font-size="24" font-family="Segoe UI, Arial" font-weight="700">Router</text>
+    <text x="390" y="510" fill="#ccfbf1" font-size="18" font-family="Segoe UI, Arial">Traffic direction</text>
+
+    <rect x="640" y="300" width="210" height="160" rx="20" fill="#7c3aed"/>
+    <text x="695" y="360" fill="#f5f3ff" font-size="24" font-family="Segoe UI, Arial" font-weight="700">ISP / Core</text>
+    <text x="676" y="400" fill="#ede9fe" font-size="20" font-family="Segoe UI, Arial">Internet backbone</text>
+
+    <rect x="910" y="300" width="220" height="160" rx="20" fill="#0f766e"/>
+    <text x="952" y="360" fill="#ecfeff" font-size="24" font-family="Segoe UI, Arial" font-weight="700">DNS Server</text>
+    <text x="960" y="400" fill="#ccfbf1" font-size="20" font-family="Segoe UI, Arial">maps domain to IP</text>
+
+    <rect x="910" y="550" width="220" height="160" rx="20" fill="#1d4ed8"/>
+    <text x="960" y="610" fill="#eff6ff" font-size="25" font-family="Segoe UI, Arial" font-weight="700">Web Server</text>
+    <text x="960" y="650" fill="#dbeafe" font-size="20" font-family="Segoe UI, Arial">Hosts the website</text>
+  </g>
+
+  <path d="M280 405 L360 315" stroke="#86efac" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M280 405 L360 485" stroke="#86efac" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M550 315 L640 380" stroke="#93c5fd" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M550 485 L640 380" stroke="#93c5fd" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M850 380 L910 380" stroke="#f9a8d4" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M1020 460 L1020 550" stroke="#f9a8d4" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <text x="90" y="780" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">User sends request → Router forwards → ISP routes → DNS resolves → Web server responds</text>
+</svg>
