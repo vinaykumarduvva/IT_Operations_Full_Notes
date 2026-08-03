@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-label="CDN delivery flow">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#06121f"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="640" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="28" y="26" width="584" height="268" rx="16" fill="#0b1220" stroke="#60a5fa" stroke-opacity="0.35"/>
+  <text x="42" y="56" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial" font-weight="700">CDN Delivery</text>
+  <g filter="url(#shadow)">
+    <rect x="56" y="104" width="102" height="90" rx="14" fill="#1d4ed8"/>
+    <text x="74" y="138" fill="#eff6ff" font-size="13" font-family="Segoe UI, Arial" font-weight="700">User</text>
+    <text x="74" y="156" fill="#dbeafe" font-size="10" font-family="Segoe UI, Arial">Request</text>
+
+    <rect x="198" y="70" width="102" height="90" rx="14" fill="#0f766e"/>
+    <text x="216" y="104" fill="#ecfeff" font-size="13" font-family="Segoe UI, Arial" font-weight="700">Edge</text>
+    <text x="216" y="122" fill="#d1fae5" font-size="10" font-family="Segoe UI, Arial">PoP</text>
+
+    <rect x="198" y="170" width="102" height="90" rx="14" fill="#0f766e"/>
+    <text x="216" y="204" fill="#ecfeff" font-size="13" font-family="Segoe UI, Arial" font-weight="700">Edge</text>
+    <text x="216" y="222" fill="#d1fae5" font-size="10" font-family="Segoe UI, Arial">PoP</text>
+
+    <rect x="370" y="122" width="108" height="78" rx="14" fill="#7c3aed"/>
+    <text x="390" y="148" fill="#f5f3ff" font-size="13" font-family="Segoe UI, Arial" font-weight="700">Origin</text>
+    <text x="390" y="166" fill="#ede9fe" font-size="10" font-family="Segoe UI, Arial">Origin Server</text>
+
+    <rect x="504" y="104" width="80" height="90" rx="14" fill="#0f766e"/>
+    <text x="518" y="138" fill="#ecfeff" font-size="13" font-family="Segoe UI, Arial" font-weight="700">Cache</text>
+    <text x="518" y="156" fill="#d1fae5" font-size="10" font-family="Segoe UI, Arial">Static Content</text>
+  </g>
+  <path d="M158 149 H198" stroke="#86efac" stroke-width="4" fill="none"/>
+  <path d="M300 116 L370 155" stroke="#86efac" stroke-width="4" fill="none"/>
+  <path d="M300 214 L370 166" stroke="#86efac" stroke-width="4" fill="none"/>
+  <path d="M478 149 H504" stroke="#86efac" stroke-width="4" fill="none"/>
+  <text x="42" y="286" fill="#93c5fd" font-size="12" font-family="Segoe UI, Arial">Edge servers cache content closer to users for lower latency.</text>
+</svg>

@@ -1,48 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
-    <linearGradient id="analogBg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
-    <linearGradient id="digitalBg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient>
-    <linearGradient id="wireBg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
-    <linearGradient id="wire" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#071121"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+    <linearGradient id="wire" x1="0" x2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+    
   </defs>
-
   <rect width="1400" height="900" fill="url(#bg)"/>
-  <rect x="50" y="40" width="1300" height="820" rx="30" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
-  <text x="90" y="115" fill="#0f172a" font-size="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Signals &amp; Transmission Media</text>
-  <text x="90" y="160" fill="#475569" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500">Analog waves, digital pulses, and the physical pathways that carry them</text>
+  <rect x="60" y="50" width="1280" height="800" rx="24" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.25"/>
+  <text x="90" y="115" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">Signals & Transmission Media</text>
+  <text x="90" y="155" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">Analog waves, digital pulses, and the cable that carries them</text>
 
-  <!-- Analog Signal -->
-  <rect x="95" y="220" width="560" height="260" rx="24" fill="url(#analogBg)" stroke="#f59e0b" stroke-width="3"/>
-  <text x="140" y="275" fill="#92400e" font-size="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Analog Signal</text>
-  <!-- Background grid lines for analog -->
-  <line x1="135" y1="345" x2="590" y2="345" stroke="#fcd34d" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M135 345 C185 270, 235 420, 285 345 S385 270, 435 345 S535 420, 590 345" stroke="#d97706" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <text x="140" y="440" fill="#b45309" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500">Smooth, continuous wave &#8212; like sound or voltage</text>
+  <g >
+    <rect x="95" y="210" width="560" height="250" rx="24" fill="#1e293b"/>
+    <text x="130" y="265" fill="#f8fafc" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Analog Signal</text>
+    <path d="M135 335 C185 280, 235 390, 285 330 S385 280, 435 335 S535 390, 590 330" stroke="#f59e0b" stroke-width="6" fill="none"/>
+    <text x="130" y="420" fill="#fcd34d" font-size="20" font-family="Segoe UI, Arial">Smooth, continuous wave â€” like sound or voltage variation</text>
 
-  <!-- Digital Signal -->
-  <rect x="745" y="220" width="560" height="260" rx="24" fill="url(#digitalBg)" stroke="#10b981" stroke-width="3"/>
-  <text x="790" y="275" fill="#065f46" font-size="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Digital Signal</text>
-  <!-- Background grid lines for digital -->
-  <line x1="790" y1="385" x2="1190" y2="385" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="6 6"/>
-  <line x1="790" y1="305" x2="1190" y2="305" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M790 385 L840 385 L840 305 L890 305 L890 385 L940 385 L940 305 L990 305 L990 385 L1040 385 L1040 305 L1090 305 L1090 385 L1140 385 L1140 305 L1190 305" stroke="#059669" stroke-width="8" fill="none" stroke-linejoin="round"/>
-  <text x="790" y="440" fill="#047857" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500">Discrete 0/1 pulses &#8212; used in modern computing</text>
+    <rect x="745" y="210" width="560" height="250" rx="24" fill="#1e293b"/>
+    <text x="780" y="265" fill="#f8fafc" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Digital Signal</text>
+    <path d="M790 335 L840 335 L840 285 L890 285 L890 335 L940 335 L940 285 L990 285 L990 335 L1040 335 L1040 385 L1090 385 L1090 335 L1140 335 L1140 285 L1190 285 L1190 335" stroke="#34d399" stroke-width="6" fill="none"/>
+    <text x="780" y="420" fill="#6ee7b7" font-size="20" font-family="Segoe UI, Arial">Discrete 0/1 pulses â€” used in modern computer networks</text>
 
-  <!-- Transmission Medium -->
-  <rect x="250" y="550" width="900" height="220" rx="24" fill="url(#wireBg)" stroke="#94a3b8" stroke-width="3"/>
-  <text x="310" y="615" fill="#334155" font-size="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Transmission Medium</text>
-  
-  <rect x="310" y="650" width="780" height="70" rx="20" fill="url(#wire)" stroke="#0284c7" stroke-width="2"/>
-  
-  <!-- Data packets inside the wire -->
-  <rect x="340" y="665" width="100" height="40" rx="8" fill="#ffffff" opacity="0.9"/>
-  <rect x="470" y="665" width="100" height="40" rx="8" fill="#ffffff" opacity="0.7"/>
-  <rect x="600" y="665" width="100" height="40" rx="8" fill="#ffffff" opacity="0.9"/>
-  <rect x="730" y="665" width="100" height="40" rx="8" fill="#ffffff" opacity="0.7"/>
-  <rect x="860" y="665" width="100" height="40" rx="8" fill="#ffffff" opacity="0.9"/>
-  
-  <text x="1000" y="620" fill="#475569" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-style="italic">Fiber / Copper / Wireless path</text>
+    <rect x="300" y="540" width="800" height="190" rx="24" fill="#0b3b5c"/>
+    <text x="355" y="590" fill="#e0f2fe" font-size="33" font-family="Segoe UI, Arial" font-weight="700">Transmission Medium</text>
+    <rect x="360" y="615" width="690" height="65" rx="18" fill="url(#wire)"/>
+    <rect x="380" y="627" width="110" height="40" rx="8" fill="#f8fafc" opacity="0.8"/>
+    <rect x="505" y="627" width="110" height="40" rx="8" fill="#f8fafc" opacity="0.65"/>
+    <rect x="630" y="627" width="110" height="40" rx="8" fill="#f8fafc" opacity="0.8"/>
+    <rect x="755" y="627" width="110" height="40" rx="8" fill="#f8fafc" opacity="0.65"/>
+    <text x="950" y="650" fill="#bae6fd" font-size="21" font-family="Segoe UI, Arial">Fiber / cable / wireless path</text>
+  </g>
 </svg>
 
 
