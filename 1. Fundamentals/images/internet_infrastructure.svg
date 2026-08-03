@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#081120"/><stop offset="100%" stop-color="#11203a"/></linearGradient>
     <linearGradient id="user" x1="0" x2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fb7185"/></linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.5"/></filter>
+    
   </defs>
   <rect width="1400" height="900" fill="url(#bg)"/>
   <rect x="60" y="60" width="1280" height="780" rx="26" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.25"/>
   <text x="90" y="120" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">Internet Infrastructure Flow</text>
   <text x="90" y="160" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">From the user's device to the ISP, DNS, and the web server</text>
 
-  <g filter="url(#shadow)">
+  <g >
     <rect x="110" y="300" width="170" height="210" rx="22" fill="url(#user)"/>
     <text x="145" y="360" fill="#fff7ed" font-size="25" font-family="Segoe UI, Arial" font-weight="700">User Device</text>
     <text x="140" y="400" fill="#ffedd5" font-size="20" font-family="Segoe UI, Arial">Laptop / Phone</text>
@@ -43,5 +43,7 @@
   <path d="M850 380 L910 380" stroke="#f9a8d4" stroke-width="8" fill="none" stroke-linecap="round"/>
   <path d="M1020 460 L1020 550" stroke="#f9a8d4" stroke-width="8" fill="none" stroke-linecap="round"/>
 
-  <text x="90" y="780" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">User sends request → Router forwards → ISP routes → DNS resolves → Web server responds</text>
+  <text x="90" y="780" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">User sends request â†’ Router forwards â†’ ISP routes â†’ DNS resolves â†’ Web server responds</text>
 </svg>
+
+

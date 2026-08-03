@@ -1,59 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="cpu" x1="0" x2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#020617" flood-opacity="0.6"/>
-    </filter>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="cpu" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+    <linearGradient id="memory" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e9d5ff"/></linearGradient>
+    <linearGradient id="io" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#99f6e4"/></linearGradient>
+    <linearGradient id="storage" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0ea5e9"/></marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/></marker>
+    <marker id="arrowGray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker>
   </defs>
+
   <rect width="1400" height="900" fill="url(#bg)"/>
-  <rect x="50" y="40" width="1300" height="820" rx="28" fill="url(#panel)" stroke="#7dd3fc" stroke-opacity="0.35"/>
-  <text x="70" y="105" fill="#e0f2fe" font-size="42" font-family="Segoe UI, Arial" font-weight="700">Computer Hardware Block Diagram</text>
-  <text x="70" y="145" fill="#bae6fd" font-size="22" font-family="Segoe UI, Arial">Input → Process → Output with CPU, memory, storage, and I/O devices</text>
+  <rect x="50" y="40" width="1300" height="820" rx="30" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="90" y="110" fill="#0f172a" font-size="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Computer Hardware Block Diagram</text>
+  <text x="90" y="155" fill="#475569" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500">Input &#8594; Process &#8594; Output with CPU, memory, storage, and I/O devices</text>
 
-  <g filter="url(#shadow)">
-    <rect x="90" y="250" width="210" height="110" rx="20" fill="#0f766e"/>
-    <text x="142" y="300" fill="#ecfeff" font-size="28" font-family="Segoe UI, Arial" font-weight="700">Input Devices</text>
-    <text x="128" y="333" fill="#cffafe" font-size="20" font-family="Segoe UI, Arial">Keyboard, Mouse, Scanner</text>
+  <rect x="90" y="250" width="230" height="130" rx="20" fill="url(#io)" stroke="#0d9488" stroke-width="3"/>
+  <text x="205" y="310" fill="#0f766e" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="700" text-anchor="middle">Input Devices</text>
+  <text x="205" y="345" fill="#115e59" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Keyboard, Mouse, Scanner</text>
 
-    <rect x="360" y="180" width="300" height="250" rx="24" fill="url(#cpu)"/>
-    <text x="425" y="245" fill="#eff6ff" font-size="32" font-family="Segoe UI, Arial" font-weight="700">CPU</text>
-    <text x="415" y="285" fill="#dbeafe" font-size="22" font-family="Segoe UI, Arial">Control Unit</text>
-    <text x="415" y="315" fill="#dbeafe" font-size="22" font-family="Segoe UI, Arial">ALU</text>
-    <text x="415" y="345" fill="#dbeafe" font-size="22" font-family="Segoe UI, Arial">Registers</text>
-    <text x="415" y="390" fill="#e0f2fe" font-size="20" font-family="Segoe UI, Arial">“The brain of the computer”</text>
+  <rect x="400" y="200" width="300" height="230" rx="24" fill="url(#cpu)" stroke="#0284c7" stroke-width="3"/>
+  <text x="550" y="260" fill="#0369a1" font-size="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">CPU</text>
+  <text x="550" y="300" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Control Unit</text>
+  <text x="550" y="335" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">ALU</text>
+  <text x="550" y="370" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Registers</text>
+  <text x="550" y="415" fill="#0c4a6e" font-size="18" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">"The brain of the computer"</text>
 
-    <rect x="710" y="180" width="280" height="250" rx="24" fill="#7c3aed"/>
-    <text x="760" y="245" fill="#f5f3ff" font-size="32" font-family="Segoe UI, Arial" font-weight="700">Memory</text>
-    <text x="760" y="285" fill="#ede9fe" font-size="22" font-family="Segoe UI, Arial">RAM – volatile</text>
-    <text x="760" y="315" fill="#ede9fe" font-size="22" font-family="Segoe UI, Arial">ROM – non-volatile</text>
-    <text x="760" y="345" fill="#ede9fe" font-size="22" font-family="Segoe UI, Arial">Cache</text>
-    <text x="760" y="390" fill="#ede9fe" font-size="20" font-family="Segoe UI, Arial">Temporary and permanent storage</text>
+  <rect x="800" y="200" width="280" height="230" rx="24" fill="url(#memory)" stroke="#7e22ce" stroke-width="3"/>
+  <text x="940" y="260" fill="#6b21a8" font-size="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">Memory</text>
+  <text x="940" y="300" fill="#581c87" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">RAM - volatile</text>
+  <text x="940" y="335" fill="#581c87" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">ROM - non-volatile</text>
+  <text x="940" y="370" fill="#581c87" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Cache</text>
+  <text x="940" y="415" fill="#4c1d95" font-size="18" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Fast data access</text>
 
-    <rect x="1040" y="250" width="220" height="110" rx="20" fill="#0f766e"/>
-    <text x="1085" y="300" fill="#ecfeff" font-size="28" font-family="Segoe UI, Arial" font-weight="700">Output Devices</text>
-    <text x="1090" y="333" fill="#cffafe" font-size="20" font-family="Segoe UI, Arial">Monitor, Printer, Speakers</text>
+  <rect x="1150" y="250" width="220" height="130" rx="20" fill="url(#io)" stroke="#0d9488" stroke-width="3"/>
+  <text x="1260" y="310" fill="#0f766e" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="700" text-anchor="middle">Output Devices</text>
+  <text x="1260" y="345" fill="#115e59" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Monitor, Printer, Speakers</text>
 
-    <rect x="420" y="500" width="620" height="150" rx="24" fill="#334155"/>
-    <text x="470" y="560" fill="#f8fafc" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Storage & Motherboard</text>
-    <text x="470" y="605" fill="#cbd5e1" font-size="21" font-family="Segoe UI, Arial">HDD / SSD / USB, chipset, buses, GPU, NIC, power delivery</text>
-  </g>
+  <rect x="400" y="520" width="680" height="160" rx="24" fill="url(#storage)" stroke="#94a3b8" stroke-width="3"/>
+  <text x="740" y="585" fill="#334155" font-size="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">Storage &amp; Motherboard</text>
+  <text x="740" y="635" fill="#475569" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500" text-anchor="middle">HDD / SSD / USB, chipset, buses, GPU, NIC, power delivery</text>
 
-  <path d="M300 305 L360 305" stroke="#86efac" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M660 305 L710 305" stroke="#86efac" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M990 305 L1040 305" stroke="#86efac" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M520 430 L520 500" stroke="#60a5fa" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M850 430 L850 500" stroke="#60a5fa" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <text x="90" y="740" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">IPO Cycle: Input → Process → Output</text>
-  <text x="90" y="775" fill="#93c5fd" font-size="19" font-family="Segoe UI, Arial">The CPU fetches instructions, decodes them, and executes them while memory and storage support the workflow.</text>
+  <path d="M320 315 L385 315" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  <path d="M700 315 L785 315" stroke="#8b5cf6" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowPurple)"/>
+  <path d="M785 280 L700 280" stroke="#8b5cf6" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowPurple)"/>
+  <path d="M1080 315 L1135 315" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  <path d="M550 430 L550 505" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowGray)"/>
+  <path d="M940 430 L940 505" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowGray)"/>
+
+  <rect x="90" y="730" width="1220" height="80" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="120" y="775" fill="#0f172a" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600">IPO Cycle: Input &#8594; Process &#8594; Output.</text>
+  <text x="480" y="775" fill="#475569" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">The CPU fetches instructions, decodes them, and executes them while memory and storage support the workflow.</text>
 </svg>

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#06111f"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.55"/></filter>
+    
   </defs>
   <rect width="1400" height="900" fill="url(#bg)"/>
   <text x="90" y="105" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">Zero Trust Security Architecture</text>
-  <text x="90" y="145" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">Verify every user, device, and request — no implicit trust in the network</text>
+  <text x="90" y="145" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">Verify every user, device, and request â€” no implicit trust in the network</text>
 
-  <g filter="url(#shadow)">
+  <g >
     <rect x="90" y="230" width="300" height="380" rx="24" fill="#1e293b"/>
     <text x="150" y="295" fill="#f8fafc" font-size="28" font-family="Segoe UI, Arial" font-weight="700">User / Device</text>
     <text x="140" y="340" fill="#cbd5e1" font-size="20" font-family="Segoe UI, Arial">Employee laptop</text>
@@ -34,3 +34,5 @@
   <path d="M700 630 L700 705" stroke="#60a5fa" stroke-width="7" fill="none" stroke-linecap="round"/>
   <text x="565" y="760" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">Continuous verification instead of trusted network segments</text>
 </svg>
+
+

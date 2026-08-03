@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#06111f"/><stop offset="100%" stop-color="#111827"/></linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.55"/></filter>
+    
   </defs>
   <rect width="1400" height="900" fill="url(#bg)"/>
   <text x="90" y="105" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">CDN Global Delivery</text>
   <text x="90" y="145" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">Edge servers cache content near the end user to reduce latency</text>
 
-  <g filter="url(#shadow)">
+  <g >
     <rect x="95" y="240" width="230" height="200" rx="24" fill="#1d4ed8"/>
     <text x="135" y="315" fill="#eff6ff" font-size="25" font-family="Segoe UI, Arial" font-weight="700">User</text>
     <text x="130" y="355" fill="#dbeafe" font-size="20" font-family="Segoe UI, Arial">India / Europe</text>
@@ -44,3 +44,5 @@
   <path d="M580 570 L730 385" stroke="#60a5fa" stroke-width="7" fill="none" stroke-linecap="round"/>
   <path d="M970 430 L1040 330" stroke="#f9a8d4" stroke-width="7" fill="none" stroke-linecap="round"/>
 </svg>
+
+

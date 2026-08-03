@@ -1,39 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#0b1020"/><stop offset="100%" stop-color="#111827"/></linearGradient>
-    <linearGradient id="kernel" x1="0" x2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
-    <linearGradient id="hardware" x1="0" x2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.55"/></filter>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="apps" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <linearGradient id="kernel" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+    <linearGradient id="hardware" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient>
+    
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d97706"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0284c7"/></marker>
   </defs>
+
   <rect width="1400" height="900" fill="url(#bg)"/>
-  <rect x="60" y="50" width="1280" height="800" rx="24" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.3"/>
-  <text x="90" y="115" fill="#f8fafc" font-size="40" font-family="Segoe UI, Arial" font-weight="700">Operating System Layered View</text>
-  <text x="90" y="150" fill="#93c5fd" font-size="22" font-family="Segoe UI, Arial">Users interact with the shell, system calls move to the kernel, and hardware is managed underneath.</text>
+  <rect x="50" y="40" width="1300" height="820" rx="30" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="90" y="115" fill="#0f172a" font-size="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800">Operating System Layered View</text>
+  <text x="90" y="160" fill="#475569" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="500">Users interact with applications, system calls bridge to the kernel, and the hardware is managed underneath.</text>
 
-  <g filter="url(#shadow)">
-    <rect x="120" y="210" width="320" height="520" rx="26" fill="#431407" opacity="0.9"/>
-    <text x="185" y="270" fill="#fed7aa" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Applications</text>
-    <text x="173" y="320" fill="#fdba74" font-size="22" font-family="Segoe UI, Arial">Browser • Editor • Games</text>
-    <text x="154" y="360" fill="#fdba74" font-size="22" font-family="Segoe UI, Arial">Word Processor • Terminal</text>
+  <rect x="120" y="220" width="320" height="520" rx="26" fill="url(#apps)" stroke="#f59e0b" stroke-width="3"/>
+  <text x="280" y="280" fill="#92400e" font-size="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">Applications</text>
+  <text x="280" y="340" fill="#b45309" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Web Browser</text>
+  <text x="280" y="390" fill="#b45309" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Code Editor</text>
+  <text x="280" y="440" fill="#b45309" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Video Games</text>
+  <text x="280" y="490" fill="#b45309" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Command Terminal</text>
+  <text x="280" y="580" fill="#78350f" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-style="italic" text-anchor="middle">"User Space"</text>
 
-    <rect x="490" y="210" width="390" height="520" rx="26" fill="url(#kernel)"/>
-    <text x="635" y="270" fill="#eff6ff" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Kernel</text>
-    <text x="555" y="320" fill="#dbeafe" font-size="23" font-family="Segoe UI, Arial">Process Management</text>
-    <text x="555" y="360" fill="#dbeafe" font-size="23" font-family="Segoe UI, Arial">Memory Management</text>
-    <text x="555" y="400" fill="#dbeafe" font-size="23" font-family="Segoe UI, Arial">File System</text>
-    <text x="555" y="440" fill="#dbeafe" font-size="23" font-family="Segoe UI, Arial">Device Drivers</text>
-    <text x="555" y="480" fill="#dbeafe" font-size="23" font-family="Segoe UI, Arial">Interrupt Handling</text>
-    <text x="550" y="580" fill="#e0f2fe" font-size="20" font-family="Segoe UI, Arial">System calls are the only safe bridge between apps and hardware.</text>
+  <rect x="490" y="220" width="390" height="520" rx="26" fill="url(#kernel)" stroke="#0284c7" stroke-width="3"/>
+  <text x="685" y="280" fill="#0369a1" font-size="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">OS Kernel</text>
+  <text x="685" y="340" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Process Management</text>
+  <text x="685" y="390" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Memory Management</text>
+  <text x="685" y="440" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">File System</text>
+  <text x="685" y="490" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Device Drivers</text>
+  <text x="685" y="540" fill="#075985" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Security &amp; Networking</text>
+  <text x="685" y="620" fill="#0c4a6e" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-style="italic" text-anchor="middle">System calls (syscalls) interface</text>
 
-    <rect x="940" y="210" width="320" height="520" rx="26" fill="url(#hardware)"/>
-    <text x="1025" y="270" fill="#ecfdf5" font-size="30" font-family="Segoe UI, Arial" font-weight="700">Hardware</text>
-    <text x="985" y="320" fill="#d1fae5" font-size="22" font-family="Segoe UI, Arial">CPU, RAM, Disk</text>
-    <text x="985" y="360" fill="#d1fae5" font-size="22" font-family="Segoe UI, Arial">NIC, GPU, I/O Devices</text>
-    <text x="985" y="400" fill="#d1fae5" font-size="22" font-family="Segoe UI, Arial">Power & Bus</text>
-  </g>
+  <rect x="940" y="220" width="320" height="520" rx="26" fill="url(#hardware)" stroke="#059669" stroke-width="3"/>
+  <text x="1100" y="280" fill="#065f46" font-size="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" text-anchor="middle">Hardware</text>
+  <text x="1100" y="340" fill="#047857" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">CPU Core</text>
+  <text x="1100" y="390" fill="#047857" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">RAM Modules</text>
+  <text x="1100" y="440" fill="#047857" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Storage Disks (SSD/HDD)</text>
+  <text x="1100" y="490" fill="#047857" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Network Card (NIC)</text>
+  <text x="1100" y="540" fill="#047857" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">Peripherals (GPU, etc.)</text>
+  <text x="1100" y="620" fill="#064e3b" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-style="italic" text-anchor="middle">Physical Layer</text>
 
-  <path d="M440 450 L490 450" stroke="#fdba74" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M880 450 L940 450" stroke="#67e8f9" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M290 720 C420 760 600 760 695 720" stroke="#f7c948" stroke-width="6" fill="none" stroke-dasharray="10 10"/>
-  <text x="410" y="790" fill="#e2e8f0" font-size="20" font-family="Segoe UI, Arial">User Space → Kernel Space → Hardware</text>
+  <!-- Arrows -->
+  <path d="M440 450 L480 450" stroke="#d97706" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowOrange)"/>
+  <path d="M880 450 L930 450" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  
+  <path d="M280 740 C420 780 600 780 685 740" stroke="#94a3b8" stroke-width="5" fill="none" stroke-dasharray="8 8"/>
+  <text x="480" y="805" fill="#475569" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" text-anchor="middle">User Space &#8594; Kernel Space &#8594; Hardware Execution</text>
 </svg>
+
+
