@@ -27,7 +27,7 @@ Your journey starts at the physical and logical foundations of computing and the
                                 ▼
  ┌──────────────────┐       ┌──────────────────┐
  │     Module 4     │       │     Module 3     │
- │ Computer         │ ◀──── │ Internet &       │
+ │ Computer         │ ◀────│ Internet &       │
  │ Communications   │       │ Its Components   │
  └──────────────────┘       └──────────────────┘
 ```
@@ -38,7 +38,7 @@ Once you understand the basics, we zoom out to see how the world builds massive 
 ```text
                             ┌──────────────────┐
                             │     Module 5     │
-                    ┌─────▶ │ Cloud Computing  │
+                    ┌─────▶│ Cloud Computing  │
                     │       │ Fundamentals     │
                     │       └──────────────────┘
                     │                │
@@ -56,7 +56,7 @@ Finally, you learn how to automate, scale, and maintain these global systems rel
 ```text
                             ┌──────────────────┐
                             │     Module 7     │
-                    ┌─────▶ │ Site Reliability │
+                    ┌─────▶│ Site Reliability │
                     │       │ Engineering      │
                     │       └──────────────────┘
                     │                │
