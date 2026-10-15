@@ -115,6 +115,7 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 | ✅ | **Module 4** | **Networking Intermediate:** Deep dive into each OSI layer, TCP/IP internals, subnetting, DNS, and DHCP. | [2. Networking_Intermediate.md](./2.%20Networking/2.%20Networking_Intermediate.md) |
 | ✅ | **Module 5** | **Networking Advanced:** SDN, network automation, load balancing, CDNs, zero trust security, and cloud networking. | [3. Networking_Advanced.md](./2.%20Networking/3.%20Networking_Advanced.md) |
 | ✅ | **Module 6** | **Networking Commands Reference:** Comprehensive guide to 40+ essential networking commands — from `ping` to `tcpdump` to kernel tuning — with real-world scenarios. | [4. Networking_Commands_Reference.md](./2.%20Networking/4.%20Networking_Commands_Reference.md) |
+| ✅ | **Module 6.1** | **Networking Troubleshooting:** Real-time enterprise diagnostic cases: DNS failures, rogue DHCP, VLAN/trunking errors, routing loops, VPN flapping, and bandwidth throttling. | [5. Networking_Troubleshooting.md](./2.%20Networking/5.%20Networking_Troubleshooting.md) |
 
 ### Phase 3: Cloud & IT Infrastructure
 
@@ -137,18 +138,26 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 | ✅ | **Module 11** | **M365 Basics:** M365 ecosystem, SaaS model, licensing tiers, core productivity apps, Teams & SharePoint fundamentals, user account management, and admin center navigation. | [1. M365_Basics.md](./3.%20Microsoft%20365/1.%20M365_Basics.md) |
 | ✅ | **Module 12** | **M365 Intermediate:** Microsoft Entra ID, directory sync (Entra Connect), Conditional Access, Exchange Online administration, SharePoint/OneDrive management, Teams policies, Intune endpoint management, and PowerShell for M365. | [2. M365_Intermediate.md](./3.%20Microsoft%20365/2.%20M365_Intermediate.md) |
 | ✅ | **Module 13** | **M365 Advanced:** Zero Trust architecture, Defender suite (Office 365, Endpoint, Identity, Cloud Apps), PIM, Purview (DLP, Sensitivity Labels, Retention, eDiscovery), Graph API automation, hybrid Exchange, migrations, and disaster recovery. | [3. M365_Advanced.md](./3.%20Microsoft%20365/3.%20M365_Advanced.md) |
+| ✅ | **Module 13.1** | **M365 Troubleshooting:** Enterprise diagnostic scenarios: Exchange mail flow bottlenecks, Entra Connect sync collisions, Teams call quality/jitter, SharePoint permission sprawl, and OneDrive sync locks. | [4. M365_Troubleshooting.md](./3.%20Microsoft%20365/4.%20M365_Troubleshooting.md) |
+
+### Phase 6: PowerShell Automation & Scripting
+
+| Status | Module | Description | Link |
+|--------|--------|-------------|------|
+| ✅ | **Module 14** | **PowerShell Automation & Scripting:** Progressive 3-tier enterprise automation curriculum: Beginner (.NET object pipeline, Test-NetConnection, M365 license audits), Intermediate (error handling, socket port scanning, bulk provisioning, mailbox auditing), and Advanced (multi-threaded runspaces, direct Graph REST API batching, pktmon packet capture, self-healing watchdogs). | [4. PowerShell_Automation](./4.%20PowerShell_Automation/) |
 
 ---
 
 ## Chapter 4: Summary and Next Steps
 
-### 4.1 Quick Summary (6 Points)
-1. The curriculum is divided into five major phases: **Core Fundamentals**, **Networking**, **Cloud Infrastructure**, **SRE/DevOps**, and **Microsoft 365**.
+### 4.1 Quick Summary (7 Points)
+1. The curriculum is divided into six major phases: **Core Fundamentals**, **Networking**, **Cloud Infrastructure**, **SRE/DevOps**, **Microsoft 365**, and **PowerShell Automation**.
 2. **Phase 1** builds the foundation of how computers and operating systems work.
-3. **Phase 2** covers networking from basic concepts to advanced architectures, plus a hands-on commands reference.
+3. **Phase 2** covers networking from basic concepts to advanced architectures, plus hands-on commands and real-time troubleshooting.
 4. **Phase 3** scales those computers up into massive, virtualized cloud data centers.
 5. **Phase 4** introduces the automation and cultural practices to manage these systems safely.
-6. **Phase 5** covers Microsoft 365 administration end-to-end — from basic productivity apps and licensing through enterprise identity management, security (Zero Trust, Defender), compliance (Purview), and automation (Graph API, PowerShell).
+6. **Phase 5** covers Microsoft 365 administration end-to-end — from basic productivity apps and licensing through enterprise identity management, security (Zero Trust, Defender), compliance (Purview), and real-world troubleshooting.
+7. **Phase 6** equips engineers with production-grade PowerShell automation, scripting, and autonomous self-healing capabilities across hybrid environments.
 
 ### 4.2 Your Next Step
 Begin your journey by clicking on **[Module 1: Computer Fundamentals](./1.%20Fundamentals/1.%20Computer_Fundamentals/)**. Happy studying!
