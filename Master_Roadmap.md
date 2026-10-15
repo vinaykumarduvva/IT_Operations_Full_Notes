@@ -144,7 +144,7 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 
 | Status | Module | Description | Link |
 |--------|--------|-------------|------|
-| ✅ | **Module 14** | **PowerShell Automation & Scripting:** Progressive 3-tier enterprise automation curriculum: Beginner (.NET object pipeline, Test-NetConnection, M365 license audits), Intermediate (error handling, socket port scanning, bulk provisioning, mailbox auditing), and Advanced (multi-threaded runspaces, direct Graph REST API batching, pktmon packet capture, self-healing watchdogs). | [4. PowerShell_Automation](./4.%20PowerShell_Automation/) |
+| ✅ | **Module 14** | **PowerShell Automation & Scripting:** Progressive 3-tier enterprise automation curriculum: Beginner (.NET object pipeline, Test-NetConnection, M365 license audits), Intermediate (error handling, socket port scanning, bulk provisioning, mailbox auditing), and Advanced (multi-threaded runspaces, direct Graph REST API batching, pktmon packet capture, self-healing watchdogs). | [5. PowerShell_Automation](./5.%20PowerShell_Automation/) |
 
 ---
 
