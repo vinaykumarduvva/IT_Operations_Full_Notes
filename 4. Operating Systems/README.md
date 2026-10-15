@@ -34,7 +34,7 @@ This module provides exhaustive, textbook-grade study notes and real-world troub
 
 | Category | Study Notes & Architecture | Real-World Troubleshooting Guide | Key Coverage Topics |
 |---|---|---|---|
-| **Windows** | [Windows_Operating_System.md](./Windows/Windows_Operating_System.md) | [Windows_Troubleshooting.md](./Windows/Windows_Troubleshooting.md) | Windows NT Kernel, HAL, Executive Services, Win32 API, NTFS & ReFS, Registry, Active Directory, WinDbg BSOD crash analysis, Resource Monitor, Process Explorer. |
+| **Windows** | [Windows_Operating_System.md](./Windows/Windows_Operating_System.md)<br>[Windows_Server_vs_Desktop.md](./Windows/Windows_Server_vs_Desktop.md) | [Windows_Troubleshooting.md](./Windows/Windows_Troubleshooting.md) | Windows NT Kernel, HAL, Executive Services, Win32 API, NTFS & ReFS, Registry, Active Directory, Server vs Desktop architecture, WinDbg BSOD crash analysis. |
 | **Linux** | [Linux_Operating_System.md](./Linux/Linux_Operating_System.md) | [Linux_Troubleshooting.md](./Linux/Linux_Troubleshooting.md) | Linux Monolithic Kernel, CFS (Completely Fair Scheduler), VFS, ext4/Btrfs, Bash, POSIX Syscalls, SELinux/AppArmor, Kernel Panics (`kdump`), OOM Killer, systemd. |
 | **UNIX** | [UNIX_Operating_System.md](./UNIX/UNIX_Operating_System.md) | [UNIX_Troubleshooting.md](./UNIX/UNIX_Troubleshooting.md) | Bell Labs history, UNIX Philosophy, BSD Family (FreeBSD/OpenBSD), Commercial UNIX (Solaris, AIX, HP-UX), ZFS & DTrace, `kgdb`/`mdb` crash dumps, SMF & rc.d. |
 | **macOS** | [macOS_Operating_System.md](./macOS/macOS_Operating_System.md) | [macOS_Troubleshooting.md](./macOS/macOS_Troubleshooting.md) | NeXTSTEP roots, Darwin & XNU Hybrid Kernel (Mach + BSD + I/O Kit), Apple Silicon UMA (16 KB pages), APFS & Signed System Volume, Grand Central Dispatch (GCD), SIP, TCC, Rosetta 2, launchd. |
@@ -44,10 +44,11 @@ This module provides exhaustive, textbook-grade study notes and real-world troub
 
 ## Deliverables Checklist
 
-- [x] **Main Folder:** `1. Fundamentals/2. Operating_Systems/`
+- [x] **Main Folder:** `4. Operating Systems/`
 - [x] **Subfolders:**
   - [x] `Windows/`
     - [x] `Windows_Operating_System.md` (45 KB)
+    - [x] `Windows_Server_vs_Desktop.md` (24 KB)
     - [x] `Windows_Troubleshooting.md` (22 KB)
   - [x] `Linux/`
     - [x] `Linux_Operating_System.md` (49 KB)
