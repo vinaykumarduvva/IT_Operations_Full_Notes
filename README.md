@@ -18,11 +18,13 @@ The roadmap provides a visual, step-by-step flowchart connecting all the modules
 
 New to troubleshooting? Begin with the **[Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md)**. It explains a safe, repeatable way to collect evidence, isolate the scope, protect data, and choose the right specialist guide—from a simple no-network issue to an advanced service incident.
 
+Already know the symptom? Use the **[Troubleshooting Index](./Troubleshooting_Index.md)**. Authors and reviewers should follow the **[Troubleshooting Documentation Standard](./Troubleshooting_Standards.md)** so every scenario identifies its level, safety conditions, verification, and escalation evidence.
+
 ---
 
 ## 📚 The Modules
 
-The curriculum is divided into four progressive phases. Click on any module to start studying!
+The curriculum is divided into six progressive phases. Click on any module to start studying!
 
 ### Phase 1: Core Engineering Fundamentals
 Understand the physical and logical foundations of modern computing.
@@ -51,6 +53,10 @@ Master the world's most deployed cloud productivity and identity platform.
 * 📧 **[Module 11: M365 Basics](./3.%20Microsoft%20365/1.%20M365_Basics.md)** — M365 ecosystem, SaaS model, licensing tiers, core productivity apps, Teams & SharePoint fundamentals, user management, and admin center navigation.
 * 🔐 **[Module 12: M365 Intermediate](./3.%20Microsoft%20365/2.%20M365_Intermediate.md)** — Entra ID, directory sync, Conditional Access, Exchange Online, SharePoint/OneDrive administration, Teams policies, Intune endpoint management, and PowerShell for M365.
 * 🛡️ **[Module 13: M365 Advanced](./3.%20Microsoft%20365/3.%20M365_Advanced.md)** — Zero Trust, Defender suite, PIM, Purview (DLP, Sensitivity Labels, Retention, eDiscovery), Graph API automation, hybrid Exchange, migrations, and disaster recovery.
+
+### Phase 6: PowerShell Automation & Scripting
+Build safe, repeatable administration and operations automation.
+* ⚡ **[Module 14: PowerShell Automation](./5.%20PowerShell_Automation/README.md)** — Object pipelines, error handling, Graph automation, concurrent operations, and a dedicated operations troubleshooting playbook.
 
 ---
 

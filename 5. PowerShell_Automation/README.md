@@ -32,6 +32,7 @@ This module provides exhaustive, hands-on documentation structured progressively
 | **Tier 1** | Beginner | [1. PowerShell_Beginner.md](./1.%20PowerShell_Beginner.md) | Object pipeline, `Get-Member`, `Test-NetConnection`, IP dumps, Graph & Exchange sessions, M365 license auditing. |
 | **Tier 2** | Intermediate | [2. PowerShell_Intermediate.md](./2.%20PowerShell_Intermediate.md) | Terminating error handling, `Write-Log`, raw socket port scanning, daily network health script, M365 bulk provisioning via CSV, Exchange delegation audit. |
 | **Tier 3** | Advanced | [3. PowerShell_Advanced.md](./3.%20PowerShell_Advanced.md) | Asynchronous runspaces, direct REST Graph API calls with batching and backoff (HTTP 429), Security Event ID 4625 brute-force hunting, automated `pktmon` packet capture, proactive self-healing with Teams webhooks. |
+| **Operations playbook** | Foundational–Advanced | [4. PowerShell_Troubleshooting.md](./4.%20PowerShell_Troubleshooting.md) | Execution policy and module failures, remoting, scheduled tasks, secrets, retries, idempotency, and safe bulk automation. |
 
 ---
 

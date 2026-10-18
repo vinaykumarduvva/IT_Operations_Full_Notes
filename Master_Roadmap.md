@@ -12,6 +12,8 @@ Each module builds perfectly on the last. By following this roadmap, you will tr
 
 When a system does not behave as expected, use the **[Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md)** before moving to a specialist scenario. It supplies the common safety checks, scope questions, and escalation criteria used throughout the curriculum.
 
+Use the **[Troubleshooting Index](./Troubleshooting_Index.md)** to find a guide from a symptom. New scenarios follow the **[Troubleshooting Documentation Standard](./Troubleshooting_Standards.md)**, including explicit safety, verification, and escalation requirements.
+
 ---
 
 ## Chapter 2: The Roadmap Diagrams
