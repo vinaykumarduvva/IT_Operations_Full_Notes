@@ -8,6 +8,8 @@
 
 This module provides exhaustive, textbook-grade study notes and real-world troubleshooting guides covering core operating system theory and the major operating system families used in modern enterprise infrastructure, development, embedded devices, and mission-critical systems.
 
+**New to troubleshooting?** Start with the shared [Troubleshooting Foundations field guide](../1.%20Fundamentals/5.%20Troubleshooting_Foundations.md) for safe first checks, evidence collection, and escalation guidance. Then use the operating-system-specific guides below for detailed diagnostics.
+
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                   MODULE 2: OPERATING SYSTEMS                                    │

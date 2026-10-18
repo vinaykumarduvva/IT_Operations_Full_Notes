@@ -2,6 +2,8 @@
 
 > **"macOS combines modern UNIX diagnostic rigor with proprietary Apple silicon and security frameworks. Troubleshooting effectively requires mastering the Mach-BSD hybrid kernel, the unified logging subsystem, APFS storage containers, and hardware root-of-trust guardrails."**
 
+**New to troubleshooting?** Begin with the shared [Troubleshooting Foundations field guide](../../1.%20Fundamentals/5.%20Troubleshooting_Foundations.md) for safe first checks, data-protection warnings, and an escalation checklist.
+
 ---
 
 ## Scenario 1: Kernel Panic & System Crash Analysis (Mach Traps & Kext Crashes)
@@ -516,6 +518,67 @@ alias abrew="/opt/homebrew/bin/brew"
 
 ---
 
+## Scenario 9: Mac Will Not Start, Cannot Sign In, or Is Stuck at the Login Window
+
+### The Problem
+A Mac shows a black screen, question-mark folder, progress bar that never finishes, repeated login prompt, FileVault recovery screen, or a user account that accepts the password but returns to the login window. This scenario covers the safe first response before advanced APFS, kernel, or security analysis.
+
+### Understanding the Cause (Beginner-Friendly)
+Startup and sign-in are separate stages. The Mac must find a bootable system volume, unlock it if FileVault is enabled, start macOS, and then load the user account and profile. The symptom tells you which stage is failing; a FileVault screen is not proof that the password is wrong, and an empty desktop is not proof that the files were deleted.
+
+> **Data-safety rule:** Do not erase, reinstall over, or remove a user account merely to get past a login problem. If the Mac contains work or irreplaceable data, record the screen shown and use the organization’s recovery or backup process first.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Rule Out Power and Display Issues
+
+1. Check the charger, cable, and power source. If possible, use an Apple-approved or known-good charger.
+2. Disconnect docks, drives, hubs, and external displays; then try a normal startup once.
+3. For a portable Mac, allow it to charge for several minutes before retrying.
+4. If there is no display but signs of power, test the built-in display without a dock and, if appropriate, a known-good external display.
+
+Stop and arrange hardware support for liquid damage, a swollen battery, unusual heat, burning smell, or repeated unexpected shutdowns.
+
+#### Step 2: Identify the Startup Stage
+
+| Screen or symptom | What it usually means | Safe next step |
+|---|---|---|
+| Question-mark folder | Startup disk cannot be found | Enter macOS Recovery; inspect Disk Utility; do not erase the disk |
+| FileVault recovery prompt | Startup disk needs an authorized user or recovery key | Use the verified recovery process; do not guess recovery keys repeatedly |
+| Progress bar stalls after sign-in | Login item, profile, disk space, or system extension may be involved | Try Safe Mode and check available storage/logs |
+| Password returns to login screen | Account/profile issue or wrong keyboard layout | Verify keyboard/input source; try an approved local-admin recovery path |
+| Desktop loads but files seem missing | Different account, temporary environment, or sync issue | Check the logged-in account and home folder before changing anything |
+
+#### Step 3: Start in Recovery or Safe Mode
+
+- **Apple silicon:** Shut down the Mac. Press and hold the power button until **Loading startup options** appears, then choose **Options** for Recovery.
+- **Intel Mac:** Start the Mac and immediately hold **Command-R** for Recovery.
+- **Safe Mode:** Use the startup options screen on Apple silicon (select the disk, hold **Shift**, then choose **Continue in Safe Mode**). On Intel Macs, hold **Shift** while starting.
+
+Safe Mode is a diagnostic startup that limits third-party items and performs basic checks. If it works, use it to capture evidence and identify a login item or extension; do not assume it has permanently repaired the cause.
+
+#### Step 4: Inspect Storage Without Erasing It
+
+In Recovery, open **Disk Utility → View → Show All Devices**. Select a volume/container and use **First Aid** only after confirming the correct target. In Terminal, the following are read-only checks:
+
+```bash
+diskutil list
+diskutil apfs list
+df -h
+```
+
+If Disk Utility reports unrepairable errors, the volume disappears, or the Mac repeatedly asks to initialize a disk, stop. Preserve recovery information and escalate for data recovery or hardware service.
+
+#### Step 5: Recover Account Access Through Approved Channels
+
+Use the organization’s MDM, local-admin, or Apple Account recovery process after validating the user’s identity. A FileVault-enabled Mac may require an authorized Secure Token user or a stored recovery key. Never request, publish, or paste a recovery key into an unapproved system.
+
+#### Step 6: Verify the Outcome
+
+Confirm that the user reaches the intended account, can open a known local file, network services reconnect, and no unexpected recovery prompt remains. Record the macOS version, Mac type (Apple silicon/Intel), first screen observed, and any Disk Utility result for follow-up.
+
+---
+
 ## macOS Troubleshooting Quick-Reference Cheat Sheet
 
 | Task | Primary CLI Command / Diagnostic Tool | Expected Output / Action |
@@ -530,3 +593,4 @@ alias abrew="/opt/homebrew/bin/brew"
 | **Inspect Service Crashes** | `sudo launchctl list`, `plutil -lint file.plist` | Status `78` = permissions; status `1` = crash |
 | **Install Rosetta 2** | `softwareupdate --install-rosetta --agree-to-license` | Enables Intel x86_64 execution on ARM64 |
 | **Real-time Unified Logs** | `log stream --predicate 'process == "kernel"' --info` | Streams live kernel ring buffer events |
+| **Startup / Sign-In** | Recovery startup options, Safe Mode, `diskutil list` | Isolate power, boot-volume, FileVault, or profile boundary safely |

@@ -10,6 +10,8 @@ Welcome to the **Complete Mastery Curriculum**. This document serves as your mas
 
 Each module builds perfectly on the last. By following this roadmap, you will transition from understanding the basic components of a computer to deploying modern, highly reliable applications on global cloud infrastructure.
 
+When a system does not behave as expected, use the **[Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md)** before moving to a specialist scenario. It supplies the common safety checks, scope questions, and escalation criteria used throughout the curriculum.
+
 ---
 
 ## Chapter 2: The Roadmap Diagrams

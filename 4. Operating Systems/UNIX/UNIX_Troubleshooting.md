@@ -2,6 +2,8 @@
 
 > **"In UNIX, everything is designed to be inspected, understood, and repaired. The operating system does not hide behind abstraction layers; it hands you the tools to inspect every kernel data structure, every file system block, and every running thread."**
 
+**New to troubleshooting?** Begin with the shared [Troubleshooting Foundations field guide](../../1.%20Fundamentals/5.%20Troubleshooting_Foundations.md) for safe first checks, data-protection warnings, and an escalation checklist.
+
 ---
 
 ## Scenario 1: Kernel Panic & System Crash Dump Analysis
@@ -848,6 +850,72 @@ pfctl -f /etc/pf.conf
 
 ---
 
+## Scenario 9: Remote SSH Access Fails While the UNIX Host Is Otherwise Reachable
+
+### The Problem
+An administrator receives **“Connection refused,” “Connection timed out,” “Permission denied (publickey),”** or a host-key warning when connecting to a FreeBSD, Solaris/illumos, or AIX server. The server may still answer monitoring checks or console access.
+
+### Understanding the Cause (Beginner-Friendly)
+Remote access passes through separate gates: network path, firewall, SSH service, account authorization, and key/host trust. The error identifies the first gate that failed:
+
+| Error | Usually means |
+|---|---|
+| `Connection timed out` | Packets are not reaching the server or the reply is blocked |
+| `Connection refused` | Host is reachable but no service is listening on the target port |
+| `Permission denied` | SSH reached the server, but the account, key, or policy was rejected |
+| Host-key changed warning | Identity key changed; treat it as a possible security event until verified |
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Test the Path from a Permitted Client
+
+```bash
+# Substitute the approved hostname and port.
+ping server.example.net
+nc -zvw 3 server.example.net 22
+ssh -vvv user@server.example.net
+```
+
+`ssh -vvv` shows the stage at which the client stops. Share only the relevant error lines; redact usernames, addresses, and key material as required.
+
+#### Step 2: Confirm That SSH Is Running and Listening
+
+Use console or out-of-band access rather than weakening firewall rules remotely.
+
+| Platform | Service check | Listening-port check |
+|---|---|---|
+| FreeBSD | `service sshd status` | `sockstat -4 -l -P tcp -p 22` |
+| Solaris / illumos | `svcs -xv svc:/network/ssh:default` | `netstat -an \| grep '\\.22 '` |
+| AIX | `lssrc -s sshd` | `netstat -an \| grep '\\.22 '` |
+
+If SSH is not running, read its service log and configuration before starting or restarting it. A failed start commonly indicates a syntax error, missing host key, full filesystem, or unavailable dependency.
+
+#### Step 3: Validate the Server-Side Account and Key Permissions
+
+Check that the intended account exists, is not locked or expired, has a valid shell, and has the correct home directory ownership. For key-based access, SSH normally rejects overly permissive settings:
+
+```bash
+# Run as the affected user or an authorized administrator.
+ls -ld "$HOME" "$HOME/.ssh"
+ls -l "$HOME/.ssh/authorized_keys"
+
+# Typical secure permissions for OpenSSH key authentication
+chmod 700 "$HOME/.ssh"
+chmod 600 "$HOME/.ssh/authorized_keys"
+```
+
+Do not copy a private key to the server. The server should hold only the user’s public key in `authorized_keys`. Also avoid enabling direct root login as a quick workaround; use a named administrative account and the platform’s approved privilege process.
+
+#### Step 4: Check Firewall and Access Policy
+
+Confirm that the source network, destination address, port, and protocol are authorized in the host firewall and network firewall. Check SSH allow/deny lists and, on Solaris/illumos, service properties; on AIX, check TCP wrappers or local policy where used. Make the smallest approved rule change and document it.
+
+#### Step 5: Treat Host-Key Warnings as a Security Check
+
+An SSH host-key warning can occur after a legitimate rebuild, but it can also indicate that traffic is being intercepted. Verify the new fingerprint using a trusted console, asset record, or administrator before updating `known_hosts`. Never bypass verification simply to suppress the warning.
+
+---
+
 ## UNIX Diagnostics Quick-Reference Cheat Sheet
 
 | Task | FreeBSD / BSD | Solaris / illumos | AIX |
@@ -862,3 +930,4 @@ pfctl -f /etc/pf.conf
 | **File Attributes / ACLs** | `ls -lo`, `chflags`, `getfacl` | `ls -v`, `getfacl`, `setfacl` | `aclget <file>`, `aclput` |
 | **Service Control** | `service <name> status/restart` | `svcs -xv`, `svcadm restart` | `lssrc -a`, `startsrc -s <name>` |
 | **Socket & Network Queue** | `netstat -Lan`, `sockstat -4` | `netstat -an`, `ipadm show-addr` | `netstat -v`, `netstat -an` |
+| **SSH Access** | `service sshd status`, `sockstat` | `svcs -xv`, `netstat` | `lssrc -s sshd`, `netstat` |

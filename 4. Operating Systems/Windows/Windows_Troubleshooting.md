@@ -2,6 +2,8 @@
 
 > **"The best troubleshooter is not the one who fixes the most problems, but the one who understands the system deeply enough to find the root cause."**
 
+**New to troubleshooting?** Begin with the shared [Troubleshooting Foundations field guide](../../1.%20Fundamentals/5.%20Troubleshooting_Foundations.md) for safe first checks, data-protection warnings, and an escalation checklist.
+
 ---
 
 ## Scenario 1: Blue Screen of Death (BSOD) — Kernel Panic Analysis
@@ -566,6 +568,505 @@ Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
 
 ---
 
+## Scenario 9: Slow Boot & Startup Optimization
+
+### The Problem
+The computer takes 3–5 minutes (or more) from power-on to a usable desktop. Users see a black screen, a spinning wheel, or the desktop appears but remains unresponsive for an extended period. This is one of the most common end-user complaints.
+
+### Understanding the Cause (Beginner-Friendly)
+When Windows boots, it must load the kernel, start essential services, apply Group Policy, connect to the network, and then launch all programs configured to run at startup. Any of these steps can be slow:
+- **Too many startup programs:** Each program added to startup extends boot time.
+- **Slow or failing hard drive:** A traditional HDD with bad sectors takes much longer than an SSD.
+- **Heavy Group Policy processing:** In domain environments, GPOs can take minutes to apply (especially if they map network drives or install printers).
+- **Windows Update pending operations:** After an update, the first boot applies changes and can be slow.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Measure Boot Time
+```powershell
+# Check last boot time
+systeminfo | findstr /C:"System Boot Time"
+
+# Use the Event Viewer to see exact boot duration:
+# Event Viewer → Applications and Services Logs → Microsoft → Windows → Diagnostics-Performance → Operational
+# Look for Event ID 100 — "Windows has started"
+# The "BootTime" field shows total boot duration in milliseconds
+Get-WinEvent -LogName "Microsoft-Windows-Diagnostics-Performance/Operational" -MaxEvents 5 |
+    Where-Object { $_.Id -eq 100 } |
+    ForEach-Object { [PSCustomObject]@{
+        Date = $_.TimeCreated
+        BootTimeSeconds = [math]::Round($_.Properties[1].Value / 1000, 1)
+    }} | Format-Table
+```
+
+#### Step 2: Identify Slow Startup Programs
+```
+1. Open Task Manager: Ctrl + Shift + Esc
+2. Click the "Startup" tab
+3. Sort by "Startup Impact" — disable any "High" impact programs you don't need at boot
+4. Right-click → Disable
+```
+
+```powershell
+# PowerShell: List all startup items
+Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location | Format-Table -AutoSize
+```
+
+#### Step 3: Analyze Boot with Windows Performance Recorder
+For advanced analysis:
+```powershell
+# Record a boot trace
+# 1. Open Command Prompt as Administrator:
+xperf -on DiagEasy+Latency -stackwalk Profile -BufferSize 512 -MaxBuffers 512 -MaxFile 1024 -FileMode Circular
+# 2. Reboot, let boot complete
+# 3. Stop trace: xperf -stop
+# 4. Analyze with Windows Performance Analyzer (WPA)
+```
+
+#### Step 4: Remediation
+
+| Cause | Fix |
+|---|---|
+| **Too many startup programs** | Disable non-essential items in Task Manager → Startup tab |
+| **Slow HDD** | Upgrade to an SSD — the single most impactful performance improvement |
+| **Outdated drivers** | Update chipset, storage controller, and BIOS/UEFI firmware |
+| **Heavy services** | Check `services.msc` for unnecessary services set to "Automatic" |
+| **Pending updates** | Let Windows Update complete: `Settings → Update & Security → Check for Updates` |
+| **Fast Startup issues** | Disable Fast Startup if causing problems: `powercfg -h off` |
+
+---
+
+## Scenario 10: Disk Space Exhaustion & Cleanup
+
+### The Problem
+The user receives a warning: `"Low Disk Space — You are running out of disk space on Local Disk (C:)"`. Applications crash, Windows Update fails, and the system becomes unstable. In extreme cases, the system cannot boot properly.
+
+### Understanding the Cause (Beginner-Friendly)
+Disk space fills up gradually from:
+- **Windows Update cache:** Downloaded updates accumulate in `C:\Windows\SoftwareDistribution`.
+- **Temporary files:** Application crashes and installations leave orphaned temp files.
+- **User data:** Downloads folder, desktop, and browser caches grow without limit.
+- **System Restore points:** Each restore point consumes several gigabytes.
+- **Hibernation file:** `hiberfil.sys` consumes RAM-sized space (e.g., 16 GB RAM = 16 GB file).
+- **WinSxS (Component Store):** Windows keeps old versions of updated system files for rollback.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Identify What's Consuming Space
+```powershell
+# Check drive space
+Get-PSDrive -PSProvider FileSystem | Select-Object Name,
+    @{N="Used(GB)";E={[math]::Round($_.Used/1GB,2)}},
+    @{N="Free(GB)";E={[math]::Round($_.Free/1GB,2)}},
+    @{N="Total(GB)";E={[math]::Round(($_.Used+$_.Free)/1GB,2)}}
+
+# Find largest folders on C: drive
+Get-ChildItem -Path "C:\" -Directory -Force -ErrorAction SilentlyContinue |
+    ForEach-Object { [PSCustomObject]@{
+        Folder = $_.FullName
+        SizeGB = [math]::Round((Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB, 2)
+    }} | Sort-Object SizeGB -Descending | Select-Object -First 15 | Format-Table -AutoSize
+```
+
+#### Step 2: Run Disk Cleanup (Built-In)
+```cmd
+:: Launch Disk Cleanup with system file options
+cleanmgr /d C: /sageset:1
+:: Check all options including Windows Update Cleanup and Previous Installations
+cleanmgr /d C: /sagerun:1
+```
+
+```powershell
+# Automated cleanup via DISM
+DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase
+
+# Clear Windows temp files
+Remove-Item -Path "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+#### Step 3: Check and Reduce Specific Space Consumers
+```powershell
+# Check hibernation file size and disable if not needed
+Get-Item "C:\hiberfil.sys" -Force -ErrorAction SilentlyContinue | Select-Object Length
+# Disable hibernation to free space:
+powercfg -h off
+
+# Check System Restore usage
+vssadmin list shadowstorage
+# Reduce System Restore allocation:
+vssadmin resize shadowstorage /for=C: /on=C: /maxsize=5GB
+
+# Check WinSxS (Component Store) size
+DISM /Online /Cleanup-Image /AnalyzeComponentStore
+```
+
+#### Step 4: Remediation
+
+| Space Consumer | Fix |
+|---|---|
+| **Windows Update cache** | Run Disk Cleanup with "Windows Update Cleanup" checked |
+| **Temp files** | Delete `%TEMP%` and `C:\Windows\Temp` contents |
+| **Downloads folder** | Review and delete old downloads |
+| **Hibernation** | `powercfg -h off` (saves RAM-equivalent space) |
+| **System Restore** | Reduce allocation or delete old restore points |
+| **WinSxS** | `DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase` |
+| **Browser cache** | Clear cache in Chrome/Edge settings, or enable auto-clear on exit |
+
+---
+
+## Scenario 11: Printer & Peripheral Troubleshooting
+
+### The Problem
+A user reports that their printer is not working. Symptoms include:
+- Print jobs sit in the queue but never print.
+- The printer is listed as "Offline" even though it's powered on and connected.
+- The printer produces blank pages or garbled text.
+- A newly connected USB device (scanner, headset, webcam) is not recognized.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Check Printer Queue for Stuck Jobs
+```powershell
+# View all print jobs in the queue
+Get-PrintJob -PrinterName "HP LaserJet Pro" | Format-Table Id, DocumentName, JobStatus
+
+# Clear a stuck print queue
+Stop-Service Spooler -Force
+Remove-Item -Path "C:\Windows\System32\spool\PRINTERS\*" -Force
+Start-Service Spooler
+```
+
+#### Step 2: Verify Printer Connectivity
+```powershell
+# For network printers — test connectivity
+Test-NetConnection -ComputerName "192.168.1.100" -Port 9100   # Raw printing port
+Test-NetConnection -ComputerName "192.168.1.100" -Port 631    # IPP (Internet Printing Protocol)
+
+# Check printer status
+Get-Printer | Select-Object Name, PortName, PrinterStatus, DriverName | Format-Table
+```
+
+#### Step 3: Fix Common Issues
+
+| Symptom | Diagnosis | Fix |
+|---|---|---|
+| **"Offline" status** | Network issue or WSD port mismatch | Re-add printer using direct IP port instead of WSD |
+| **Jobs stuck in queue** | Print Spooler service hung | Clear spooler: `Stop-Service Spooler; Remove-Item C:\Windows\System32\spool\PRINTERS\*; Start-Service Spooler` |
+| **Garbled output** | Wrong driver or corrupt driver | Uninstall and reinstall the printer driver from the manufacturer website |
+| **Blank pages** | Empty cartridge or hardware issue | Check ink/toner levels; run printer's built-in cleaning utility |
+| **USB device not recognized** | Missing driver or bad port | Try a different USB port; check Device Manager for unknown devices; install drivers |
+
+#### Step 4: Reinstall a Printer from Scratch
+```powershell
+# Remove existing printer
+Remove-Printer -Name "HP LaserJet Pro"
+
+# Add printer with direct IP port (more reliable than WSD)
+Add-PrinterPort -Name "IP_192.168.1.100" -PrinterHostAddress "192.168.1.100"
+Add-Printer -Name "HP LaserJet Pro" -DriverName "HP Universal Printing PCL 6" -PortName "IP_192.168.1.100"
+```
+
+---
+
+## Scenario 12: Application Crashes & Compatibility Issues
+
+### The Problem
+An application freezes, displays `"[Application] has stopped working"`, or crashes silently. Some older applications that worked on Windows 10 fail on Windows 11 with errors about missing DLLs or incompatible versions.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Check Event Viewer for Crash Details
+```powershell
+# Find recent application crash events
+Get-WinEvent -LogName Application -MaxEvents 50 |
+    Where-Object { $_.Id -eq 1000 -or $_.Id -eq 1026 } |
+    Select-Object TimeCreated, Id,
+        @{N="AppName";E={$_.Properties[0].Value}},
+        @{N="AppVersion";E={$_.Properties[1].Value}},
+        @{N="FaultModule";E={$_.Properties[3].Value}},
+        @{N="ExceptionCode";E={$_.Properties[6].Value}} |
+    Format-Table -AutoSize
+
+# Event ID 1000 = Application Error (crash with exception)
+# Event ID 1026 = .NET Runtime Error
+```
+
+#### Step 2: Check Reliability Monitor
+```
+1. Open: perfmon /rel
+2. This shows a timeline of application crashes, Windows failures, and software installs
+3. Click on a red X to see which application crashed and the error details
+4. Useful for finding patterns (e.g., app crashes every day at 2 PM = scheduled task conflict)
+```
+
+#### Step 3: Run in Compatibility Mode
+For older applications that don't work on newer Windows versions:
+```
+1. Right-click the application → Properties → Compatibility tab
+2. Check "Run this program in compatibility mode for:"
+3. Select the OS version the app was designed for (e.g., Windows 7, Windows 8)
+4. Also try: "Run as administrator" and "Disable fullscreen optimizations"
+```
+
+#### Step 4: Repair or Reinstall the Application
+```powershell
+# Check if the app has a built-in repair option
+# Settings → Apps → Installed Apps → Select app → Modify / Repair
+
+# For Microsoft Store apps:
+Get-AppxPackage *appname* | Reset-AppxPackage
+
+# For Office apps:
+# Control Panel → Programs → Microsoft 365 → Change → Quick Repair (or Online Repair)
+```
+
+---
+
+## Scenario 13: Group Policy Not Applying (Domain Environments)
+
+### The Problem
+In a corporate Active Directory environment, a Group Policy setting (mapped drive, software installation, security setting, or desktop restriction) is not taking effect on a user's computer. The policy works for other users or computers in the same OU.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Check Which Policies Are Applied
+```powershell
+# Generate a full Group Policy results report
+gpresult /R
+# Scroll through the output to see:
+# - Applied Group Policy Objects (GPOs)
+# - Denied Group Policy Objects (and the reason)
+
+# For a detailed HTML report:
+gpresult /H C:\Temp\GPReport.html
+# Open the HTML file — it shows every setting and whether it succeeded or failed
+```
+
+#### Step 2: Force a Group Policy Update
+```cmd
+:: Force an immediate Group Policy refresh (doesn't require reboot)
+gpupdate /force
+
+:: If policies still don't apply, try with a reboot:
+gpupdate /force /boot /logoff
+```
+
+#### Step 3: Common Reasons GPO Doesn't Apply
+
+| Reason | Diagnostic Check | Fix |
+|---|---|---|
+| **Computer not in the correct OU** | `gpresult /R` shows OU path | Move computer to the correct OU in ADUC |
+| **Security filtering excludes the user/computer** | Check GPO → Scope → Security Filtering | Add the user/group to Security Filtering |
+| **WMI filter blocking** | GPO has a WMI filter that evaluates to false | Check the WMI query; test manually: `wmic path Win32_OperatingSystem get Caption` |
+| **GPO link disabled** | GPO is linked to OU but the link is disabled | Enable the link in GPMC |
+| **Loopback processing** | Computer and user are in different OUs | Configure Loopback Processing Mode if needed |
+| **DNS/DC connectivity** | Client can't reach a domain controller | Check `nltest /dsgetdc:corp.com`; fix DNS |
+| **Slow link detection** | Client on VPN detected a "slow link" and skipped GPO | Adjust slow link threshold or configure GPO to apply over slow links |
+
+#### Step 4: Detailed Troubleshooting
+```powershell
+# Check DC connectivity and site assignment
+nltest /dsgetdc:corp.com
+nltest /dsgetsite
+
+# Check if the client can read the SYSVOL share (GPO files)
+dir \\corp.com\SYSVOL\corp.com\Policies
+
+# Test GPO replication between DCs
+repadmin /replsummary
+```
+
+---
+
+## Scenario 14: Remote Desktop (RDP) Connection Failures
+
+### The Problem
+An administrator or remote worker attempts to connect to a machine via Remote Desktop and receives one of these errors:
+- `"Remote Desktop can't connect to the remote computer"`
+- `"The connection was denied because the user account is not authorized for remote login"`
+- `"An authentication error has occurred. The function requested is not supported"` (CredSSP error)
+- Connection hangs at `"Configuring remote session..."` then drops
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Verify RDP is Enabled on the Target Machine
+```powershell
+# Check if Remote Desktop is enabled
+Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections
+# fDenyTSConnections = 0 means RDP is ENABLED
+# fDenyTSConnections = 1 means RDP is DISABLED
+
+# Enable RDP via PowerShell (if disabled):
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
+
+#### Step 2: Test Network Connectivity to RDP Port
+```powershell
+# RDP uses TCP port 3389 by default
+Test-NetConnection -ComputerName "server01.corp.com" -Port 3389
+
+# If TcpTestSucceeded = False:
+# 1. Check if Windows Firewall is blocking: Get-NetFirewallRule -DisplayName "*Remote Desktop*"
+# 2. Check if a network firewall is blocking port 3389
+# 3. Check if the RDP port was changed: Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name PortNumber
+```
+
+#### Step 3: Fix Common RDP Errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| **"User account not authorized"** | User not in "Remote Desktop Users" group | Add user: `net localgroup "Remote Desktop Users" jdoe /add` |
+| **CredSSP / NLA error** | Network Level Authentication mismatch or outdated CredSSP | Apply Windows updates on both client and server; or temporarily disable NLA |
+| **Black screen after connecting** | Display driver issue or session conflict | Try `Ctrl+Alt+End` → Sign out; connect with `/admin` switch: `mstsc /v:server01 /admin` |
+| **"Remote session disconnected"** | Licensing issue (RD Session Host) | Check RDS licensing: `licmgr.exe`; install valid CALs |
+| **Slow/laggy session** | Bandwidth or display settings | Reduce color depth; disable visual effects; use UDP transport (RDP 8+) |
+
+#### Step 4: Connect Using Command Line
+```cmd
+:: Quick RDP connection from command line
+mstsc /v:server01.corp.com
+
+:: Connect to admin session (bypasses normal session limit)
+mstsc /v:server01.corp.com /admin
+
+:: Connect with specific screen size
+mstsc /v:server01.corp.com /w:1920 /h:1080
+```
+
+---
+
+## Scenario 15: Windows Sign-In Fails or a Temporary User Profile Loads
+
+### The Problem
+A person can reach the Windows sign-in screen but sees **“We can’t sign in to your account,”** is placed in a temporary profile, finds an empty desktop, or receives **“The User Profile Service failed the sign-in.”** The profile may work on a different device, and the original files are often still on the disk.
+
+### Understanding the Cause (Beginner-Friendly)
+A Windows account and its **profile** are related but different. The account proves who the person is; the profile is the local folder and settings Windows loads for that person. A full disk, bad permissions, antivirus lock, interrupted update, or damaged profile registry entry can stop Windows from loading the profile even when the password is correct.
+
+> **Data-safety rule:** A temporary profile does not mean the original files are gone. Do not delete `C:\Users\<name>`, reset the account, or create a replacement profile until an authorized administrator has located and backed up the original data.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Confirm What Loaded
+
+1. Note the full message and the account name.
+2. Check whether the desktop looks new and whether the expected user folder is still present under `C:\Users`.
+3. Sign out and try once more. If it is a managed device, also confirm that the user is using the correct work account rather than a personal Microsoft account.
+4. Check that the system drive has free space; a full drive can prevent profile and sign-in services from writing required files.
+
+```powershell
+# Check current identity and profile path
+whoami
+$env:USERPROFILE
+
+# Check free space on local drives
+Get-PSDrive -PSProvider FileSystem | Select-Object Name,
+    @{N='FreeGB';E={[math]::Round($_.Free / 1GB, 2)}}
+```
+
+#### Step 2: Read the Profile Service Events
+
+Open **Event Viewer → Windows Logs → Application** and filter for source **User Profile Service**, or use:
+
+```powershell
+Get-WinEvent -LogName Application -MaxEvents 100 |
+    Where-Object { $_.ProviderName -eq 'Microsoft-Windows-User Profiles Service' } |
+    Select-Object TimeCreated, Id, LevelDisplayName, Message |
+    Format-List
+```
+
+Useful event IDs include `1500`, `1508`, `1511`, and `1515`. Read the message: it commonly names a file, registry location, permission, or disk-space condition that is preventing the profile from loading.
+
+#### Step 3: Rule Out the Common, Reversible Causes
+
+| Finding | Meaning | Safe next action |
+|---|---|---|
+| Only one failed sign-in, no profile errors | Transient sign-in or network issue | Restart normally, then retry once |
+| Drive nearly full | Profile cannot write settings | Free space using approved cleanup; do not delete user files blindly |
+| Filesystem or disk errors | Storage may be unreliable | Back up data and follow the file-system/disk-health scenario |
+| Endpoint security quarantined a profile file | A security product may be blocking load | Ask the security administrator to review the detection; do not add a broad exclusion |
+| Temporary profile appears every time | Profile is damaged or inaccessible | Escalate for backup and profile repair/migration |
+
+#### Step 4: Repair or Rebuild Under an Approved Support Process
+
+Profile registry and permissions changes can make a working account unusable. An authorized administrator should first back up the user’s documents, desktop, browser data, and application-specific data; then follow the organization’s profile-repair procedure or migrate the user to a newly created profile. Reinstalling the operating system is a last resort, not the first repair.
+
+#### Step 5: Verify the Result
+
+Have the user sign in, open a known file, check desktop/documents, and launch the affected application. Confirm that the profile path is the intended one and that no temporary-profile warning remains.
+
+---
+
+## Scenario 16: A Windows Service Will Not Start or Stops Immediately
+
+### The Problem
+An application reports that its service is unavailable, a printer queue never processes jobs, a web server cannot listen, or Services shows **Stopped**, **Start Pending**, or **“Error 1053: The service did not respond.”**
+
+### Understanding the Cause (Beginner-Friendly)
+A service is an application that runs in the background, usually before anyone signs in. It can fail because of a bad configuration, a missing dependency, a denied service account, a port conflict, insufficient disk space, or an application crash. Repeatedly clicking **Start** does not identify which of these caused the failure.
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Inspect Status, Startup Type, and Dependencies
+
+```powershell
+# Replace ContosoService with the service's real service name (not necessarily its display name)
+Get-Service -Name 'ContosoService' | Format-List Name, DisplayName, Status, StartType
+
+# See the process ID and last status reported by the Service Control Manager
+sc.exe queryex ContosoService
+
+# List services that must be available first
+Get-CimInstance Win32_DependentService |
+    Where-Object { $_.Dependent -match 'ContosoService' } |
+    Select-Object Antecedent, Dependent
+```
+
+If a dependency is stopped, investigate **why** that dependency stopped before changing the dependent service.
+
+#### Step 2: Read the Exact Failure Event
+
+```powershell
+# Service Control Manager events from the last 24 hours
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Service Control Manager'; StartTime = (Get-Date).AddDays(-1) } |
+    Select-Object TimeCreated, Id, LevelDisplayName, Message |
+    Format-List
+```
+
+Also check the application’s own log. Event `7000`, `7001`, `7009`, `7031`, or `7034` is a clue, not a complete diagnosis; the adjacent message normally identifies the failed dependency, timeout, or executable.
+
+#### Step 3: Check the Service’s Basic Requirements
+
+| Check | Why it matters | Example evidence |
+|---|---|---|
+| Configuration syntax | A malformed config can cause an immediate exit | Service/application log names a line or file |
+| Service account | Password, “Log on as a service,” or file permission may be wrong | Event log shows logon failure or access denied |
+| Port availability | Two services cannot listen on the same IP/port | `netstat -ano` shows another PID using the port |
+| Disk space and file path | The service must read binaries and write logs/data | Missing path, access denied, or full volume |
+| Recent change | Update, certificate renewal, or policy may be the trigger | Change record matches first failure time |
+
+```powershell
+# Example: find which process is using TCP port 8080
+Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue |
+    Select-Object LocalAddress, LocalPort, State, OwningProcess
+```
+
+#### Step 4: Restart Only When It Is Safe
+
+For a non-production or approved maintenance window, a restart can confirm whether the failure is transient:
+
+```powershell
+# This interrupts the service. Use only with authorization.
+Restart-Service -Name 'ContosoService'
+Get-Service -Name 'ContosoService'
+```
+
+If it stops again, preserve the logs and escalate with the event IDs, service name, startup type, account type (not password), dependency status, and any recent changes. Do not change a service account to Local System or disable security controls merely to make it start.
+
+---
+
 ## Quick Reference: Diagnostic Command Cheat Sheet
 
 | Diagnostic Area | Command | Purpose |
@@ -582,6 +1083,14 @@ Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
 | **Boot Diagnostics** | `msconfig` | Configure boot options, safe boot |
 | **Startup Programs** | `Task Manager → Startup tab` or Autoruns | What runs at boot |
 | **Reliability History** | `perfmon /rel` | Timeline of crashes, errors, and installs |
+| **Boot Trace** | `Get-WinEvent -LogName "Microsoft-Windows-Diagnostics-Performance/Operational"` | Detailed boot timing |
+| **Disk Space** | `Get-PSDrive -PSProvider FileSystem` | Drive usage summary |
+| **Print Queue** | `Get-PrintJob -PrinterName "printer"` | View and manage print jobs |
+| **Group Policy** | `gpresult /R` or `gpresult /H report.html` | GPO application status |
+| **RDP Status** | `Test-NetConnection -Port 3389` | Remote Desktop connectivity |
+| **App Crashes** | `Get-WinEvent -LogName Application -Id 1000` | Application error events |
+| **Profile Load** | User Profile Service events; `$env:USERPROFILE` | Identify temporary/damaged profile without deleting data |
+| **Service Failure** | `Get-Service`, `sc.exe queryex`, Service Control Manager events | Identify dependency, account, configuration, or port failure |
 
 ---
 

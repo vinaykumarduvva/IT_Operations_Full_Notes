@@ -2,6 +2,8 @@
 
 > **"In embedded and real-time systems, software failures don't just produce error dialogs — they burn silicon, miss physical deadlines, drain batteries, or trigger hardware watchdog reboots. Troubleshooting requires diagnosing software, kernel data structures, and physical electrical signals simultaneously."**
 
+**New to troubleshooting?** Begin with the shared [Troubleshooting Foundations field guide](../../1.%20Fundamentals/5.%20Troubleshooting_Foundations.md) for safe first checks, data-protection warnings, and an escalation checklist.
+
 ---
 
 ## Scenario 1: Priority Inversion & Deadlock in a Real-Time OS (RTOS)
@@ -604,6 +606,66 @@ On iOS, the **Jetsam** kernel subsystem terminates processes that exceed strict 
 
 ---
 
+## Scenario 9: An Embedded Device Will Not Boot or a Newly Flashed Firmware Image Does Not Run
+
+### The Problem
+After power-up or a firmware update, an embedded controller appears dead, repeats a reset loop, produces no serial output, or remains in the bootloader instead of starting the application. Unlike a desktop, it may have no screen or error dialog.
+
+### Understanding the Cause (Beginner-Friendly)
+The first question is not “is the code broken?” An embedded device needs a stable power supply, the correct boot straps, a valid image at the expected flash address, and an execution path from reset. A wrong board target, bad cable, brownout, or bootloader mode can look exactly like a software crash.
+
+```text
+Power and reset stable?
+        ↓
+Correct boot mode selected?
+        ↓
+Programmer can identify the target?
+        ↓
+Expected firmware and vector table present?
+        ↓
+Early serial / LED / debugger evidence
+        ↓
+Application initialization and tasks
+```
+
+### Step-by-Step Diagnostic Procedure
+
+#### Step 1: Make the Hardware Safe and Reproducible
+
+1. Disconnect motors, actuators, or other hazardous loads before repeated resets or reflashes.
+2. Record the board revision, firmware version/hash, power source, programmer, boot-mode jumper state, and first observed behavior.
+3. Confirm the supply voltage at the board and, for intermittent resets, watch it during boot with suitable test equipment. A brownout can corrupt flash writes and mimic a watchdog reset.
+4. Use a known-good data cable; many USB cables provide power but no data.
+
+#### Step 2: Check Reset and Boot Mode Before Reflashing
+
+Verify the reset pin is not held low and that boot straps/jumpers select the intended application or bootloader. Consult the board schematic or vendor documentation—boot-pin meanings are board-specific. Restore the documented normal-boot position before deciding that the application image is faulty.
+
+#### Step 3: Obtain Non-Destructive Evidence
+
+Use serial output, an LED pattern, or debugger connection to locate the stage reached:
+
+```text
+No programmer connection       → power, cable, target voltage, reset/boot pins
+Programmer connects; no UART   → image address, clock/serial setup, early boot code
+UART prints then resets        → watchdog, hard fault, brownout, stack/heap issue
+Bootloader banner only         → boot selection or invalid/missing application image
+```
+
+Do not erase flash simply to “try again.” First save the existing image/configuration where the device and process allow it, and retain the programmer log.
+
+#### Step 4: Verify the Firmware Artifact and Target
+
+Before flashing, compare the artifact name, version, cryptographic hash/signature, build target, flash address, and board revision with the release record. A valid image for the wrong MCU family or address can overwrite a bootloader or appear to flash successfully but never run.
+
+Use the team’s approved programmer command and verify operation. For example, the tool should report the detected target, programmed address, and a successful verify/read-back result. Do not use an unverified image or disable secure boot/signature checks to work around a failed boot.
+
+#### Step 5: Escalate with the Right Evidence
+
+Escalate to firmware or hardware engineering when stable power and boot mode are confirmed but the device still cannot execute the validated image. Include the board revision, supply measurement, reset reason register (if available), serial capture, debugger/programmer log, image hash, and exact flash address. This distinguishes a hardware fault from a reproducible firmware defect.
+
+---
+
 ## Embedded & Specialized OS Troubleshooting Quick-Reference
 
 | Symptom | Probable Root Cause | Primary Diagnostic Command / Tool | Definitive Solution |
@@ -616,3 +678,4 @@ On iOS, the **Jetsam** kernel subsystem terminates processes that exceed strict 
 | **I2C Bus Permanently Busy** | Slave holding SDA low after reset | Voltage check on SDA pin with multimeter | Execute 9-clock software pin toggling routine |
 | **Periodic Unexplained Reboot** | Watchdog timer timeout | Read reset status register (`RCC->CSR`) | Use Task Monitor pattern across all active tasks |
 | **Mobile App Background Crash** | LMKD / Jetsam out-of-memory kill | `adb shell dumpsys meminfo`, `.ips` log | Evict caches on memory pressure alerts |
+| **Device Will Not Boot** | Power, reset, boot straps, wrong image/address | Multimeter/scope, serial console, programmer verify | Stabilize hardware; verify target and signed firmware before reflash |

@@ -14,6 +14,12 @@ The roadmap provides a visual, step-by-step flowchart connecting all the modules
 
 ---
 
+## 🧭 Start Here When Something Breaks
+
+New to troubleshooting? Begin with the **[Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md)**. It explains a safe, repeatable way to collect evidence, isolate the scope, protect data, and choose the right specialist guide—from a simple no-network issue to an advanced service incident.
+
+---
+
 ## 📚 The Modules
 
 The curriculum is divided into four progressive phases. Click on any module to start studying!
