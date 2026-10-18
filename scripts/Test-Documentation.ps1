@@ -13,6 +13,7 @@ $errors = [System.Collections.Generic.List[string]]::new()
 
 foreach ($file in $markdownFiles) {
     $lines = Get-Content -LiteralPath $file.FullName
+    $content = $lines -join "`n"
     $insideFence = $false
     $fenceStart = 0
     $headingOneCount = 0
@@ -53,6 +54,11 @@ foreach ($file in $markdownFiles) {
 
     if ($headingOneCount -ne 1) {
         $errors.Add("$($file.FullName) -> expected exactly one level-one heading; found $headingOneCount")
+    }
+
+    $containsScenario = $lines | Where-Object { $_ -match '^## Scenario' }
+    if ($null -ne $containsScenario -and $content -notmatch 'Troubleshooting Documentation Standard') {
+        $errors.Add("$($file.FullName) -> scenario guide must reference the Troubleshooting Documentation Standard")
     }
 }
 
