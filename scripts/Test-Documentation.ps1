@@ -1,22 +1,31 @@
 [CmdletBinding()]
 param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+    [string]$Root
 )
+
+if ([string]::IsNullOrWhiteSpace($Root)) {
+    $Root = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
+}
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$markdownFiles = Get-ChildItem -LiteralPath $Root -Recurse -File -Filter '*.md' |
-    Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' }
+$markdownFiles = @(Get-ChildItem -LiteralPath $Root -Recurse -File -Filter '*.md' |
+    Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' })
 
 $errors = [System.Collections.Generic.List[string]]::new()
 
 foreach ($file in $markdownFiles) {
-    $lines = Get-Content -LiteralPath $file.FullName
+    $lines = @(Get-Content -LiteralPath $file.FullName)
     $content = $lines -join "`n"
     $insideFence = $false
     $fenceStart = 0
     $headingOneCount = 0
+
+    if ($lines.Count -eq 0) {
+        $errors.Add("$($file.FullName) -> markdown file is empty")
+        continue
+    }
 
     for ($index = 0; $index -lt $lines.Count; $index++) {
         $lineNumber = $index + 1

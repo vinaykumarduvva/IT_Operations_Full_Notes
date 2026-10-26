@@ -1,5 +1,9 @@
 # Incident Case 1: Laptop Powers On but Display Remains Blank
 
+Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standards.md).
+
+---
+
 ## 1. Incident Summary
 
 **User Issue:** The laptop powers on, and the status and power indicators flash, but the display remains completely blank.

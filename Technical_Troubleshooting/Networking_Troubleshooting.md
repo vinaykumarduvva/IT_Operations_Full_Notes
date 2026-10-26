@@ -1,6 +1,12 @@
-# Task 1: Internet Connectivity Issue on a Personal Laptop
+# Networking Incident Scenarios & Troubleshooting Guide
 
-## 1. Incident Summary
+Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standards.md).
+
+---
+
+## Incident Case 1: Internet Connectivity Issue on a Personal Laptop
+
+### 1. Incident Summary
 
 **Issue:** The user reports that they cannot access the internet on their personal laptop and have an important meeting in 10 minutes.
 
@@ -15,9 +21,9 @@
 | Initial Status | Open |
 | Target Resolution | Within 10 minutes, if feasible |
 
-## 2. Troubleshooting and Resolution Procedure
+### 2. Troubleshooting and Resolution Procedure
 
-### Step 1: Understand the Issue (1 minute)
+#### Step 1: Understand the Issue (1 minute)
 
 I would ask the user a few quick questions:
 
@@ -28,7 +34,7 @@ I would ask the user a few quick questions:
 
 **Purpose:** Quickly determine whether the issue is related to the laptop, Wi-Fi network, or internet connection.
 
-### Step 2: Perform Basic Troubleshooting (2 minutes)
+#### Step 2: Perform Basic Troubleshooting (2 minutes)
 
 I would guide the user through these steps:
 
@@ -40,7 +46,7 @@ I would guide the user through these steps:
 
 **Expected outcome:** Identify and resolve common connectivity issues without making unnecessary system changes.
 
-### Step 3: Try an Alternative Connection (2 minutes)
+#### Step 3: Try an Alternative Connection (2 minutes)
 
 Since the meeting starts in 10 minutes, I would prioritize getting the user connected rather than spending too much time diagnosing the underlying problem.
 
@@ -55,7 +61,7 @@ If the laptop's Wi-Fi is not working, I would consider a USB tethering connectio
 
 **Expected outcome:** Restore internet access through an alternative network.
 
-### Step 4: Perform Additional Troubleshooting (3 minutes)
+#### Step 4: Perform Additional Troubleshooting (3 minutes)
 
 If the user still cannot connect, I would perform the following checks, provided an alternative connection is not already working.
 
@@ -92,7 +98,7 @@ Interpret the results:
 - **Ping fails:** Check the local network, gateway, and internet connection. Note that some networks block ICMP traffic, so a failed ping alone does not prove that internet access is unavailable.
 - **Both succeed but the browser fails:** Investigate browser settings, proxy configuration, VPN interference, or application-specific issues.
 
-### Step 5: Verify Meeting Access (2 minutes)
+#### Step 5: Verify Meeting Access (2 minutes)
 
 Once connectivity is restored:
 
@@ -108,7 +114,7 @@ Once connectivity is restored:
 
 ---
 
-## 3. Root Cause Analysis
+### 3. Root Cause Analysis
 
 The root cause cannot be confirmed until troubleshooting is completed.
 
@@ -120,7 +126,7 @@ Possible causes include:
 - Network adapter driver or hardware issue.
 - VPN or proxy configuration problems.
 
-## 4. Preventive Measures
+### 4. Preventive Measures
 
 After the meeting, I would recommend:
 
@@ -134,7 +140,7 @@ Since this is a **personal laptop**, I would also respect the user's privacy and
 
 ---
 
-## 5. Sample Interview Answer
+### 5. Sample Interview Answer
 
 If an interviewer asks how you would handle this situation, you can answer as follows:
 
@@ -150,15 +156,15 @@ After the meeting, I would investigate the underlying cause using appropriate ne
 
 My priority would be to minimize business disruption, restore the service quickly, and ensure the user can attend the meeting on time.
 
-### Key Interview Point
+#### Key Interview Point
 
 **Prioritize service restoration over complete root cause analysis when a user faces an immediate business deadline.** Restore connectivity using the fastest safe workaround, then investigate the underlying issue after the user is able to join the meeting.
 
 ---
 
-# Incident Case 2: Corporate Laptop Cannot Connect to the Internet
+## Incident Case 2: Corporate Laptop Cannot Connect to the Internet
 
-## 1. Incident Summary
+### 1. Incident Summary
 
 **Issue:** An employee cannot access the internet on their corporate laptop while working from the office. They have an important meeting in 10 minutes.
 
@@ -174,9 +180,9 @@ My priority would be to minimize business disruption, restore the service quickl
 | Initial Status | Open |
 | Target | Restore connectivity or provide an approved alternative before the meeting |
 
-## 2. Troubleshooting and Resolution
+### 2. Troubleshooting and Resolution
 
-### Step 1: Assess the Issue (1 minute)
+#### Step 1: Assess the Issue (1 minute)
 
 I would ask the employee a few quick questions:
 
@@ -188,7 +194,7 @@ I would ask the employee a few quick questions:
 
 **Purpose:** Determine whether the problem is isolated to the laptop or affects the office network.
 
-### Step 2: Perform Basic Network Checks (2 minutes)
+#### Step 2: Perform Basic Network Checks (2 minutes)
 
 I would guide the employee through the following checks:
 
@@ -200,7 +206,7 @@ I would guide the employee through the following checks:
 
 **Expected outcome:** Identify simple connectivity issues without making unnecessary changes to the corporate device.
 
-### Step 3: Restore Connectivity Using an Approved Alternative (2 minutes)
+#### Step 3: Restore Connectivity Using an Approved Alternative (2 minutes)
 
 Because the meeting starts in 10 minutes, I would prioritize service restoration.
 
@@ -212,7 +218,7 @@ Depending on company policy and available resources, I would consider:
 
 I would **not connect the corporate laptop to an unauthorized personal hotspot** or bypass corporate security controls without explicit authorization.
 
-### Step 4: Perform Network Diagnostics (3 minutes)
+#### Step 4: Perform Network Diagnostics (3 minutes)
 
 If the issue remains unresolved, I would perform basic diagnostics on the Windows laptop.
 
@@ -260,7 +266,7 @@ If IP connectivity works but DNS resolution fails, investigate the assigned corp
 
 **Important:** I would avoid resetting network settings, changing DNS servers, disabling security software, or modifying proxy settings without authorization, since these changes may disrupt corporate connectivity or violate security policies.
 
-### Step 5: Escalate and Verify (2 minutes)
+#### Step 5: Escalate and Verify (2 minutes)
 
 If the issue persists:
 
@@ -277,7 +283,7 @@ If the issue persists:
 
 ---
 
-## 3. Root Cause Analysis
+### 3. Root Cause Analysis
 
 The root cause must be confirmed through diagnostic evidence.
 
@@ -291,7 +297,7 @@ The root cause must be confirmed through diagnostic evidence.
 | Network access restriction | Review authentication, NAC, VLAN, or access-control policies |
 | Firewall or routing issue | Escalate to the network team to inspect relevant policies and routes |
 
-## 4. ITSM Ticket Resolution Notes
+### 4. ITSM Ticket Resolution Notes
 
 Use the following template after performing the actual troubleshooting.
 
@@ -311,7 +317,7 @@ Use the following template after performing the actual troubleshooting.
 
 **Status:** Resolved after successful validation. Otherwise, keep the incident open or escalated according to the service desk procedure.
 
-## 5. Sample Interview Answer
+### 5. Sample Interview Answer
 
 If the interviewer asks, "How would you handle this situation?", you can respond:
 
@@ -327,7 +333,7 @@ After the meeting, I would continue investigating the root cause, document the t
 
 My approach would be to minimize business disruption, maintain corporate security, and follow the incident management process.
 
-### Key Difference: Personal Laptop vs. Corporate Laptop
+#### Key Difference: Personal Laptop vs. Corporate Laptop
 
 | Personal Laptop | Corporate Laptop |
 |---|---|
@@ -337,5 +343,5 @@ My approach would be to minimize business disruption, maintain corporate securit
 | Escalation may involve the ISP or device manufacturer. | Escalation may involve the service desk, network team, or security team. |
 
 **Remember for interviews:** Demonstrate three priorities: **restore service quickly, protect corporate security, and document the incident accurately.**
----
+
 
