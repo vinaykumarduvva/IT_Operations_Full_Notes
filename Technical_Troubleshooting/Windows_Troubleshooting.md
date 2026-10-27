@@ -183,13 +183,26 @@ My priority would be to diagnose the issue systematically, avoid unnecessary har
 ### Key Interview Takeaway
 
 **Do not assume that a blank screen means the display is faulty.** First determine whether the laptop is completing startup, check an external monitor, and identify the manufacturer's flashing-light error code.
+---
 
-### To Narrow Down the Actual Fault
+### Incident Case 4: Blue Screen on Laptop Startup
 
-Please provide these three details:
+**Incident Category:** Windows / Operating System
 
-1. **Laptop brand:** Dell, HP, Lenovo, Acer, ASUS, or another brand.
-2. **Flashing pattern:** Which indicator flashes, and how many times before the pattern repeats?
-3. **Fan behavior:** Does the fan spin, and does the laptop appear to stay powered on?
+**Subcategory:** Blue Screen of Death (BSOD) / Startup Failure
 
-With these details, I can recommend more specific troubleshooting steps for the device.
+**Issue Summary:** The laptop powers on, and the status and power indicators flash, but the display shows a blue screen.
+
+**Recommended Troubleshooting:**
+1. Check whether a Blue Screen of Death (BSOD) error message or stop code is displayed.
+2. Disconnect external peripherals and restart the laptop if safe to do so.
+3. If Windows fails to start, access Windows Recovery Environment (WinRE).
+4. Attempt Startup Repair.
+5. If the issue persists, investigate recent driver updates, Windows updates, or hardware errors.
+
+**Priority:** Medium to High, depending on business impact and user availability.
+
+**Escalation:** Escalate to the Windows or hardware support team if recovery attempts fail or the flashing indicators suggest a hardware fault.
+
+**Classification Note:** Since the screen displays a blue screen, classify the incident under **Windows / Operating System** initially. If diagnostics identify a hardware failure, reclassify it under **Other / Hardware**.
+---
