@@ -185,24 +185,221 @@ My priority would be to diagnose the issue systematically, avoid unnecessary har
 **Do not assume that a blank screen means the display is faulty.** First determine whether the laptop is completing startup, check an external monitor, and identify the manufacturer's flashing-light error code.
 ---
 
-### Incident Case 4: Blue Screen on Laptop Startup
+# Incident Case 4: Laptop Displays a Blue Screen on Startup
 
-**Incident Category:** Windows / Operating System
+## 1. Incident Summary
 
-**Subcategory:** Blue Screen of Death (BSOD) / Startup Failure
+**User Issue:** The laptop powers on, and the power and status indicators flash, but the screen displays a solid blue screen.
 
-**Issue Summary:** The laptop powers on, and the status and power indicators flash, but the display shows a blue screen.
+**Objective:** Identify whether the issue is related to a Windows Blue Screen of Death (BSOD), an operating system startup failure, or a hardware problem, and restore the laptop to normal operation.
 
-**Recommended Troubleshooting:**
-1. Check whether a Blue Screen of Death (BSOD) error message or stop code is displayed.
-2. Disconnect external peripherals and restart the laptop if safe to do so.
-3. If Windows fails to start, access Windows Recovery Environment (WinRE).
-4. Attempt Startup Repair.
-5. If the issue persists, investigate recent driver updates, Windows updates, or hardware errors.
+| Incident Field | Details |
+|---|---|
+| Incident Type | Operating System / Startup Failure |
+| Primary Category | Windows |
+| Subcategory | BSOD / Boot Failure |
+| Affected Device | Laptop |
+| Priority | P2, depending on business impact |
+| User Impact | User cannot access the laptop |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
 
-**Priority:** Medium to High, depending on business impact and user availability.
+**Important:** A solid blue screen does not always indicate a BSOD. First, determine whether a Windows stop code or error message is displayed.
 
-**Escalation:** Escalate to the Windows or hardware support team if recovery attempts fail or the flashing indicators suggest a hardware fault.
+## 2. Troubleshooting Procedure
 
-**Classification Note:** Since the screen displays a blue screen, classify the incident under **Windows / Operating System** initially. If diagnostics identify a hardware failure, reclassify it under **Other / Hardware**.
+### Step 1: Gather Initial Information (1 minute)
+
+I would ask the user the following questions:
+
+1. Does the blue screen display a stop code or error message?
+2. Does the laptop restart automatically, or does it remain on the blue screen?
+3. Did the issue start after a Windows update, driver installation, or software change?
+4. Was the laptop dropped, exposed to liquid, or affected by a power interruption?
+5. Can the user access the BIOS/UEFI setup screen?
+
+**Purpose:** Determine whether the problem is related to Windows startup, a recent system change, or a possible hardware failure.
+
+### Step 2: Perform Basic Troubleshooting (2 minutes)
+
+I would perform the following checks:
+
+1. Disconnect external peripherals such as USB drives, docking stations, and external monitors.
+2. Verify that the laptop has a stable power supply.
+3. If the laptop is unresponsive, perform a manufacturer-approved power reset, provided there are no signs of electrical or liquid damage.
+4. Restart the laptop and observe whether Windows loads successfully.
+5. Record any error message or stop code displayed.
+
+**Expected outcome:** Determine whether the issue is temporary or persists during startup.
+
+**Precaution:** If the device shows signs of liquid damage, unusual heat, or electrical failure, stop troubleshooting and arrange a professional inspection.
+
+### Step 3: Access Windows Recovery Environment (WinRE) (2 minutes)
+
+If Windows cannot start normally, I would attempt to access Windows Recovery Environment.
+
+Depending on the device and its configuration, WinRE may appear automatically after repeated unsuccessful startups. Alternatively, I would use approved Windows recovery media or the manufacturer's recovery procedure.
+
+Once WinRE is available:
+
+1. Select **Troubleshoot**.
+2. Navigate to **Advanced options**.
+3. Select **Startup Repair**.
+4. Follow the on-screen instructions.
+5. Restart the laptop and check whether Windows loads.
+
+**Expected outcome:** Repair startup-related problems without reinstalling Windows or unnecessarily modifying user data.
+
+### Step 4: Investigate Recent Changes (2 minutes)
+
+If Startup Repair does not resolve the issue, I would investigate recent system changes.
+
+**A. Uninstall recent updates**
+
+Navigate to:
+
+**WinRE → Troubleshoot → Advanced options → Uninstall Updates**
+
+If the issue began immediately after a Windows update, consider uninstalling the latest applicable update.
+
+**B. Use Safe Mode**
+
+If available, navigate to:
+
+**WinRE → Troubleshoot → Advanced options → Startup Settings → Restart**
+
+Select the appropriate Safe Mode option.
+
+If Windows starts in Safe Mode, I would investigate:
+- Recently installed drivers.
+- Recently installed applications.
+- Windows updates.
+- Device Manager errors.
+- System logs and crash information, where available.
+
+**C. Identify the stop code**
+
+If a BSOD is displayed, record the stop code, such as `INACCESSIBLE_BOOT_DEVICE` or `CRITICAL_PROCESS_DIED`.
+
+The stop code helps narrow down the investigation, but it does not independently confirm the root cause.
+
+### Step 5: Perform Advanced Troubleshooting (2 minutes)
+
+If the issue persists, I would proceed with further diagnostics based on the available evidence.
+
+**A. Check system files**
+
+If Windows can start in Safe Mode, open Command Prompt as an administrator and run:
+
+```cmd
+sfc /scannow
+```
+
+This checks protected Windows system files and attempts to repair corrupted files.
+
+If system image corruption is suspected, use the appropriate DISM repair procedure for the Windows installation.
+
+**B. Check hardware**
+
+If the issue continues, run the manufacturer's hardware diagnostics to check memory, storage, and other components.
+
+**C. Review crash information**
+
+If available, examine Windows crash dumps and relevant event logs to identify possible driver, operating system, or hardware-related failures.
+
+**Important:** I would avoid resetting or reinstalling Windows until less disruptive recovery options have been considered and the user's data has been protected. Before advanced repair procedures, I would also check whether BitLocker recovery credentials may be required.
+
+### Step 6: Verify the Resolution (1 minute)
+
+After applying the corrective action, I would:
+
+1. Restart the laptop.
+2. Confirm that Windows loads to the sign-in screen.
+3. Verify that the user can sign in.
+4. Check that essential applications and network connectivity work.
+5. Confirm that the blue screen does not recur during the initial validation.
+
+If the problem persists or hardware failure is suspected, I would escalate the incident to the appropriate support team.
+
+*The time allocations are estimates. Recovery and hardware diagnostics may take longer than the available troubleshooting window.*
+
+---
+
+## 3. Root Cause Analysis
+
+The root cause cannot be confirmed until the error message and diagnostic results have been reviewed.
+
+| Possible Cause | Investigation |
+|---|---|
+| Corrupted Windows system files | Run System File Checker and appropriate DISM checks |
+| Faulty or incompatible driver | Review recent driver changes and Safe Mode behavior |
+| Problematic Windows update | Review update history and consider uninstalling the relevant update |
+| Boot configuration issue | Run Startup Repair and inspect boot-related errors |
+| Memory or storage failure | Run manufacturer-approved hardware diagnostics |
+| BIOS/firmware issue | Check manufacturer documentation and relevant firmware updates |
+| Unknown BSOD stop code | Review crash dumps and system logs |
+
+## 4. Resolution and Validation
+
+The corrective action will depend on the confirmed cause.
+
+| Identified Issue | Recommended Resolution |
+|---|---|
+| Startup files are corrupted | Run Startup Repair |
+| Recent Windows update caused the issue | Uninstall the relevant update if appropriate |
+| Faulty driver | Roll back or update the driver using an approved procedure |
+| Corrupted system files | Run SFC and, where appropriate, DISM |
+| Memory or storage hardware failure | Escalate for hardware repair or replacement |
+| Persistent operating system failure | Consider recovery or reinstallation after protecting user data |
+
+### Validation Checklist
+
+Before closing the incident, confirm that:
+
+- The laptop starts without displaying the blue screen.
+- Windows reaches the sign-in screen successfully.
+- The user can sign in.
+- Essential applications function normally.
+- No recurring startup errors are observed during validation.
+- The user confirms that the issue is resolved.
+
+---
+
+## 5. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Laptop powers on, but the screen displays a solid blue screen and Windows does not start normally.
+
+**Category:** Windows / Operating System / Startup Failure.
+
+**Business Impact:** User is unable to access the laptop and perform regular work.
+
+**Initial Checks:** Checked the power status, disconnected external peripherals, and recorded the displayed error message or stop code, if available.
+
+**Troubleshooting Performed:** Document the recovery procedures, startup repair attempts, recent update checks, system diagnostics, and actual results.
+
+**Root Cause:** Pending confirmation based on the BSOD stop code and diagnostic findings.
+
+**Resolution:** Record the corrective action taken after identifying the cause.
+
+**Validation:** Verify that Windows starts successfully, the user can sign in, and the system operates normally.
+
+**Status:** Open or Escalated until the issue is resolved and validated.
+
+## 6. Sample Interview Answer
+
+First, I would identify whether the blue screen is a Windows Blue Screen of Death or a display issue. I would ask the user whether an error message or stop code is displayed and whether the problem started after a recent Windows update or driver installation.
+
+I would begin with basic troubleshooting by disconnecting external peripherals and checking the power supply. If Windows cannot start normally, I would access Windows Recovery Environment and run Startup Repair.
+
+If the issue persists, I would investigate recent updates and drivers, attempt Safe Mode if available, and run appropriate system file checks. I would also review crash information and perform hardware diagnostics if necessary.
+
+If the issue cannot be resolved through standard troubleshooting, I would escalate it to the appropriate support team with the error code and diagnostic findings.
+
+After applying the fix, I would verify that Windows starts normally, the user can sign in, and essential applications work correctly. Finally, I would document the root cause, corrective action, and validation results in the incident ticket.
+
+My priority would be to restore the user's system safely while protecting their data and following standard IT incident management procedures.
+
+### Key Interview Takeaway
+
+**Classify this incident under Windows, specifically Operating System / Startup Troubleshooting.** Identify the stop code first, use the least disruptive recovery option, protect user data, and validate the system before closing the ticket.
 ---
