@@ -182,10 +182,12 @@ My priority would be to diagnose the issue systematically, avoid unnecessary har
 
 ### Key Interview Takeaway
 
-**Do not assume that a blank screen means the display is faulty.** First determine whether the laptop is completing startup, check an external monitor, and identify the manufacturer's flashing-light error code.
+**Do not assume that a blank screen means the display is faulty.** 
+
+First determine whether the laptop is completing startup, check an external monitor, and identify the manufacturer's flashing-light error code.
 ---
 
-# Incident Case 4: Laptop Displays a Blue Screen on Startup
+# Incident Case 2: Laptop Displays a Blue Screen on Startup
 
 ## 1. Incident Summary
 
