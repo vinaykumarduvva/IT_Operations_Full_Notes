@@ -1,10 +1,12 @@
-# Incident Case 1: Laptop Powers On but Display Remains Blank
+# Windows Incident Scenarios & Troubleshooting Guide
 
 Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standards.md).
 
 ---
 
-## 1. Incident Summary
+## Incident Case 1: Laptop Powers On but Display Remains Blank
+
+### 1. Incident Summary
 
 **User Issue:** The laptop powers on, and the status and power indicators flash, but the display remains completely blank.
 
@@ -22,9 +24,9 @@ Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standard
 
 **Important:** Flashing indicator patterns can represent specific hardware errors. Their meaning varies by manufacturer and model, so the exact pattern must be identified before drawing conclusions.
 
-## 2. Troubleshooting Procedure
+### 2. Troubleshooting Procedure
 
-### Step 1: Gather Initial Information (1 minute)
+#### Step 1: Gather Initial Information (1 minute)
 
 I would ask the user:
 
@@ -36,7 +38,7 @@ I would ask the user:
 
 **Purpose:** Determine whether the laptop is failing to start or whether it starts successfully but cannot display an image.
 
-### Step 2: Perform Basic Power Checks (2 minutes)
+#### Step 2: Perform Basic Power Checks (2 minutes)
 
 I would guide the user through these steps:
 
@@ -50,7 +52,7 @@ I would guide the user through these steps:
 
 **Safety precaution:** Do not open the laptop, disconnect an internal battery, or attempt hardware repairs without authorization and appropriate technical training.
 
-### Step 3: Check the Display (2 minutes)
+#### Step 3: Check the Display (2 minutes)
 
 The laptop may be running while its internal display is not working.
 
@@ -78,7 +80,7 @@ These observations can help, but they do not conclusively prove that the operati
 
 An external display test is useful, but a failed test alone does not establish that the motherboard or graphics hardware is defective.
 
-### Step 4: Interpret the Flashing Indicators (2 minutes)
+#### Step 4: Interpret the Flashing Indicators (2 minutes)
 
 Observe and record the indicator pattern.
 
@@ -102,7 +104,7 @@ Common possibilities include:
 
 **Important:** These are possible causes, not confirmed diagnoses. The indicator code and manufacturer documentation should guide the next step.
 
-### Step 5: Perform Manufacturer-Approved Diagnostics (2 minutes)
+#### Step 5: Perform Manufacturer-Approved Diagnostics (2 minutes)
 
 If the issue persists, I would:
 
@@ -118,7 +120,7 @@ If there are signs of liquid damage, a burning smell, unusual heat, or a swollen
 
 ---
 
-## 3. Root Cause Analysis
+### 3. Root Cause Analysis
 
 The root cause is **not yet confirmed**.
 
@@ -126,7 +128,7 @@ The most useful next step is to identify the manufacturer and interpret the flas
 
 For example, some manufacturers use specific combinations of power and battery light flashes to identify memory, BIOS, or motherboard errors. These codes are not universal.
 
-## 4. Resolution and Validation
+### 4. Resolution and Validation
 
 Once the cause has been identified, I would apply the appropriate corrective action.
 
@@ -146,7 +148,7 @@ After the repair, I would verify that:
 - The hardware diagnostic checks pass, where available.
 - The user can sign in and access the required applications.
 
-## 5. Sample ITSM Ticket Notes
+### 5. Sample ITSM Ticket Notes
 
 **Incident Summary:** Laptop powers on with flashing status and power indicators, but the display remains blank.
 
@@ -164,7 +166,7 @@ After the repair, I would verify that:
 
 **Status:** Open / Escalated until the issue is resolved and validated.
 
-## 6. Sample Interview Answer
+### 6. Sample Interview Answer
 
 First, I would assess the issue and gather information about the laptop's manufacturer, model, and flashing indicator pattern. I would also ask whether the issue started after a hardware incident, power interruption, or recent update.
 
@@ -180,16 +182,16 @@ Finally, I would document the troubleshooting steps, confirmed root cause, and c
 
 My priority would be to diagnose the issue systematically, avoid unnecessary hardware changes, and restore the user's device safely.
 
-### Key Interview Takeaway
+#### Key Interview Takeaway
 
 **Do not assume that a blank screen means the display is faulty.** 
 
 First determine whether the laptop is completing startup, check an external monitor, and identify the manufacturer's flashing-light error code.
 ---
 
-# Incident Case 2: Laptop Displays a Blue Screen on Startup
+## Incident Case 2: Laptop Displays a Blue Screen on Startup
 
-## 1. Incident Summary
+### 1. Incident Summary
 
 **User Issue:** The laptop powers on, and the power and status indicators flash, but the screen displays a solid blue screen.
 
@@ -208,9 +210,9 @@ First determine whether the laptop is completing startup, check an external moni
 
 **Important:** A solid blue screen does not always indicate a BSOD. First, determine whether a Windows stop code or error message is displayed.
 
-## 2. Troubleshooting Procedure
+### 2. Troubleshooting Procedure
 
-### Step 1: Gather Initial Information (1 minute)
+#### Step 1: Gather Initial Information (1 minute)
 
 I would ask the user the following questions:
 
@@ -222,7 +224,7 @@ I would ask the user the following questions:
 
 **Purpose:** Determine whether the problem is related to Windows startup, a recent system change, or a possible hardware failure.
 
-### Step 2: Perform Basic Troubleshooting (2 minutes)
+#### Step 2: Perform Basic Troubleshooting (2 minutes)
 
 I would perform the following checks:
 
@@ -236,7 +238,7 @@ I would perform the following checks:
 
 **Precaution:** If the device shows signs of liquid damage, unusual heat, or electrical failure, stop troubleshooting and arrange a professional inspection.
 
-### Step 3: Access Windows Recovery Environment (WinRE) (2 minutes)
+#### Step 3: Access Windows Recovery Environment (WinRE) (2 minutes)
 
 If Windows cannot start normally, I would attempt to access Windows Recovery Environment.
 
@@ -252,7 +254,7 @@ Once WinRE is available:
 
 **Expected outcome:** Repair startup-related problems without reinstalling Windows or unnecessarily modifying user data.
 
-### Step 4: Investigate Recent Changes (2 minutes)
+#### Step 4: Investigate Recent Changes (2 minutes)
 
 If Startup Repair does not resolve the issue, I would investigate recent system changes.
 
@@ -285,7 +287,7 @@ If a BSOD is displayed, record the stop code, such as `INACCESSIBLE_BOOT_DEVICE`
 
 The stop code helps narrow down the investigation, but it does not independently confirm the root cause.
 
-### Step 5: Perform Advanced Troubleshooting (2 minutes)
+#### Step 5: Perform Advanced Troubleshooting (2 minutes)
 
 If the issue persists, I would proceed with further diagnostics based on the available evidence.
 
@@ -311,7 +313,7 @@ If available, examine Windows crash dumps and relevant event logs to identify po
 
 **Important:** I would avoid resetting or reinstalling Windows until less disruptive recovery options have been considered and the user's data has been protected. Before advanced repair procedures, I would also check whether BitLocker recovery credentials may be required.
 
-### Step 6: Verify the Resolution (1 minute)
+#### Step 6: Verify the Resolution (1 minute)
 
 After applying the corrective action, I would:
 
@@ -327,7 +329,7 @@ If the problem persists or hardware failure is suspected, I would escalate the i
 
 ---
 
-## 3. Root Cause Analysis
+### 3. Root Cause Analysis
 
 The root cause cannot be confirmed until the error message and diagnostic results have been reviewed.
 
@@ -341,7 +343,7 @@ The root cause cannot be confirmed until the error message and diagnostic result
 | BIOS/firmware issue | Check manufacturer documentation and relevant firmware updates |
 | Unknown BSOD stop code | Review crash dumps and system logs |
 
-## 4. Resolution and Validation
+### 4. Resolution and Validation
 
 The corrective action will depend on the confirmed cause.
 
@@ -354,7 +356,7 @@ The corrective action will depend on the confirmed cause.
 | Memory or storage hardware failure | Escalate for hardware repair or replacement |
 | Persistent operating system failure | Consider recovery or reinstallation after protecting user data |
 
-### Validation Checklist
+#### Validation Checklist
 
 Before closing the incident, confirm that:
 
@@ -367,7 +369,7 @@ Before closing the incident, confirm that:
 
 ---
 
-## 5. ITSM Ticket Resolution Notes
+### 5. ITSM Ticket Resolution Notes
 
 **Incident Summary:** Laptop powers on, but the screen displays a solid blue screen and Windows does not start normally.
 
@@ -387,7 +389,7 @@ Before closing the incident, confirm that:
 
 **Status:** Open or Escalated until the issue is resolved and validated.
 
-## 6. Sample Interview Answer
+### 6. Sample Interview Answer
 
 First, I would identify whether the blue screen is a Windows Blue Screen of Death or a display issue. I would ask the user whether an error message or stop code is displayed and whether the problem started after a recent Windows update or driver installation.
 
@@ -401,7 +403,7 @@ After applying the fix, I would verify that Windows starts normally, the user ca
 
 My priority would be to restore the user's system safely while protecting their data and following standard IT incident management procedures.
 
-### Key Interview Takeaway
+#### Key Interview Takeaway
 
 **Classify this incident under Windows, specifically Operating System / Startup Troubleshooting.** Identify the stop code first, use the least disruptive recovery option, protect user data, and validate the system before closing the ticket.
 ---
