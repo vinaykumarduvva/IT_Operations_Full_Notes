@@ -407,3 +407,188 @@ My priority would be to restore the user's system safely while protecting their 
 
 **Classify this incident under Windows, specifically Operating System / Startup Troubleshooting.** Identify the stop code first, use the least disruptive recovery option, protect user data, and validate the system before closing the ticket.
 ---
+
+---
+
+## Incident Case 3: Windows 11 Continuously Reboots with CRITICAL_PROCESS_DIED BSOD
+
+### 1. Incident Summary
+
+**User Issue:** A Windows 11 workstation continuously restarts with the Blue Screen of Death (BSOD) error `CRITICAL_PROCESS_DIED` following a recent Windows update.
+
+**Objective:** Identify the cause of the boot failure, recover Windows safely, protect user data, and restore workstation functionality.
+
+| Incident Field | Details |
+|---|---|
+| Primary Category | Windows |
+| Subcategory | BSOD / Windows Update / Startup Failure |
+| Affected Device | Windows 11 Workstation |
+| Error Code | CRITICAL_PROCESS_DIED (0x000000EF) |
+| Priority | P2, depending on business impact |
+| Business Impact | Employee cannot access the workstation |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
+
+---
+
+### 2. Troubleshooting Procedure
+
+#### Step 1: Gather Initial Information (2 minutes)
+
+I would ask the employee:
+- Did the reboot loop begin immediately after the Windows update?
+- Does the BSOD appear before or after the Windows sign-in screen?
+- Was any driver or software installed recently?
+- Can the workstation access Windows Recovery Environment?
+- Is the device protected by BitLocker?
+
+**Purpose:** Identify whether the update triggered the issue and determine which recovery options are available.
+
+#### Step 2: Perform Basic Troubleshooting (2 minutes)
+
+1. Disconnect nonessential USB devices and external peripherals.
+2. Verify that the workstation has a stable power supply.
+3. Record the exact BSOD stop code.
+4. Attempt a normal restart if the system is not already continuously rebooting.
+5. If the issue persists, proceed to Windows Recovery Environment.
+
+**Expected outcome:** Rule out peripheral-related startup issues and establish a safe recovery path.
+
+#### Step 3: Access Windows Recovery Environment (WinRE) (3 minutes)
+
+If Windows cannot boot, access WinRE using the manufacturer's supported recovery method or approved recovery media.
+
+Navigate to:
+```text
+Troubleshoot → Advanced options → Startup Repair
+```
+Run Startup Repair and check whether Windows can start. If Startup Repair fails, return to Advanced options.
+
+> **Important:** Some recovery operations require the BitLocker recovery key. I would obtain it through the organization's approved recovery process before proceeding.
+
+#### Step 4: Uninstall the Recent Windows Update (5 minutes)
+
+Since the issue began after a Windows update, I would investigate whether the update caused the boot failure.
+
+Navigate to:
+```text
+Troubleshoot → Advanced options → Uninstall Updates
+```
+1. Select the appropriate recent update removal option.
+2. Follow the recovery instructions.
+3. Restart the workstation.
+4. Check whether Windows loads successfully.
+
+If Windows starts after removing the update, I would record the update identifier and review its known issues.
+
+> **Security precaution:** I would coordinate with endpoint management before delaying or blocking security updates. Removing an update is a recovery action, not a permanent patch management strategy.
+
+#### Step 5: Troubleshoot in Safe Mode (3 minutes)
+
+If the issue persists, attempt to start Windows in Safe Mode.
+
+Navigate to:
+```text
+Troubleshoot → Advanced options → Startup Settings → Restart
+```
+Select the appropriate Safe Mode option.
+
+If Safe Mode loads successfully:
+- Open Device Manager.
+- Review recently installed drivers.
+- Check Windows Update history.
+- Review Event Viewer and available crash information.
+- Investigate any recent software or driver changes.
+
+**Expected outcome:** Determine whether a driver or software component is contributing to the startup failure.
+
+#### Step 6: Repair Windows System Files (5 minutes)
+
+If Windows starts in Safe Mode, open Command Prompt as administrator.
+
+Run:
+```cmd
+sfc /scannow
+```
+
+If system image corruption is suspected, run:
+```cmd
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+Then run SFC again.
+
+> **Important:** These commands apply to a running Windows installation. If Windows cannot boot, offline repair requires the correct Windows installation path and appropriate offline servicing commands.
+
+If the system still fails, I would investigate storage health, memory diagnostics, and available crash dumps.
+
+#### Step 7: Validate the Resolution
+
+After recovery:
+1. Confirm that Windows 11 starts normally.
+2. Verify that the user can sign in.
+3. Confirm that the BSOD does not recur during multiple controlled restarts.
+4. Check essential applications and network connectivity.
+5. Review Windows Update status.
+6. Confirm functionality with the employee.
+
+---
+
+### 3. Root Cause Analysis
+
+| Possible Root Cause | Investigation |
+|---|---|
+| Problematic Windows update | Review update history and recovery results |
+| Corrupted Windows system files | Run SFC and DISM |
+| Incompatible device driver | Review drivers and crash information |
+| Storage errors | Run approved disk diagnostics |
+| Faulty memory | Run manufacturer-approved memory diagnostics |
+| Third-party software conflict | Investigate recent software changes |
+| System service failure | Review event logs and crash dumps |
+
+**Root Cause Status:** Pending confirmation. The timing suggests a possible update-related failure, but the update should not be considered the confirmed cause without supporting evidence.
+
+---
+
+### 4. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Windows 11 workstation continuously reboots with BSOD error CRITICAL_PROCESS_DIED following a recent Windows update.
+
+**Category:** Windows / BSOD / Startup Failure.
+
+**Business Impact:** Employee unable to access the workstation or perform assigned tasks.
+
+**Initial Checks:** Recorded the BSOD stop code, reviewed the update timeline, and assessed recovery options.
+
+**Troubleshooting Performed:** Document the Startup Repair results, update removal attempts, Safe Mode diagnostics, and system file repair findings.
+
+**Root Cause:** Pending confirmation through Windows diagnostics and recovery results.
+
+**Resolution:** Record the successful recovery action or hardware/software correction.
+
+**Validation:** Confirm that Windows starts normally, the employee can sign in, and the BSOD does not recur during initial testing.
+
+**Status:** Open until recovery is completed and validated.
+
+---
+
+### 5. Sample Interview Answer
+
+First, I would classify this as a Windows operating system issue related to a BSOD and startup failure.
+
+Since the workstation started rebooting after a Windows update, I would investigate whether the update introduced a compatibility issue or affected critical Windows components.
+
+I would begin by disconnecting unnecessary peripherals and attempting to access Windows Recovery Environment.
+
+Next, I would run Startup Repair. If the problem continues, I would consider uninstalling the recent Windows update using the recovery options, following the organization's approved procedures.
+
+If Windows starts in Safe Mode, I would review recent drivers, Windows updates, and system logs. I would also run SFC and DISM where appropriate to check for corrupted system files.
+
+If the problem remains unresolved, I would investigate crash dumps and hardware diagnostics or escalate to the Windows endpoint support team.
+
+Once the workstation starts normally, I would verify user login, application functionality, and system stability.
+
+Finally, I would document the root cause, corrective action, and validation results in the incident ticket before closing it.
+
+#### Key Interview Takeaway
+
+**For a BSOD following a Windows update, prioritize safe recovery, investigate recent changes, protect user data, and verify system stability before closing the incident.**

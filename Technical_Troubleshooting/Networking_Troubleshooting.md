@@ -346,7 +346,7 @@ My approach would be to minimize business disruption, maintain corporate securit
 
 ---
 
-## Incident Case 6: IP Address Conflict After Router Reboot
+## Incident Case 3: IP Address Conflict After Router Reboot
 
 ### 1. Incident Summary
 
@@ -545,3 +545,200 @@ My priority would be to restore network access while preventing the IP conflict 
 #### Key Interview Takeaway
 
 **An IP address conflict requires identifying and eliminating duplicate addressing.** Renewing the DHCP lease may restore connectivity, but the underlying conflict must also be corrected.
+
+---
+
+## Incident Case 4: VPN Disconnects Every 15 Minutes
+
+### 1. Incident Summary
+
+**User Issue:** A remote employee experiences frequent VPN disconnections approximately every 15 minutes while connected to the corporate Wi-Fi network.
+
+**Objective:** Identify whether the VPN disconnections are caused by network instability, VPN client configuration, session timeout policies, authentication failures, or firewall restrictions, and restore stable VPN connectivity.
+
+| Incident Field | Details |
+|---|---|
+| Primary Category | Networking |
+| Subcategory | VPN / Remote Connectivity |
+| Affected Service | Corporate VPN |
+| Priority | P2 or P3, depending on business impact |
+| Business Impact | Frequent interruptions to corporate applications and remote access |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
+
+---
+
+### 2. Troubleshooting Procedure
+
+#### Step 1: Gather Initial Information (2 minutes)
+
+I would ask the employee:
+- Which VPN client are you using, such as Cisco Secure Client, GlobalProtect, or FortiClient?
+- Does the VPN disconnect exactly every 15 minutes or at irregular intervals?
+- Does the Wi-Fi connection also disconnect when the VPN drops?
+- Are other employees experiencing similar issues?
+- Does the issue occur on another approved network?
+- Are any VPN error messages displayed?
+
+**Purpose:** Determine whether the problem is caused by the local network, VPN client, or corporate VPN infrastructure.
+
+A consistent 15-minute interval is particularly useful because it may indicate a configured session timeout, reauthentication problem, or network device idle timer.
+
+#### Step 2: Verify Network Connectivity (3 minutes)
+
+First, I would check whether the underlying internet connection remains stable when the VPN disconnects.
+
+**A. Check IP configuration**
+```cmd
+ipconfig /all
+```
+Verify that the workstation has a valid IP address, default gateway, and DNS configuration.
+
+**B. Test connectivity to the default gateway**
+```cmd
+ping -t <default-gateway-IP>
+```
+
+**C. Test general internet connectivity**
+```cmd
+ping -t 8.8.8.8
+```
+Stop continuous ping tests using `Ctrl + C`.
+
+These tests can help identify packet loss or connectivity interruptions, although some networks block ICMP.
+
+**Expected outcome:** Determine whether the underlying network connection drops at the same time as the VPN.
+
+#### Step 3: Check VPN Client and Connection Logs (3 minutes)
+
+I would review the VPN client's connection history and diagnostic logs.
+
+**Actions:**
+- Verify the installed VPN client version.
+- Check whether the VPN client is running a company-approved version.
+- Review logs around the disconnection time.
+- Identify any session timeout, authentication, network timeout, or gateway errors.
+- Check whether the VPN reconnects automatically.
+- Compare the timing of the disconnections.
+
+**Expected outcome:** Identify whether the VPN client is disconnecting because of a local issue or a server-side event.
+
+#### Step 4: Investigate Session Timeout and Authentication Policies (3 minutes)
+
+Since the disconnections occur approximately every 15 minutes, I would ask the VPN or network administration team to review:
+- VPN session timeout configuration.
+- Idle timeout settings.
+- Authentication token validity.
+- MFA or reauthentication requirements.
+- VPN gateway logs.
+- Firewall session timeout policies.
+- Network Address Translation (NAT) timeout settings.
+
+> **Important:** I would not disable MFA, bypass security controls, or increase VPN session limits without authorization.
+
+**Expected outcome:** Determine whether an enforced policy or network timeout is causing the recurring disconnections.
+
+#### Step 5: Check Wi-Fi and Power Management (3 minutes)
+
+If the VPN client and gateway logs do not indicate a server-side problem, I would investigate local connectivity.
+
+**A. Check Wi-Fi stability**
+- Verify wireless signal strength.
+- Check whether the laptop frequently switches access points.
+- Review wireless adapter driver status.
+- Check for packet loss or intermittent connectivity.
+
+**B. Review power management**
+In Device Manager:
+1. Open **Network adapters**.
+2. Select the wireless adapter.
+3. Open **Properties**.
+4. Review available power management settings.
+
+If power-saving behavior is identified as the cause, I would apply the organization's approved configuration.
+
+*Note: Not every Windows 11 wireless adapter exposes the same power management options.*
+
+#### Step 6: Apply the Corrective Action
+
+| Confirmed Issue | Recommended Resolution |
+|---|---|
+| Unstable Wi-Fi | Restore stable wireless connectivity |
+| Outdated VPN client | Update to the approved VPN client version |
+| VPN idle timeout | Review and correct timeout configuration through authorized change management |
+| Authentication failure | Investigate and resolve the identity or reauthentication issue |
+| Firewall or NAT timeout | Coordinate with the network team to correct the relevant session handling |
+| Wireless driver issue | Install an approved driver update |
+| VPN gateway issue | Escalate to the VPN infrastructure team |
+
+#### Step 7: Validate the Resolution
+
+After remediation:
+1. Reconnect to the corporate VPN.
+2. Verify access to required corporate applications.
+3. Monitor the VPN connection for at least 30 to 45 minutes, covering multiple previous failure intervals.
+4. Confirm that no unexpected disconnections occur.
+5. Review VPN logs for recurring errors.
+6. Obtain user confirmation.
+
+---
+
+### 3. Root Cause Analysis
+
+| Possible Root Cause | Investigation |
+|---|---|
+| VPN session timeout | Review gateway session policies |
+| Authentication token expiration | Review identity and authentication logs |
+| Wi-Fi instability | Monitor signal strength and packet loss |
+| Firewall or NAT timeout | Review session logs and timeout settings |
+| VPN client issue | Check client logs and software version |
+| Network adapter driver issue | Review driver version and event logs |
+| VPN gateway issue | Compare logs and reports from other users |
+
+**Root Cause Status:** Pending confirmation.
+
+---
+
+### 4. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Remote employee experiences recurring VPN disconnections approximately every 15 minutes while connected to the corporate Wi-Fi network.
+
+**Category:** Networking / VPN Connectivity.
+
+**Business Impact:** Frequent interruptions to corporate applications and remote access.
+
+**Initial Checks:** Reviewed Wi-Fi connectivity, VPN client configuration, connection logs, and disconnection intervals.
+
+**Troubleshooting Performed:** Document the connectivity tests, VPN log findings, authentication checks, and corrective actions performed.
+
+**Root Cause:** Pending confirmation through VPN client and gateway diagnostics.
+
+**Resolution:** Record the corrective action taken to restore stable VPN connectivity.
+
+**Validation:** Verify continuous VPN connectivity for at least 30 to 45 minutes and confirm access to corporate applications.
+
+**Status:** Open until stable connectivity is confirmed.
+
+---
+
+### 5. Sample Interview Answer
+
+First, I would classify this as a networking issue related to VPN connectivity.
+
+I would ask the employee whether the VPN disconnects at exactly 15-minute intervals and whether the Wi-Fi connection remains stable when the VPN drops.
+
+Next, I would check the IP configuration using `ipconfig /all` and monitor network connectivity using ping tests to determine whether there is packet loss or an underlying network interruption.
+
+If the internet connection remains stable, I would review the VPN client logs for session timeout, authentication, or gateway errors.
+
+Since the disconnection occurs every 15 minutes, I would investigate VPN session timeout policies, MFA reauthentication, and firewall or NAT timeout settings with the network team.
+
+I would also check the VPN client version, wireless adapter drivers, and power management settings.
+
+Once the cause is identified, I would apply the approved corrective action and monitor the VPN connection for at least 30 to 45 minutes.
+
+Finally, I would confirm that corporate applications are accessible and document the root cause, corrective action, and validation results in the incident ticket.
+
+#### Key Interview Takeaway
+
+**VPN disconnections occurring at regular intervals often suggest a timer-related or reauthentication issue.** Verify that the underlying network remains stable before investigating VPN session policies and gateway logs.

@@ -181,7 +181,7 @@ If asked in an interview: *"A user reports that Outlook keeps asking for their p
 
 ---
 
-## Incident Case 7: Outlook Credential Prompts and Shared Mailbox Access Failure After Password Reset
+## Incident Case 2: Outlook Credential Prompts and Shared Mailbox Access Failure After Password Reset
 
 ### 1. Incident Summary
 
@@ -421,3 +421,253 @@ My priority would be to restore email access securely while maintaining the orga
 #### Key Interview Takeaway
 
 **When Outlook repeatedly requests credentials after a password reset, first test Outlook on the web to distinguish account authentication problems from Outlook Desktop issues.** Investigate cached credentials, authentication tokens, and profile configuration before changing shared mailbox permissions.
+
+---
+
+## Incident Case 3: Microsoft Teams Screen Sharing and Incoming Video Not Working
+
+### 1. Incident Summary
+
+**User Issue:** Users attending Microsoft Teams channel meetings cannot share their screens or view incoming video streams.
+
+**Objective:** Identify whether the problem is caused by Teams meeting policies, application settings, network restrictions, device configuration, or Microsoft 365 service issues, and restore screen-sharing and video functionality.
+
+| Incident Field | Details |
+|---|---|
+| Primary Category | M365 |
+| Subcategory | Microsoft Teams / Meetings / Audio-Video |
+| Affected Application | Microsoft Teams |
+| Priority | P2, depending on the number of affected users and business impact |
+| Business Impact | Users cannot present or view video content during meetings |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
+
+---
+
+### 2. Troubleshooting Procedure
+
+#### Step 1: Gather Initial Information (2 minutes)
+
+I would ask the affected users:
+- Are all participants experiencing the issue, or only specific users?
+- Does the issue occur in every Teams meeting or only channel meetings?
+- Are users accessing Teams through the desktop application or web browser?
+- Can users hear meeting audio?
+- Are any error messages displayed when screen sharing is attempted?
+- Did the issue begin after a Teams update or policy change?
+
+**Purpose:** Determine whether the problem is related to meeting permissions, the Teams application, network connectivity, or the Microsoft 365 service.
+
+#### Step 2: Verify Teams Service Health (2 minutes)
+
+I would check whether Microsoft Teams is experiencing a service disruption.
+
+For authorized administrators, navigate to:
+```text
+Microsoft 365 Admin Center → Health → Service health
+```
+
+Review:
+- Active Microsoft Teams incidents.
+- Meeting and media service advisories.
+- Screen-sharing or video-related disruptions.
+
+If a service incident is confirmed, I would communicate the impact to affected users and follow the organization's incident escalation process.
+
+#### Step 3: Check Teams Meeting Policies (3 minutes)
+
+Screen sharing can be restricted by organizational meeting policies or meeting-specific settings.
+
+In the authorized Teams Admin Center, navigate to:
+```text
+Meetings → Meeting policies
+```
+
+I would verify:
+- Whether screen sharing is permitted.
+- Whether the appropriate screen-sharing mode is configured.
+- Whether the affected users have the expected meeting policies assigned.
+- Whether recent policy changes could explain the issue.
+
+I would also review the meeting's presenter and attendee permissions.
+
+> **Important:** Attendees may not be permitted to present or share their screens depending on the meeting configuration. I would not change organization-wide policies without authorization.
+
+#### Step 4: Troubleshoot the Teams Application (3 minutes)
+
+If the meeting policies are correct, I would investigate the Teams client.
+
+**A. Restart Microsoft Teams**
+1. Close Teams completely.
+2. Reopen the application.
+3. Sign in if prompted.
+4. Rejoin the meeting and test screen sharing.
+
+**B. Check for updates**
+In Teams, open the application menu and use the available update-check option. Install approved updates if necessary.
+
+**C. Test Teams on the web**
+Open [Microsoft Teams on the web](https://teams.microsoft.com).
+Sign in and join a test meeting using a supported browser.
+
+**Interpretation:**
+
+| Observation | Possible Cause |
+|---|---|
+| Teams web works, but desktop fails | Desktop application or local configuration |
+| Both desktop and web fail | Meeting policy, network, or service issue |
+| Only one user is affected | User-specific permissions, device, or client issue |
+| Multiple users are affected | Shared network, policy, or service problem |
+
+#### Step 5: Verify Device and Video Settings (3 minutes)
+
+I would check the Teams device settings and relevant Windows permissions.
+
+**A. Check Teams device settings**
+Navigate to:
+```text
+Teams → Settings → Devices
+```
+Verify the configured camera and other media devices.
+
+**B. Check Windows camera permissions**
+Navigate to:
+```text
+Settings → Privacy & security → Camera
+```
+Verify that the required camera access settings are enabled.
+
+**C. Test incoming video**
+Join a test meeting with another user and check whether their video stream is visible.
+
+> **Important:** Camera permissions primarily affect sending local video. If users cannot view incoming video, I would prioritize investigating Teams media connectivity, client rendering, and meeting policies rather than assuming a camera-permission issue.
+
+#### Step 6: Investigate Network Connectivity (4 minutes)
+
+Microsoft Teams relies on network connectivity to deliver meeting media and screen-sharing streams.
+
+I would investigate:
+- Network latency and packet loss.
+- Firewall and proxy restrictions.
+- VPN routing and media connectivity.
+- Availability of required Teams endpoints.
+- Whether the network permits the necessary Teams media traffic.
+
+For example, I could run:
+```cmd
+ipconfig /all
+```
+to review network configuration.
+
+I could also test basic DNS resolution:
+```cmd
+nslookup teams.microsoft.com
+```
+However, successful DNS resolution does not confirm that Teams media traffic is functioning correctly.
+
+For deeper investigation, I would use the organization's approved network diagnostic tools and review Microsoft Teams call quality information.
+
+#### Step 7: Review Teams Call Analytics (3 minutes)
+
+If the issue persists, I would review the affected meeting sessions through the authorized Teams administration tools.
+
+In the Teams Admin Center, I would investigate available call analytics and meeting diagnostic information.
+
+Check for:
+- Packet loss.
+- High latency.
+- Network jitter.
+- Media connectivity failures.
+- Client or device-related errors.
+- Patterns affecting multiple users.
+
+**Expected outcome:** Determine whether the issue is caused by network performance, media connectivity, or application-related failures.
+
+#### Step 8: Apply Corrective Actions
+
+| Confirmed Issue | Recommended Resolution |
+|---|---|
+| Screen sharing disabled by policy | Correct the assigned policy with authorization |
+| Attendee lacks presenter permission | Have the organizer assign the appropriate meeting role |
+| Outdated Teams application | Update the Teams client |
+| Teams application malfunction | Restart, repair, or reset Teams using approved procedures |
+| Firewall or proxy restriction | Coordinate with the network team to restore required media connectivity |
+| VPN-related media issue | Review VPN routing and approved Teams network configuration |
+| Microsoft 365 service disruption | Escalate and monitor the service incident |
+| Device-specific rendering issue | Investigate client graphics configuration and approved driver updates |
+
+#### Step 9: Validate the Resolution
+
+Once the corrective action is applied:
+1. Join a test Teams channel meeting.
+2. Verify that an authorized presenter can share their screen.
+3. Confirm that other participants can view the shared content.
+4. Enable video from another participant.
+5. Verify that incoming video is displayed correctly.
+6. Test meeting audio.
+7. Confirm functionality with affected users.
+
+---
+
+### 3. Root Cause Analysis
+
+| Possible Root Cause | Investigation |
+|---|---|
+| Incorrect Teams meeting policy | Review assigned screen-sharing policies |
+| Presenter permission restrictions | Check meeting roles and permissions |
+| Teams application issue | Compare desktop and web behavior |
+| Network restrictions | Review firewall, proxy, and VPN configuration |
+| Packet loss or latency | Review Teams call analytics |
+| Client graphics issue | Check local rendering and graphics drivers |
+| Microsoft Teams service issue | Review Microsoft 365 service health |
+| Meeting-specific configuration | Compare affected channel meetings with other meetings |
+
+**Root Cause Status:** Pending confirmation.
+
+---
+
+### 4. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Users are unable to share their screens or view incoming video streams during Microsoft Teams channel meetings.
+
+**Category:** M365 / Microsoft Teams / Meeting and Media Issues.
+
+**Business Impact:** Employees cannot effectively present or view content during collaborative meetings.
+
+**Initial Checks:** Reviewed affected users, meeting types, Teams application behavior, and available service health information.
+
+**Troubleshooting Performed:** Document the meeting policy checks, presenter permissions, Teams client diagnostics, network tests, and call analytics findings.
+
+**Root Cause:** Pending confirmation through Teams administration and media diagnostics.
+
+**Resolution:** Record the corrective action taken to restore screen sharing and incoming video.
+
+**Validation:** Confirm that screen sharing, incoming video, and meeting audio function successfully during a test meeting.
+
+**Status:** Open until functionality is restored and validated.
+
+---
+
+### 5. Sample Interview Answer
+
+First, I would classify this as a Microsoft 365 issue related to Microsoft Teams meetings and media functionality.
+
+I would begin by checking whether the issue affects all participants or only specific users and whether it occurs in every meeting or only channel meetings.
+
+Next, I would review Microsoft 365 service health to determine whether there is an ongoing Teams service disruption.
+
+If the service is functioning normally, I would check Teams meeting policies and presenter permissions to verify that screen sharing is allowed.
+
+I would then troubleshoot the Teams desktop application by restarting it, checking for updates, and testing the same functionality through Teams on the web.
+
+Since users are also unable to view incoming video, I would investigate network connectivity, firewall or proxy restrictions, VPN routing, and media performance.
+
+If necessary, I would review Teams call analytics to identify packet loss, latency, or media connectivity failures.
+
+Once the root cause is identified, I would apply the approved corrective action and conduct a test meeting to verify screen sharing, incoming video, and audio functionality.
+
+Finally, I would document the troubleshooting steps, confirmed root cause, and resolution in the incident ticket before closing it.
+
+#### Key Interview Takeaway
+
+**When multiple users experience screen-sharing and incoming-video issues, investigate meeting policies, service health, and shared network conditions before focusing on individual devices.**
