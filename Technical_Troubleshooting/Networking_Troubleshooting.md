@@ -344,4 +344,204 @@ My approach would be to minimize business disruption, maintain corporate securit
 
 **Remember for interviews:** Demonstrate three priorities: **restore service quickly, protect corporate security, and document the incident accurately.**
 
+---
 
+## Incident Case 6: IP Address Conflict After Router Reboot
+
+### 1. Incident Summary
+
+**User Issue:** An employee loses access to network shares and local network printers after a router reboot. Windows displays an "IP Address Conflict" warning.
+
+**Objective:** Identify the duplicate IP address, restore proper network configuration, and re-establish access to shared resources and printers without disrupting other devices.
+
+| Incident Field | Details |
+|---|---|
+| Primary Category | Networking |
+| Subcategory | TCP/IP / DHCP / IP Address Conflict |
+| Affected Device | Windows Workstation |
+| Priority | P2, depending on business impact |
+| Business Impact | Unable to access network shares and network printers |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
+
+---
+
+### 2. Troubleshooting Procedure
+
+#### Step 1: Gather Initial Information (2 minutes)
+
+I would ask the employee:
+- Did the issue begin immediately after the router reboot?
+- Are other employees experiencing similar connectivity issues?
+- Is the workstation connected through Ethernet or Wi-Fi?
+- Are both network shares and printers inaccessible?
+- Has the workstation been configured with a static IP address?
+
+**Purpose:** Determine whether the issue is caused by DHCP, a duplicate static IP address, or a broader network configuration problem.
+
+#### Step 2: Verify IP Configuration (2 minutes)
+
+Open Command Prompt and run:
+
+```cmd
+ipconfig /all
+```
+
+Check the following:
+- IPv4 address and subnet mask.
+- Default gateway.
+- DHCP Enabled status.
+- DHCP server address.
+- DNS server configuration.
+- Whether the assigned IP address matches the expected corporate subnet.
+
+**Expected outcome:** Identify incorrect addressing or evidence of a duplicate IP configuration.
+
+#### Step 3: Resolve the IP Address Conflict (3 minutes)
+
+If the workstation uses DHCP, I would attempt to renew its address after confirming that the DHCP service is available.
+
+Run:
+
+```cmd
+ipconfig /release
+ipconfig /renew
+```
+
+These commands release and request a new DHCP lease. They may temporarily interrupt connectivity and should be performed only on the affected adapter with appropriate authorization.
+
+Next, run:
+
+```cmd
+ipconfig /all
+```
+
+Verify that the workstation has received a valid IP address.
+
+If the conflict persists:
+- Check DHCP server logs and lease records.
+- Verify that the DHCP scope has available addresses.
+- Identify whether another device has been manually configured with the same IP.
+- Check DHCP reservations and address exclusions.
+- Escalate to the network administrator to correct duplicate static addressing or DHCP configuration.
+
+> **Important:** Do not manually assign an arbitrary IP address or modify corporate router settings without authorization.
+
+#### Step 4: Verify Network Connectivity (3 minutes)
+
+**A. Test the default gateway**
+```cmd
+ping <default-gateway-IP>
+```
+
+**B. Test the file server**
+```cmd
+ping <file-server-IP>
+```
+
+**C. Verify DNS resolution**
+```cmd
+nslookup <file-server-hostname>
+```
+
+A failed ping does not conclusively establish that the host is unreachable because ICMP may be blocked.
+
+For Windows file-sharing connectivity, an additional test is:
+```powershell
+Test-NetConnection <file-server-hostname> -Port 445
+```
+
+**Expected outcome:** Confirm that the workstation can communicate with the required network services.
+
+#### Step 5: Restore Network Shares and Printers (3 minutes)
+
+After correcting the IP configuration:
+1. Open File Explorer and access the required network share using its approved UNC path, such as `\\fileserver\sharedfolder`.
+2. Verify that mapped network drives reconnect successfully.
+3. Check that the required network printers are available.
+4. Confirm that printer IP addresses and ports are correctly configured.
+5. Print a test page.
+6. Ask the employee to verify access to the required resources.
+
+If the printer remains inaccessible, I would investigate its network configuration, print server connectivity, and spooler status.
+
+#### Step 6: Validate and Close the Incident
+
+I would confirm that:
+- Windows no longer displays an IP conflict warning.
+- The workstation has a valid, unique IP address.
+- Network shares are accessible.
+- Network printers work correctly.
+- Other devices are not affected by the corrective action.
+- The user confirms that normal functionality has been restored.
+
+---
+
+### 3. Root Cause Analysis
+
+| Possible Root Cause | Recommended Investigation |
+|---|---|
+| Duplicate static IP address | Identify devices configured with the same address |
+| DHCP scope misconfiguration | Review DHCP scope, exclusions, and reservations |
+| DHCP lease or server issue | Check DHCP lease records and server logs |
+| Router reboot configuration issue | Review router and DHCP service configuration |
+| Incorrect network settings | Verify subnet mask, gateway, and DNS |
+| Printer or file server address conflict | Verify server and printer IP assignments |
+
+**Root Cause Status:** Pending confirmation. The router reboot may have triggered or exposed the issue, but it does not independently prove that the router caused the duplicate address.
+
+---
+
+### 4. Resolution and Validation
+
+The corrective action depends on the confirmed cause.
+
+For example, if a duplicate static IP is identified, the network administrator should correct the addressing conflict. If DHCP is assigning conflicting addresses, the DHCP configuration must be investigated and corrected before renewing affected clients.
+
+After remediation, verify that the IP conflict warning has disappeared and all affected resources are accessible.
+
+---
+
+### 5. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Employee lost access to network shares and network printers after a router reboot. Windows displayed an IP Address Conflict warning.
+
+**Category:** Networking / TCP/IP / DHCP.
+
+**Business Impact:** Employee unable to access shared files and network printing services.
+
+**Initial Checks:** Reviewed network connectivity, IP configuration, DHCP status, and affected resources.
+
+**Troubleshooting Performed:** Document the IP configuration checks, DHCP lease investigation, duplicate-address findings, and corrective actions performed.
+
+**Root Cause:** Pending confirmation of the duplicate IP address source.
+
+**Resolution:** Record the DHCP or static IP configuration correction performed.
+
+**Validation:** Confirm that the workstation has a unique IP address and the user can access network shares and print successfully.
+
+**Status:** Open until the issue is resolved and validated.
+
+---
+
+### 6. Sample Interview Answer
+
+First, I would classify this as a networking issue related to an IP address conflict.
+
+I would ask the employee whether the issue started immediately after the router reboot and whether other users are experiencing similar problems.
+
+Next, I would open Command Prompt and run `ipconfig /all` to check the workstation's IP address, default gateway, DNS configuration, and DHCP status.
+
+If the workstation uses DHCP, I would attempt to renew the IP address using `ipconfig /release` and `ipconfig /renew`, provided the DHCP service is functioning correctly.
+
+If the conflict continues, I would investigate DHCP leases and check whether another device has been assigned the same IP address. I would coordinate with the network team to correct any duplicate static addressing or DHCP configuration issues.
+
+Once the IP conflict is resolved, I would verify connectivity to the file server and network printers. I would confirm that shared folders are accessible and perform a test print.
+
+Finally, I would document the confirmed root cause, troubleshooting steps, and resolution in the incident ticket before closing it.
+
+My priority would be to restore network access while preventing the IP conflict from affecting other devices.
+
+#### Key Interview Takeaway
+
+**An IP address conflict requires identifying and eliminating duplicate addressing.** Renewing the DHCP lease may restore connectivity, but the underlying conflict must also be corrected.

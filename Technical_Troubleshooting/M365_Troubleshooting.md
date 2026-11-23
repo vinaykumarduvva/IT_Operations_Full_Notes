@@ -1,10 +1,12 @@
-# Incident Case 1: Outlook Repeated Password Prompts and Modern Authentication Loop
+# M365 Incident Scenarios & Troubleshooting Guide
 
 Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standards.md).
 
 ---
 
-## 1. Incident Summary
+## Incident Case 1: Outlook Repeated Password Prompts and Modern Authentication Loop
+
+### 1. Incident Summary
 
 **User Issue:** An employee reports that Microsoft Outlook on their Windows laptop continuously prompts for their password or displays a repeating "Need Password" / sign-in pop-up loop. The user enters their credentials, but the prompt reappears within seconds, and Outlook shows "Disconnected" or "Need Password" in the status bar.
 
@@ -22,9 +24,9 @@ Follows the [Troubleshooting Documentation Standard](../Troubleshooting_Standard
 
 ---
 
-## 2. Troubleshooting Procedure
+### 2. Troubleshooting Procedure
 
-### Step 1: Isolate Account vs. Client using Outlook on the Web (2 minutes)
+#### Step 1: Isolate Account vs. Client using Outlook on the Web (2 minutes)
 
 The first step in any M365 desktop client issue is determining whether the problem lies with the user's account/tenant or the local Windows application.
 
@@ -36,7 +38,7 @@ The first step in any M365 desktop client issue is determining whether the probl
 
 **Expected outcome:** Immediately isolate whether troubleshooting should focus on the desktop client or user identity.
 
-### Step 2: Check Account Status and Multi-Factor Authentication (2 minutes)
+#### Step 2: Check Account Status and Multi-Factor Authentication (2 minutes)
 
 If OWA works, perform quick administrative and account-level verification:
 
@@ -44,7 +46,7 @@ If OWA works, perform quick administrative and account-level verification:
 2. Verify if the user receives an Authenticator push notification or if the prompt fails before triggering MFA.
 3. Check the Microsoft Entra admin center (`entra.microsoft.com`) sign-in logs for the user to see if Conditional Access policies are flagging the device as non-compliant or requiring a compliant/hybrid Azure AD joined device.
 
-### Step 3: Clear Stale Windows Credentials and Modern Auth Tokens (3 minutes)
+#### Step 3: Clear Stale Windows Credentials and Modern Auth Tokens (3 minutes)
 
 The most common cause of repeated Outlook password prompts is corrupted or outdated identity tokens stored in Windows Credential Manager or the Office identity broker.
 
@@ -62,7 +64,7 @@ The most common cause of repeated Outlook password prompts is corrupted or outda
 
 **Safety precaution:** Removing generic Office credentials only clears local cached authentication tokens; it does not delete user data, emails, or personal passwords.
 
-### Step 4: Test Outlook in Safe Mode and Check Add-ins (2 minutes)
+#### Step 4: Test Outlook in Safe Mode and Check Add-ins (2 minutes)
 
 Third-party add-ins or antivirus integration can intercept authentication dialogs and cause loops.
 
@@ -77,7 +79,7 @@ Third-party add-ins or antivirus integration can intercept authentication dialog
    - In the **Manage** drop-down at the bottom, select **COM Add-ins** and click **Go...**.
    - Disable non-Microsoft third-party add-ins (e.g., anti-spam, CRM plugins, PDF utilities) one by one to identify the interfering component.
 
-### Step 5: Verify Exchange Connection Status and Profile (3 minutes)
+#### Step 5: Verify Exchange Connection Status and Profile (3 minutes)
 
 If the prompt persists in normal and safe modes:
 
@@ -94,7 +96,7 @@ If the prompt persists in normal and safe modes:
 
 ---
 
-## 3. Root Cause Analysis
+### 3. Root Cause Analysis
 
 In modern Microsoft 365 environments, authentication relies on OAuth 2.0 / Modern Authentication (ADAL/MSAL) and the Windows Web Account Manager (WAM). Common root causes include:
 
@@ -108,7 +110,7 @@ In modern Microsoft 365 environments, authentication relies on OAuth 2.0 / Moder
 
 ---
 
-## 4. Resolution and Validation
+### 4. Resolution and Validation
 
 1. **Resolution:**
    - Cleared stale entries from Windows Credential Manager.
@@ -122,7 +124,7 @@ In modern Microsoft 365 environments, authentication relies on OAuth 2.0 / Moder
 
 ---
 
-## 5. Sample ITSM Ticket Notes
+### 5. Sample ITSM Ticket Notes
 
 ```text
 Incident Summary: User experienced repeated Modern Authentication password prompts in desktop Outlook; status showed "Need Password".
@@ -155,7 +157,7 @@ Status: Resolved / Closed
 
 ---
 
-## 6. Sample Interview Answer
+### 6. Sample Interview Answer
 
 If asked in an interview: *"A user reports that Outlook keeps asking for their password continuously. How do you troubleshoot this?"*
 
@@ -171,8 +173,251 @@ If asked in an interview: *"A user reports that Outlook keeps asking for their p
 >
 > Once resolved, I validate that the status bar shows **'Connected to: Microsoft Exchange'**, test a send/receive cycle, and ensure the prompt does not reappear upon restarting Outlook."
 
-### Key Interview Takeaways
+#### Key Interview Takeaways
 
 1. **Always test OWA first:** Demonstrates systematic triage by immediately separating cloud identity from endpoint client issues.
 2. **Understand Modern Authentication:** Demonstrates knowledge of modern enterprise M365 infrastructure (OAuth 2.0, tokens, MFA, and Credential Manager vs. basic legacy authentication).
 3. **Validate before closing:** Confirm the status bar says "Connected", send a test message, and restart the app to verify persistent resolution.
+
+---
+
+## Incident Case 7: Outlook Credential Prompts and Shared Mailbox Access Failure After Password Reset
+
+### 1. Incident Summary
+
+**User Issue:** An employee cannot open Microsoft Outlook Desktop or access shared mailboxes after resetting their account password. Outlook repeatedly requests credentials despite the user entering the correct password.
+
+**Objective:** Restore Outlook authentication, resolve repeated credential prompts, and verify access to the user's mailbox and authorized shared mailboxes.
+
+| Incident Field | Details |
+|---|---|
+| Primary Category | M365 (Microsoft 365) |
+| Subcategory | Outlook / Authentication / Shared Mailbox |
+| Affected Application | Microsoft Outlook Desktop |
+| Priority | P2 or P3, depending on business impact |
+| Business Impact | Unable to access business email and shared mailboxes |
+| Initial Status | Open |
+| Resolution Status | Pending diagnosis |
+
+---
+
+### 2. Troubleshooting Procedure
+
+#### Step 1: Gather Initial Information (2 minutes)
+
+I would ask the employee:
+- When was the password reset performed?
+- Can you sign in to Outlook on the web using the new password?
+- Are you experiencing authentication issues with Teams, OneDrive, or other Microsoft 365 applications?
+- Does Outlook repeatedly prompt for credentials, or does it display a specific error code?
+- Are shared mailboxes also inaccessible through Outlook on the web?
+- Is the workstation connected to the corporate network or VPN, if required?
+
+**Purpose:** Determine whether the problem involves account authentication, cached credentials, Outlook configuration, or shared mailbox permissions.
+
+#### Step 2: Verify Microsoft 365 Account Authentication (2 minutes)
+
+First, I would ask the user to open [Outlook on the web](https://outlook.office.com).
+
+Then:
+1. Sign in using the updated corporate password.
+2. Complete any required MFA verification.
+3. Confirm that the primary mailbox opens successfully.
+4. Check whether the user can send and receive emails.
+5. Test access to an authorized shared mailbox.
+
+**Interpretation:**
+
+| Observation | Possible Cause |
+|---|---|
+| Outlook on the web works, but Desktop fails | Outlook profile, authentication token, or cached credential issue |
+| Both web and Desktop fail | Account authentication, Conditional Access, or service issue |
+| Primary mailbox works, but shared mailboxes fail | Shared mailbox permissions or Outlook configuration |
+| Other Microsoft 365 applications also fail | Broader Microsoft 365 sign-in or device authentication issue |
+
+**Expected outcome:** Identify whether the issue is specific to Outlook Desktop or affects the Microsoft 365 account.
+
+#### Step 3: Investigate Cached Credentials (3 minutes)
+
+If Outlook on the web works but Outlook Desktop repeatedly prompts for credentials, I would investigate stored credentials and authentication tokens.
+
+**A. Close Outlook and related applications**
+Close Outlook and other affected Microsoft 365 applications before making approved authentication changes.
+
+**B. Open Windows Credential Manager**
+Navigate to:
+```text
+Control Panel → Credential Manager → Windows Credentials
+```
+
+**C. Review saved credentials**
+- Identify relevant Outlook or Microsoft 365 credentials.
+- Check whether obsolete credentials are associated with the affected account.
+- Follow the organization's approved procedure to remove only confirmed stale entries.
+- Reopen Outlook and authenticate using the updated password.
+- Complete MFA if prompted.
+
+> **Important:** Modern Outlook authentication also uses identity tokens managed by Windows and Microsoft 365 components. Removing entries from Credential Manager may not resolve every authentication issue. I would avoid deleting unrelated credentials or manually clearing token caches without an approved procedure.
+
+#### Step 4: Verify Microsoft Entra ID and MFA (3 minutes)
+
+If the authentication problem persists, I would check the account status through the authorized Microsoft 365 or Microsoft Entra administration tools.
+
+**Actions:**
+- Verify that the user account is enabled.
+- Check whether the password reset was completed successfully.
+- Review relevant Microsoft Entra sign-in logs.
+- Identify any Conditional Access or MFA failures.
+- Verify whether the device meets applicable sign-in requirements.
+- Check whether the user has been blocked or is subject to an authentication restriction.
+- If the user is working with a hybrid Active Directory environment, I would also verify whether password synchronization is functioning correctly.
+
+**Expected outcome:** Identify account-level or policy-related authentication failures.
+
+#### Step 5: Troubleshoot Outlook Desktop (4 minutes)
+
+If account authentication works in the browser, I would investigate the Outlook application.
+
+**A. Restart Outlook**
+Close and reopen Outlook, then attempt to sign in again.
+
+**B. Check the Outlook profile**
+For classic Outlook on Windows, open:
+```text
+Control Panel → Mail → Show Profiles
+```
+If the existing profile appears corrupted, I would create a new Outlook profile following the organization's approved procedure.
+
+Before changing the profile, I would confirm that important local Outlook data, including any PST files, is protected.
+
+**C. Check Microsoft 365 application updates**
+Verify that Outlook is running a supported version and apply approved updates where appropriate.
+
+**D. Review application diagnostics**
+If the issue continues, review available Outlook diagnostic information and authentication errors.
+
+**Expected outcome:** Restore Outlook Desktop functionality without unnecessary changes to the employee's account.
+
+#### Step 6: Verify Shared Mailbox Access (3 minutes)
+
+Once Outlook authentication is restored, I would investigate the shared mailboxes separately.
+
+**A. Check shared mailbox permissions**
+In the authorized Exchange Admin Center, verify whether the user has the required permissions.
+
+Common permissions include:
+- **Full Access:** Allows the user to open and manage mailbox contents.
+- **Send As:** Allows the user to send messages as the shared mailbox.
+- **Send on Behalf:** Allows the user to send messages on behalf of the shared mailbox.
+
+**B. Check mailbox mapping**
+For classic Outlook, verify whether the shared mailbox is automatically mapped or has been manually added to the profile.
+
+**C. Test shared mailbox access**
+1. Open the shared mailbox in Outlook Desktop.
+2. Verify access to folders and messages.
+3. Test sending a message if the user has the required permissions.
+4. Confirm that the shared mailbox operates normally.
+
+> **Important:** A password reset does not ordinarily remove Exchange shared mailbox permissions. I would verify existing permissions before making any changes.
+
+#### Step 7: Validate the Resolution (2 minutes)
+
+After applying the appropriate corrective action, I would:
+1. Restart Outlook.
+2. Confirm that the user can sign in using the updated credentials.
+3. Verify that repeated credential prompts have stopped.
+4. Test sending and receiving emails.
+5. Verify that authorized shared mailboxes open successfully.
+6. Confirm that the user can perform the required shared mailbox operations.
+7. Obtain user confirmation before closing the incident.
+
+---
+
+### 3. Root Cause Analysis
+
+The root cause cannot be confirmed until authentication logs and Outlook diagnostics have been reviewed.
+
+| Possible Root Cause | Recommended Investigation |
+|---|---|
+| Stale cached credentials | Review relevant Windows Credential Manager entries |
+| Expired or invalid authentication token | Investigate Microsoft 365 sign-in and token errors |
+| Corrupted Outlook profile | Test Outlook with a new profile |
+| Microsoft Entra ID authentication issue | Review sign-in logs and account status |
+| MFA or Conditional Access failure | Review authentication and access policy results |
+| Password synchronization issue | Check hybrid identity synchronization |
+| Missing shared mailbox permissions | Verify Exchange mailbox delegation |
+| Microsoft 365 service disruption | Check Microsoft 365 service health |
+
+---
+
+### 4. Resolution and Validation
+
+| Confirmed Issue | Recommended Resolution |
+|---|---|
+| Stale credentials | Remove only the affected obsolete credentials using approved procedures |
+| Authentication token issue | Follow the organization's supported sign-in recovery procedure |
+| Outlook profile corruption | Create and configure a new Outlook profile |
+| MFA authentication issue | Resolve the identified MFA problem through authorized procedures |
+| Account restriction | Coordinate with the identity administration team |
+| Shared mailbox permission issue | Restore the required permissions with authorization |
+| Outlook application issue | Repair or update Outlook as appropriate |
+
+#### Validation Checklist
+
+Before closing the incident, confirm that:
+- Outlook Desktop opens successfully.
+- The employee can authenticate using the updated credentials.
+- No repeated credential prompts occur during validation.
+- The primary mailbox is accessible.
+- Authorized shared mailboxes are accessible.
+- Sending and receiving emails work.
+- The employee confirms that normal functionality has been restored.
+
+---
+
+### 5. ITSM Ticket Resolution Notes
+
+**Incident Summary:** Employee unable to access Outlook Desktop and shared mailboxes following a password reset. Outlook repeatedly prompts for credentials.
+
+**Category:** M365 / Outlook / Authentication / Shared Mailbox.
+
+**Business Impact:** Employee unable to access business emails and shared mailbox resources.
+
+**Initial Checks:** Verified account authentication, Outlook on the web access, and the reported credential prompts.
+
+**Troubleshooting Performed:** Document the Credential Manager checks, Microsoft Entra sign-in findings, Outlook profile diagnostics, and shared mailbox permission verification.
+
+**Root Cause:** Pending confirmation from authentication and Outlook diagnostics.
+
+**Resolution:** Record the corrective action taken to restore Outlook authentication and shared mailbox access.
+
+**Validation:** Confirm that Outlook opens successfully, credential prompts have stopped, and the user can access the primary and authorized shared mailboxes.
+
+**Status:** Open until the issue is resolved and validated.
+
+---
+
+### 6. Sample Interview Answer
+
+First, I would classify this as a Microsoft 365 authentication issue affecting Outlook Desktop and shared mailbox access.
+
+I would begin by asking the employee when the password was reset and whether they can access Outlook on the web using the new password.
+
+If Outlook on the web works but Outlook Desktop continues prompting for credentials, I would investigate stale credentials in Windows Credential Manager and follow the approved procedure to refresh the affected authentication information.
+
+If the issue persists, I would check Microsoft Entra ID sign-in logs, MFA requirements, and any Conditional Access restrictions.
+
+Next, I would investigate the Outlook profile. If necessary, I would create a new profile and configure the employee's account.
+
+Once the primary mailbox is accessible, I would verify shared mailbox permissions in the Exchange Admin Center and check whether the shared mailboxes are correctly configured in Outlook.
+
+Finally, I would confirm that the employee can open Outlook, send and receive emails, and access the required shared mailboxes without repeated credential prompts.
+
+I would document the confirmed root cause, corrective action, and validation results in the incident ticket before closing it.
+
+My priority would be to restore email access securely while maintaining the organization's authentication and access control policies.
+
+#### Key Interview Takeaway
+
+**When Outlook repeatedly requests credentials after a password reset, first test Outlook on the web to distinguish account authentication problems from Outlook Desktop issues.** Investigate cached credentials, authentication tokens, and profile configuration before changing shared mailbox permissions.
