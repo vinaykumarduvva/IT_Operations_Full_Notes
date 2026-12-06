@@ -6,7 +6,7 @@
 
 ## Chapter 1: Introduction to the Learning Journey
 
-Welcome to the **Complete Mastery Curriculum**. This document serves as your master syllabus and roadmap. Instead of overwhelming you with a single massive book, we have broken down your education into **digestible, textbook-style modules** across four phases.
+Welcome to the **Complete Mastery Curriculum**. This document serves as your master syllabus and roadmap. Instead of overwhelming you with a single massive book, we have broken down your education into **digestible, textbook-style modules** across seven phases.
 
 Each module builds perfectly on the last. By following this roadmap, you will transition from understanding the basic components of a computer to deploying modern, highly reliable applications on global cloud infrastructure.
 
@@ -150,18 +150,25 @@ Here are the direct links to your textbook chapters. **Click on any module to op
 |--------|--------|-------------|------|
 | ✅ | **Module 14** | **PowerShell Automation & Scripting:** Progressive 3-tier enterprise automation curriculum: Beginner (.NET object pipeline, Test-NetConnection, M365 license audits), Intermediate (error handling, socket port scanning, bulk provisioning, mailbox auditing), and Advanced (multi-threaded runspaces, direct Graph REST API batching, pktmon packet capture, self-healing watchdogs). | [5. PowerShell_Automation](./5.%20PowerShell_Automation/) |
 
+### Phase 7: Version Control & Collaborative Engineering
+
+| Status | Module | Description | Link |
+|--------|--------|-------------|------|
+| ✅ | **Module 15** | **Version Control (Git, Collaboration & Enterprise DevSecOps):** Progressive 3-tier curriculum covering Basics (local/centralized/distributed VCS, Git vs. remote hosts, CLI navigation, `init`/`clone`/`status`/`add`/`commit`/`diff`/`push`/`pull`), Intermediate (branching, fast-forward vs. 3-way merge, conflict resolution, `log`, `--amend`, `restore`/`revert`, PRs, GitFlow/GitHub Flow/TBD), and Advanced (interactive rebase, `stash`, `reset`/`reflog`, `cherry-pick`, `clean`, GitLab CI/CD & Bitbucket Pipelines, branch protection, `CODEOWNERS`, signed commits, and AI-assisted security remediation). | [6. Version Control](./6.%20Version%20Control/) |
+
 ---
 
 ## Chapter 4: Summary and Next Steps
 
-### 4.1 Quick Summary (7 Points)
-1. The curriculum is divided into six major phases: **Core Fundamentals**, **Networking**, **Cloud Infrastructure**, **SRE/DevOps**, **Microsoft 365**, and **PowerShell Automation**.
+### 4.1 Quick Summary (8 Points)
+1. The curriculum is divided into seven major phases: **Core Fundamentals**, **Networking**, **Cloud Infrastructure**, **SRE/DevOps**, **Microsoft 365**, **PowerShell Automation**, and **Version Control**.
 2. **Phase 1** builds the foundation of how computers and operating systems work.
 3. **Phase 2** covers networking from basic concepts to advanced architectures, plus hands-on commands and real-time troubleshooting.
 4. **Phase 3** scales those computers up into massive, virtualized cloud data centers.
 5. **Phase 4** introduces the automation and cultural practices to manage these systems safely.
 6. **Phase 5** covers Microsoft 365 administration end-to-end — from basic productivity apps and licensing through enterprise identity management, security (Zero Trust, Defender), compliance (Purview), and real-world troubleshooting.
 7. **Phase 6** equips engineers with production-grade PowerShell automation, scripting, and autonomous self-healing capabilities across hybrid environments.
+8. **Phase 7** establishes source-control mastery with Git, collaborative Pull Request workflows, automated DevSecOps CI/CD pipelines, and enterprise governance.
 
 ### 4.2 Your Next Step
 Begin your journey by clicking on **[Module 1: Computer Fundamentals](./1.%20Fundamentals/1.%20Computer_Fundamentals/)**. Happy studying!

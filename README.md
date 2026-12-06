@@ -24,7 +24,7 @@ Already know the symptom? Use the **[Troubleshooting Index](./Troubleshooting_In
 
 ## 📚 The Modules
 
-The curriculum is divided into six progressive phases. Click on any module to start studying!
+The curriculum is divided into seven progressive phases. Click on any module to start studying!
 
 ### Phase 1: Core Engineering Fundamentals
 Understand the physical and logical foundations of modern computing.
@@ -57,6 +57,10 @@ Master the world's most deployed cloud productivity and identity platform.
 ### Phase 6: PowerShell Automation & Scripting
 Build safe, repeatable administration and operations automation.
 * ⚡ **[Module 14: PowerShell Automation](./5.%20PowerShell_Automation/README.md)** — Object pipelines, error handling, Graph automation, concurrent operations, and a dedicated operations troubleshooting playbook.
+
+### Phase 7: Version Control & Collaborative Engineering
+Master Git workflows from foundational commands to enterprise DevSecOps governance.
+* 🌿 **[Module 15: Version Control](./6.%20Version%20Control/README.md)** — VCS architectures, Git lifecycle, branching, merge conflict resolution, interactive rebase, CI/CD pipelines, and enterprise repository governance.
 
 ---
 
