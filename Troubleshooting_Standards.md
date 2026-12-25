@@ -134,4 +134,4 @@ Before merging a documentation change, confirm:
 - [ ] An escalation path states what evidence to include.
 - [ ] Relative links and Markdown fences pass the repository documentation check.
 
-See the [Troubleshooting Index](./Troubleshooting_Index.md) to locate the relevant guide from a symptom, and begin unfamiliar incidents with the [Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md).
+See the [Troubleshooting Index](./Troubleshooting_Index.md) to locate the relevant guide from a symptom, and begin unfamiliar incidents with the [Troubleshooting Foundations field guide](./01_Fundamentals/5.%20Troubleshooting_Foundations.md).

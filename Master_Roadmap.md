@@ -1,174 +1,165 @@
-# Comprehensive Roadmap: Cloud Infrastructure, SRE & DevOps
+# Master Curriculum Roadmap — IT Operations, Cloud, SRE, DevOps & M365
 
-> **"A journey of a thousand miles begins with a single step. This is your map."**
+<div align="center">
 
----
+[🏠 Repository Home](./README.md) · [🧭 Symptom Index](./Troubleshooting_Index.md) · [🛠️ Troubleshooting Labs](./09_IT_Troubleshooting/README.md) · [📜 Documentation Standard](./Troubleshooting_Standards.md)
 
-## Chapter 1: Introduction to the Learning Journey
+</div>
 
-Welcome to the **Complete Mastery Curriculum**. This document serves as your master syllabus and roadmap. Instead of overwhelming you with a single massive book, we have broken down your education into **digestible, textbook-style modules** across seven phases.
-
-Each module builds perfectly on the last. By following this roadmap, you will transition from understanding the basic components of a computer to deploying modern, highly reliable applications on global cloud infrastructure.
-
-When a system does not behave as expected, use the **[Troubleshooting Foundations field guide](./1.%20Fundamentals/5.%20Troubleshooting_Foundations.md)** before moving to a specialist scenario. It supplies the common safety checks, scope questions, and escalation criteria used throughout the curriculum.
-
-Use the **[Troubleshooting Index](./Troubleshooting_Index.md)** to find a guide from a symptom. New scenarios follow the **[Troubleshooting Documentation Standard](./Troubleshooting_Standards.md)**, including explicit safety, verification, and escalation requirements.
+> **"A journey of a thousand miles begins with a single step. This is your end-to-end map from bare-metal computing to enterprise cloud operations."**
 
 ---
 
-## Chapter 2: The Roadmap Diagrams
+## Chapter 1: How to Navigate This Roadmap
 
-### Phase 1: Core Engineering Fundamentals
-Your journey starts at the physical and logical foundations of computing.
+This curriculum is structured into **9 progressive phases** designed to take you from foundational computing concepts to production infrastructure engineering, Microsoft 365 administration, PowerShell automation, DevSecOps version control, and real-world incident response.
 
-```text
- ┌──────────────────┐       ┌──────────────────┐
- │     Module 1     │       │     Module 2     │
- │ Computer         │ ────▶ │ Operating        │
- │ Fundamentals     │       │ Systems          │
- └──────────────────┘       └──────────────────┘
-```
+> [!IMPORTANT]
+> **Incident Response Rule:** Whenever something breaks during labs or production work, begin with **[Troubleshooting Foundations](./01_Fundamentals/5.%20Troubleshooting_Foundations.md)** and the **[Symptom Index](./Troubleshooting_Index.md)**. Every scenario follows the **[Troubleshooting Documentation Standard](./Troubleshooting_Standards.md)**.
 
-### Phase 2: Networking
-Understanding how computers communicate and how the internet is built — from theory to hands-on commands.
+---
 
-```text
- ┌──────────────────┐       ┌──────────────────┐
- │     Module 3     │       │     Module 4     │
- │ Networking       │ ────▶ │ Networking       │
- │ Basics           │       │ Intermediate     │
- └──────────────────┘       └──────────────────┘
-          │                          │
-          └──────────┬───────────────┘
-                     ▼
- ┌──────────────────┐       ┌──────────────────┐
- │     Module 5     │       │     Module 6     │
- │ Networking       │ ────▶ │ Networking       │
- │ Advanced         │       │ Commands         │
- └──────────────────┘       └──────────────────┘
-```
+## Chapter 2: End-to-End Dependency Map
 
-### Phase 3: Cloud & IT Infrastructure
-Once you understand the basics, we zoom out to see how the world builds massive data centers.
-
-```text
-                            ┌──────────────────┐
-                            │     Module 7     │
-                    ┌─────▶ │ Cloud Computing  │
-                    │       │ Fundamentals     │
-                    │       └──────────────────┘
-                    │                │
-                    │                ▼
-                    │       ┌──────────────────┐
-     (From Module 6)│       │     Module 8     │
-                    └────── │ Cloud Platforms  │
-                            │ AWS/GCP/Azure    │
-                            └──────────────────┘
-```
-
-### Phase 4: Advanced Engineering Methodologies (SRE & DevOps)
-Finally, you learn how to automate, scale, and maintain these global systems reliably.
-
-```text
-                            ┌──────────────────┐
-                            │     Module 9     │
-                    ┌─────▶ │ Site Reliability │
-                    │       │ Engineering      │
-                    │       └──────────────────┘
-                    │                │
-                    │                ▼
-                    │       ┌──────────────────┐
-     (From Module 8)│       │    Module 10     │
-                    └────── │ DevOps           │
-                            │ Methodologies    │
-                            └──────────────────┘
-```
-
-### Phase 5: Microsoft 365 — Administration, Security & Automation
-Master the world's most widely deployed cloud productivity and identity platform.
-
-```text
- ┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
- │    Module 11     │       │    Module 12     │       │    Module 13     │
- │ M365 Basics      │ ────▶ │ M365             │ ────▶ │ M365 Advanced    │
- │ (Ecosystem,      │       │ Intermediate     │       │ (Security, Zero  │
- │  Licensing,      │       │ (Entra ID,       │       │  Trust, Graph    │
- │  Productivity)   │       │  Exchange,       │       │  API, Hybrid,    │
- │                  │       │  Intune)         │       │  DR & Automation)│
- └──────────────────┘       └──────────────────┘       └──────────────────┘
+```mermaid
+flowchart TD
+    P1["Phase 01: Core Fundamentals<br/>Hardware · OS · Internet · Comms · Safe Triage"] --> P2["Phase 02: Operating Systems Deep Dive<br/>Windows · Linux · UNIX · macOS · RTOS · Resilience"]
+    P1 --> P3["Phase 03: Networking<br/>Basics -> Intermediate -> Advanced -> CLI -> Triage"]
+    P2 --> P6["Phase 06: Microsoft 365<br/>Entra ID · Exchange · Intune · Defender · Purview"]
+    P3 --> P4["Phase 04: Cloud Infrastructure<br/>IaaS/PaaS/SaaS · AWS · Azure · GCP"]
+    P4 --> P5["Phase 05: SRE & DevOps<br/>SLOs · Golden Signals · CI/CD · IaC"]
+    P6 --> P7["Phase 07: PowerShell Automation<br/>Pipeline -> Bulk M365 -> Graph Batch & Watchdogs"]
+    P5 --> P8["Phase 08: Version Control<br/>Git Basics -> Collaboration -> DevSecOps CI/CD"]
+    P7 --> P8
+    P2 --> P9["Phase 09: IT Troubleshooting Labs<br/>Interactive Training Labs & 30 Incident Playbooks"]
+    P3 --> P9
+    P6 --> P9
 ```
 
 ---
 
-## Chapter 3: The Curriculum Modules
+## Chapter 3: Phase-by-Phase Curriculum & Progress Tracker
 
-Here are the direct links to your textbook chapters. **Click on any module to open it and begin studying.**
-
-### Phase 1: Core Engineering Fundamentals
-
-| Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 1** | **Computer Fundamentals:** Explains CPU, RAM, Von Neumann architecture, and binary. | [1. Computer_Fundamentals](./1.%20Fundamentals/1.%20Computer_Fundamentals/) |
-| ✅ | **Module 2** | **Operating Systems:** Deep dive into kernels, Linux, processes, and memory management. | [2. Operating_Systems](./1.%20Fundamentals/2.%20Operating_Systems/) |
-
-### Phase 2: Networking
+<details open>
+<summary>✅ <strong>Phase 01: Core Engineering Fundamentals</strong> (5 Modules + Hub)</summary>
 
 | Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 3** | **Networking Basics:** Network types, topologies, devices, IP addressing, and the OSI model overview. | [1. Networking_Basics.md](./2.%20Networking/1.%20Networking_Basics.md) |
-| ✅ | **Module 4** | **Networking Intermediate:** Deep dive into each OSI layer, TCP/IP internals, subnetting, DNS, and DHCP. | [2. Networking_Intermediate.md](./2.%20Networking/2.%20Networking_Intermediate.md) |
-| ✅ | **Module 5** | **Networking Advanced:** SDN, network automation, load balancing, CDNs, zero trust security, and cloud networking. | [3. Networking_Advanced.md](./2.%20Networking/3.%20Networking_Advanced.md) |
-| ✅ | **Module 6** | **Networking Commands Reference:** Comprehensive guide to 40+ essential networking commands — from `ping` to `tcpdump` to kernel tuning — with real-world scenarios. | [4. Networking_Commands_Reference.md](./2.%20Networking/4.%20Networking_Commands_Reference.md) |
-| ✅ | **Module 6.1** | **Networking Troubleshooting:** Real-time enterprise diagnostic cases: DNS failures, rogue DHCP, VLAN/trunking errors, routing loops, VPN flapping, and bandwidth throttling. | [5. Networking_Troubleshooting.md](./2.%20Networking/5.%20Networking_Troubleshooting.md) |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 1 overview, learning flow & mastery checklist | [01_Fundamentals/README.md](./01_Fundamentals/README.md) |
+| ✅ | **Module 1.1** | **Computer Fundamentals:** IPO cycle, CPU/ALU/CU, Von Neumann architecture, RAM & binary | [1. Computer_Fundamentals.md](./01_Fundamentals/1.%20Computer_Fundamentals.md) |
+| ✅ | **Module 1.2** | **Operating Systems Theory:** Kernels, process scheduling, virtual memory, paging & file systems | [2. Operating_Systems.md](./01_Fundamentals/2.%20Operating_Systems.md) |
+| ✅ | **Module 1.3** | **Internet & Its Components:** Network of networks, Internet vs. WWW, ISPs, DNS & routing fabric | [3. Internet_and_Components.md](./01_Fundamentals/3.%20Internet_and_Components.md) |
+| ✅ | **Module 1.4** | **Computer Communications:** Data transmission elements, media, modulation, switching & protocols | [4. Computer_Communications.md](./01_Fundamentals/4.%20Computer_Communications.md) |
+| ✅ | **Module 1.5** | **Troubleshooting Foundations:** Safe 5-minute intake, data protection & escalation rules | [5. Troubleshooting_Foundations.md](./01_Fundamentals/5.%20Troubleshooting_Foundations.md) |
 
-### Phase 3: Cloud & IT Infrastructure
+</details>
 
-| Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 7** | **Cloud Computing Fundamentals:** Data centers, Virtual Machines vs Containers, High Availability (HA), and IaaS/PaaS/SaaS. | [5. Cloud_Computing_Fundamentals.md](./5.%20Cloud_Computing_Fundamentals.md) |
-| ✅ | **Module 8** | **Cloud Platforms (AWS, GCP, Azure):** A translation guide across the Big Three for compute, storage, networking, and databases. | [6. Cloud_Platforms_AWS_GCP_Azure.md](./6.%20Cloud_Platforms_AWS_GCP_Azure.md) |
+<details open>
+<summary>✅ <strong>Phase 02: Operating Systems — Architecture, Internals & Diagnostics</strong> (11 Guides + Hub)</summary>
 
-### Phase 4: Advanced Engineering Methodologies
+| Status | Platform | Study Notes | Troubleshooting Guide |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Phase Hub** | [02_Operating_Systems/README.md](./02_Operating_Systems/README.md) | [Operations_Resilience_Troubleshooting.md](./02_Operating_Systems/Operations_Resilience_Troubleshooting.md) |
+| ✅ | **Windows** | [Windows_Operating_System.md](./02_Operating_Systems/Windows/Windows_Operating_System.md) · [Server vs Desktop](./02_Operating_Systems/Windows/Windows_Server_vs_Desktop.md) | [Windows_Troubleshooting.md](./02_Operating_Systems/Windows/Windows_Troubleshooting.md) |
+| ✅ | **Linux** | [Linux_Operating_System.md](./02_Operating_Systems/Linux/Linux_Operating_System.md) | [Linux_Troubleshooting.md](./02_Operating_Systems/Linux/Linux_Troubleshooting.md) |
+| ✅ | **UNIX** | [UNIX_Operating_System.md](./02_Operating_Systems/UNIX/UNIX_Operating_System.md) | [UNIX_Troubleshooting.md](./02_Operating_Systems/UNIX/UNIX_Troubleshooting.md) |
+| ✅ | **macOS** | [macOS_Operating_System.md](./02_Operating_Systems/macOS/macOS_Operating_System.md) | [macOS_Troubleshooting.md](./02_Operating_Systems/macOS/macOS_Troubleshooting.md) |
+| ✅ | **Other OS / RTOS** | [Other_Operating_Systems.md](./02_Operating_Systems/Other_Operating_Systems/Other_Operating_Systems.md) | [Other_OS_Troubleshooting.md](./02_Operating_Systems/Other_Operating_Systems/Other_OS_Troubleshooting.md) |
 
-| Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 9** | **Site Reliability Engineering (SRE):** Toil, Error Budgets, SLI/SLO/SLA, and the Four Golden Signals. | [7. Site_Reliability_Engineering.md](./7.%20Site_Reliability_Engineering.md) |
-| ✅ | **Module 10** | **DevOps Methodologies:** CI/CD pipelines, Infrastructure as Code (IaC), Blue-Green, and Canary deployments. | [8. DevOps_Methodologies.md](./8.%20DevOps_Methodologies.md) |
+</details>
 
-### Phase 5: Microsoft 365 — Administration, Security & Automation
-
-| Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 11** | **M365 Basics:** M365 ecosystem, SaaS model, licensing tiers, core productivity apps, Teams & SharePoint fundamentals, user account management, and admin center navigation. | [1. M365_Basics.md](./3.%20Microsoft%20365/1.%20M365_Basics.md) |
-| ✅ | **Module 12** | **M365 Intermediate:** Microsoft Entra ID, directory sync (Entra Connect), Conditional Access, Exchange Online administration, SharePoint/OneDrive management, Teams policies, Intune endpoint management, and PowerShell for M365. | [2. M365_Intermediate.md](./3.%20Microsoft%20365/2.%20M365_Intermediate.md) |
-| ✅ | **Module 13** | **M365 Advanced:** Zero Trust architecture, Defender suite (Office 365, Endpoint, Identity, Cloud Apps), PIM, Purview (DLP, Sensitivity Labels, Retention, eDiscovery), Graph API automation, hybrid Exchange, migrations, and disaster recovery. | [3. M365_Advanced.md](./3.%20Microsoft%20365/3.%20M365_Advanced.md) |
-| ✅ | **Module 13.1** | **M365 Troubleshooting:** Enterprise diagnostic scenarios: Exchange mail flow bottlenecks, Entra Connect sync collisions, Teams call quality/jitter, SharePoint permission sprawl, and OneDrive sync locks. | [4. M365_Troubleshooting.md](./3.%20Microsoft%20365/4.%20M365_Troubleshooting.md) |
-
-### Phase 6: PowerShell Automation & Scripting
+<details open>
+<summary>✅ <strong>Phase 03: Networking — Theory, Commands & Enterprise Diagnostics</strong> (5 Modules + Hub)</summary>
 
 | Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 14** | **PowerShell Automation & Scripting:** Progressive 3-tier enterprise automation curriculum: Beginner (.NET object pipeline, Test-NetConnection, M365 license audits), Intermediate (error handling, socket port scanning, bulk provisioning, mailbox auditing), and Advanced (multi-threaded runspaces, direct Graph REST API batching, pktmon packet capture, self-healing watchdogs). | [5. PowerShell_Automation](./5.%20PowerShell_Automation/) |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 3 hub & OSI layer triage quick-reference | [03_Networking/README.md](./03_Networking/README.md) |
+| ✅ | **Module 3.1** | **Networking Basics:** Network types, topologies, devices, IPv4 addressing & OSI overview | [1. Networking_Basics.md](./03_Networking/1.%20Networking_Basics.md) |
+| ✅ | **Module 3.2** | **Networking Intermediate:** OSI deep dive, encapsulation, TCP/IP, subnetting (CIDR/VLSM), IPv6, DNS & DHCP | [2. Networking_Intermediate.md](./03_Networking/2.%20Networking_Intermediate.md) |
+| ✅ | **Module 3.3** | **Networking Advanced:** SDN, automation, load balancing, CDNs, Zero Trust & cloud networking | [3. Networking_Advanced.md](./03_Networking/3.%20Networking_Advanced.md) |
+| ✅ | **Module 3.4** | **Commands Reference:** 40+ commands (`ping`, `mtr`, `ss`, `tcpdump`, `curl`, `dig`, tuning) | [4. Networking_Commands_Reference.md](./03_Networking/4.%20Networking_Commands_Reference.md) |
+| ✅ | **Module 3.5** | **Enterprise Troubleshooting:** DNS chains, rogue DHCP, VLAN/trunk errors, routing loops, VPN & MTU | [5. Networking_Troubleshooting.md](./03_Networking/5.%20Networking_Troubleshooting.md) |
 
-### Phase 7: Version Control & Collaborative Engineering
+</details>
+
+<details open>
+<summary>✅ <strong>Phase 04: Cloud & IT Infrastructure</strong> (2 Guides + Hub)</summary>
 
 | Status | Module | Description | Link |
-|--------|--------|-------------|------|
-| ✅ | **Module 15** | **Version Control (Git, Collaboration & Enterprise DevSecOps):** Progressive 3-tier curriculum covering Basics (local/centralized/distributed VCS, Git vs. remote hosts, CLI navigation, `init`/`clone`/`status`/`add`/`commit`/`diff`/`push`/`pull`), Intermediate (branching, fast-forward vs. 3-way merge, conflict resolution, `log`, `--amend`, `restore`/`revert`, PRs, GitFlow/GitHub Flow/TBD), and Advanced (interactive rebase, `stash`, `reset`/`reflog`, `cherry-pick`, `clean`, GitLab CI/CD & Bitbucket Pipelines, branch protection, `CODEOWNERS`, signed commits, and AI-assisted security remediation). | [6. Version Control](./6.%20Version%20Control/) |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 4 hub & AWS/Azure/GCP quick mapping | [04_Cloud_Infrastructure/README.md](./04_Cloud_Infrastructure/README.md) |
+| ✅ | **Module 4.1** | **Cloud Computing Fundamentals:** IaaS/PaaS/SaaS/Serverless, shared responsibility, RPO/RTO & restore tests | [1. Cloud_Computing_Fundamentals.md](./04_Cloud_Infrastructure/1.%20Cloud_Computing_Fundamentals.md) |
+| ✅ | **Module 4.2** | **Cloud Platforms (AWS, Azure, GCP):** Cross-cloud translation, security/route conflicts, 502/503/504 & hybrid BGP | [2. Cloud_Platforms_AWS_GCP_Azure.md](./04_Cloud_Infrastructure/2.%20Cloud_Platforms_AWS_GCP_Azure.md) |
+
+</details>
+
+<details open>
+<summary>✅ <strong>Phase 05: Site Reliability Engineering (SRE) & DevOps</strong> (2 Guides + Hub)</summary>
+
+| Status | Module | Description | Link |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 5 hub & continuous reliability loop | [05_SRE_and_DevOps/README.md](./05_SRE_and_DevOps/README.md) |
+| ✅ | **Module 5.1** | **Site Reliability Engineering:** SLIs/SLOs/SLAs, error budgets, toil, Golden Signals & postmortems | [1. Site_Reliability_Engineering.md](./05_SRE_and_DevOps/1.%20Site_Reliability_Engineering.md) |
+| ✅ | **Module 5.2** | **DevOps Methodologies:** CI/CD evidence, IaC drift safety, Canary/Blue-Green & safe rollbacks | [2. DevOps_Methodologies.md](./05_SRE_and_DevOps/2.%20DevOps_Methodologies.md) |
+
+</details>
+
+<details open>
+<summary>✅ <strong>Phase 06: Microsoft 365 — Administration, Security & Diagnostics</strong> (4 Modules + Hub)</summary>
+
+| Status | Module | Description | Link |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 6 hub & M365 diagnostic triangle | [06_Microsoft_365/README.md](./06_Microsoft_365/README.md) |
+| ✅ | **Module 6.1** | **M365 Basics:** SaaS, licensing tiers, productivity apps, Teams/SharePoint & user admin | [1. M365_Basics.md](./06_Microsoft_365/1.%20M365_Basics.md) |
+| ✅ | **Module 6.2** | **M365 Intermediate:** Entra ID, Entra Connect, Conditional Access, Exchange, Intune & PowerShell | [2. M365_Intermediate.md](./06_Microsoft_365/2.%20M365_Intermediate.md) |
+| ✅ | **Module 6.3** | **M365 Advanced:** Zero Trust, Defender suite, PIM, Purview, Graph API, hybrid & DR | [3. M365_Advanced.md](./06_Microsoft_365/3.%20M365_Advanced.md) |
+| ✅ | **Module 6.4** | **M365 Troubleshooting:** Mail-flow throttling, sync collisions, Teams jitter & SharePoint/OneDrive | [4. M365_Troubleshooting.md](./06_Microsoft_365/4.%20M365_Troubleshooting.md) |
+
+</details>
+
+<details open>
+<summary>✅ <strong>Phase 07: PowerShell Automation & Scripting</strong> (4 Modules + Hub)</summary>
+
+| Status | Module | Description | Link |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 7 hub & capability matrix | [07_PowerShell_Automation/README.md](./07_PowerShell_Automation/README.md) |
+| ✅ | **Tier 1** | **PowerShell Beginner:** Object pipeline, `Get-Member`, `Test-NetConnection` & M365 audits | [1. PowerShell_Beginner.md](./07_PowerShell_Automation/1.%20PowerShell_Beginner.md) |
+| ✅ | **Tier 2** | **PowerShell Intermediate:** Error handling, `Write-Log`, socket scans & CSV bulk provisioning | [2. PowerShell_Intermediate.md](./07_PowerShell_Automation/2.%20PowerShell_Intermediate.md) |
+| ✅ | **Tier 3** | **PowerShell Advanced:** Multi-threaded runspaces, Graph `$batch`, `pktmon` & watchdogs | [3. PowerShell_Advanced.md](./07_PowerShell_Automation/3.%20PowerShell_Advanced.md) |
+| ✅ | **Playbook** | **PowerShell Troubleshooting:** Execution policy, remoting, secrets & idempotent automation | [4. PowerShell_Troubleshooting.md](./07_PowerShell_Automation/4.%20PowerShell_Troubleshooting.md) |
+
+</details>
+
+<details open>
+<summary>✅ <strong>Phase 08: Version Control — Git, Collaboration & DevSecOps</strong> (3 Modules + Hub)</summary>
+
+| Status | Module | Description | Link |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Hub** | Phase 8 hub & related engineering links | [08_Version_Control/README.md](./08_Version_Control/README.md) |
+| ✅ | **Tier 1** | **Version Control Basics:** VCS architectures, Git vs hosts, SSH/PAT & core CLI workflow | [1. Version_Control_Basics.md](./08_Version_Control/1.%20Version_Control_Basics.md) |
+| ✅ | **Tier 2** | **Version Control Intermediate:** Branch pointers, merges, conflict markers, undo matrix & PR models | [2. Version_Control_Intermediate.md](./08_Version_Control/2.%20Version_Control_Intermediate.md) |
+| ✅ | **Tier 3** | **Version Control Advanced:** Git objects, `rebase -i`, `reflog`, CI/CD, OIDC & `CODEOWNERS` | [3. Version_Control_Advanced.md](./08_Version_Control/3.%20Version_Control_Advanced.md) |
+
+</details>
+
+<details open>
+<summary>🚧 <strong>Phase 09: IT Troubleshooting Labs & Incident Playbooks</strong> (31+ Real-World Cases)</summary>
+
+| Status | Track | Description | Link |
+| :---: | :--- | :--- | :--- |
+| ✅ | **Unified Hub** | Central directory for training labs, playbooks, index & standards | [09_IT_Troubleshooting/README.md](./09_IT_Troubleshooting/README.md) |
+| 🚧 | **Interactive Training** | 12-module IT Admin Training Simulator (`1 / 34` M365 cases live + `.docx` companion) | [Interactive_Training/README.md](./09_IT_Troubleshooting/Interactive_Training/README.md) |
+| ✅ | **M365 Playbooks** | 9 corporate Microsoft 365 incident resolution playbooks | [Incident_Playbooks/M365_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) |
+| ✅ | **Network Playbooks** | 11 corporate networking incident resolution playbooks | [Incident_Playbooks/Networking_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/Networking_Troubleshooting.md) |
+| ✅ | **Windows Playbooks** | 10 corporate Windows endpoint & AD incident resolution playbooks | [Incident_Playbooks/Windows_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/Windows_Troubleshooting.md) |
+
+</details>
 
 ---
 
-## Chapter 4: Summary and Next Steps
+## Chapter 4: Study Execution Checklist
 
-### 4.1 Quick Summary (8 Points)
-1. The curriculum is divided into seven major phases: **Core Fundamentals**, **Networking**, **Cloud Infrastructure**, **SRE/DevOps**, **Microsoft 365**, **PowerShell Automation**, and **Version Control**.
-2. **Phase 1** builds the foundation of how computers and operating systems work.
-3. **Phase 2** covers networking from basic concepts to advanced architectures, plus hands-on commands and real-time troubleshooting.
-4. **Phase 3** scales those computers up into massive, virtualized cloud data centers.
-5. **Phase 4** introduces the automation and cultural practices to manage these systems safely.
-6. **Phase 5** covers Microsoft 365 administration end-to-end — from basic productivity apps and licensing through enterprise identity management, security (Zero Trust, Defender), compliance (Purview), and real-world troubleshooting.
-7. **Phase 6** equips engineers with production-grade PowerShell automation, scripting, and autonomous self-healing capabilities across hybrid environments.
-8. **Phase 7** establishes source-control mastery with Git, collaborative Pull Request workflows, automated DevSecOps CI/CD pipelines, and enterprise governance.
-
-### 4.2 Your Next Step
-Begin your journey by clicking on **[Module 1: Computer Fundamentals](./1.%20Fundamentals/1.%20Computer_Fundamentals/)**. Happy studying!
+- [ ] Complete **Phases 01–03** to establish rock-solid hardware, OS, and networking instincts.
+- [ ] Complete **Phases 04–05** to bridge on-premises infrastructure into multi-cloud, SRE, and DevOps practices.
+- [ ] Complete **Phases 06–08** to automate Microsoft 365 and enterprise operations under strict Git governance.
+- [ ] Drill real-world tickets in **Phase 09** ([Interactive Training](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) and [Incident Playbooks](./09_IT_Troubleshooting/Incident_Playbooks/README.md)).
