@@ -1,8 +1,8 @@
 {
-  "url": "http://127.0.0.1:61417/mcp",
-  "port": 61417,
-  "token": "4b647633b042d314da7cfe293a43517e49e4df6c3230ee7e54cbded2693f57e0",
+  "url": "http://127.0.0.1:56193/mcp",
+  "port": 56193,
+  "token": "3380dc7bad120cc2b157cd8556ce3f1fa709a9eaceae5c618d53b0df17dc64cd",
   "version": "0.34.80",
-  "pid": 11280,
-  "startedAt": "2026-12-08T15:32:19.079Z"
+  "pid": 26980,
+  "startedAt": "2026-12-25T06:30:49.947Z"
 }
