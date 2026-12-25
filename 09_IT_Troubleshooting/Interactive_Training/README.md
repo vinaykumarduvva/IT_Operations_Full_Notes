@@ -10,8 +10,7 @@
 
 | Resource | Format | Description | Link |
 | :--- | :--- | :--- | :--- |
-| **M365 Troubleshooting Lab** | Interactive Markdown | Case-driven L1 → L2 training simulation with collapsible toggles, Mermaid decision tree, ServiceNow ticket, interview mode & 7-question quiz | [M365_Troubleshooting.md](./M365_Troubleshooting.md) |
-| **M365 Training Document** | Word (`.docx`) | Offline/printable Word companion for Module 1 | [1. M365_Troubleshooting.docx](./1.%20M365_Troubleshooting.docx) |
+| **M365 Troubleshooting Lab** | Interactive Markdown | Case-driven L1 → L2 training simulation with collapsible toggles, Mermaid decision trees, ServiceNow tickets, interview mode & quizzes (Cases 01–04 live) | [M365_Troubleshooting.md](./M365_Troubleshooting.md) |
 
 ---
 
@@ -30,9 +29,12 @@ flowchart LR
 <details open>
 <summary>📋 Module Progress & Case Syllabus</summary>
 
-- **01 · Microsoft 365 Administration** (`1 / 34` cases documented — [Open Lab](./M365_Troubleshooting.md))
+- **01 · Microsoft 365 Administration** (`4 / 34` cases documented — [Open Lab](./M365_Troubleshooting.md))
   - [x] **Case 01:** Outlook Desktop Application Is Not Opening (`INC0001001` — Classic Outlook, Safe Mode & COM Add-in isolation)
-  - [ ] **Cases 02–12:** Level 1 Beginner (Send/Receive, Password loop, Offline mode, Quota, Reset, Activation, Teams, OneDrive, SharePoint, Licensing)
+  - [x] **Case 02:** Outlook Is Unable to Send or Receive Emails (`INC0001002` — Network/OWA isolation, Work Offline, Quotas & Message Trace)
+  - [x] **Case 03:** Outlook Repeatedly Asks for a Password (`INC0001003` — Entra Sign-In Logs, `AADSTS` Codes, WAM & Credential Manager)
+  - [x] **Case 04:** Outlook Displays Disconnected or Cannot Connect (`INC0001004` — VLAN/Proxy/Firewall `TCP 443`, Autodiscover & Connectivity Test)
+  - [ ] **Cases 05–12:** Level 1 Beginner (Profile/OST corruption, Mailbox quota, Reset, Activation, Teams, OneDrive, SharePoint, Licensing)
   - [ ] **Cases 13–24:** Level 2 Intermediate (Profiles, OST sync, Shared mailboxes, Permissions, Distribution lists, Message Trace, Quarantine, External sharing)
   - [ ] **Cases 25–34:** Level 3 Advanced (Mail flow rules, SPF/DKIM/DMARC, NDRs, Connectors, Retention/eDiscovery, Dynamic groups, Hybrid, Outages)
 - **02–12 · Upcoming Modules:** Entra ID · Intune & Autopilot · Defender & Patching · Networking · Firewalls & VPN · Windows Server & AD · Windows Endpoints · Virtualization · Cloud Infrastructure · Linux & macOS · Enterprise IT Operations

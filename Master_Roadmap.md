@@ -143,12 +143,12 @@ flowchart TD
 </details>
 
 <details open>
-<summary>🚧 <strong>Phase 09: IT Troubleshooting Labs & Incident Playbooks</strong> (31+ Real-World Cases)</summary>
+<summary>🚧 <strong>Phase 09: IT Troubleshooting Labs & Incident Playbooks</strong> (34+ Real-World Cases)</summary>
 
 | Status | Track | Description | Link |
 | :---: | :--- | :--- | :--- |
 | ✅ | **Unified Hub** | Central directory for training labs, playbooks, index & standards | [09_IT_Troubleshooting/README.md](./09_IT_Troubleshooting/README.md) |
-| 🚧 | **Interactive Training** | 12-module IT Admin Training Simulator (`1 / 34` M365 cases live + `.docx` companion) | [Interactive_Training/README.md](./09_IT_Troubleshooting/Interactive_Training/README.md) |
+| 🚧 | **Interactive Training** | 12-module IT Admin Training Simulator (`4 / 34` M365 cases live) | [Interactive_Training/README.md](./09_IT_Troubleshooting/Interactive_Training/README.md) |
 | ✅ | **M365 Playbooks** | 9 corporate Microsoft 365 incident resolution playbooks | [Incident_Playbooks/M365_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) |
 | ✅ | **Network Playbooks** | 11 corporate networking incident resolution playbooks | [Incident_Playbooks/Networking_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/Networking_Troubleshooting.md) |
 | ✅ | **Windows Playbooks** | 10 corporate Windows endpoint & AD incident resolution playbooks | [Incident_Playbooks/Windows_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/Windows_Troubleshooting.md) |

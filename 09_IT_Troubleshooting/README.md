@@ -23,7 +23,7 @@ flowchart TD
 
 | Resource | Purpose | Scope | Link |
 | :--- | :--- | :--- | :--- |
-| **Interactive Training Labs** | Guided simulated tickets with quick checks, collapsible answers, ServiceNow templates, interview drills & quizzes | M365 Case 01/34 live + 12-module training syllabus + `.docx` companion | [Interactive_Training/README.md](./Interactive_Training/README.md) |
+| **Interactive Training Labs** | Guided simulated tickets with quick checks, collapsible answers, ServiceNow templates, interview drills & quizzes | M365 Cases 01–04 / 34 live + 12-module training syllabus | [Interactive_Training/README.md](./Interactive_Training/README.md) |
 | **Incident Playbooks** | 30 step-by-step corporate incident resolution cases across M365, Networking, and Windows | 9 M365 + 11 Networking + 10 Windows cases | [Incident_Playbooks/README.md](./Incident_Playbooks/README.md) |
 
 ---

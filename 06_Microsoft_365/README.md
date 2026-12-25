@@ -32,6 +32,6 @@ flowchart LR
 
 ## Hands-On M365 Troubleshooting Labs
 
-- **Interactive Training Course (Case 01 / 34):** [Interactive M365 Troubleshooting Lab](../09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md)
+- **Interactive Training Course (Cases 01–04 / 34):** [Interactive M365 Troubleshooting Lab](../09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md)
 - **9 Real-World Support Incidents:** [M365 Incident Playbooks](../09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md)
 - **M365 Graph & Bulk Automation:** [Phase 7: PowerShell Automation](../07_PowerShell_Automation/README.md)

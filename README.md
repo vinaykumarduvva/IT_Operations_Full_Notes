@@ -6,7 +6,7 @@
 
 [![Curriculum](https://img.shields.io/badge/Curriculum-9%20Phases-2563EB?style=for-the-badge)](./Master_Roadmap.md)
 [![Docs](https://img.shields.io/badge/Knowledge%20Base-56%20Markdown%20Docs-059669?style=for-the-badge)](#interactive-repository-explorer)
-[![Playbooks](https://img.shields.io/badge/Troubleshooting-31%2B%20Real%20Cases-D97706?style=for-the-badge)](./09_IT_Troubleshooting/README.md)
+[![Playbooks](https://img.shields.io/badge/Troubleshooting-34%2B%20Real%20Cases-D97706?style=for-the-badge)](./09_IT_Troubleshooting/README.md)
 [![Validation](https://img.shields.io/badge/Docs%20CI-Automated%20Check-7C3AED?style=for-the-badge)](./.github/workflows/documentation.yml)
 
 [🗺️ Master Roadmap](./Master_Roadmap.md) · [📂 Directory Explorer](#interactive-repository-explorer) · [🎯 Learning Tracks](#choose-your-learning-track) · [🧭 Symptom Index](./Troubleshooting_Index.md) · [🛠️ Troubleshooting Labs](./09_IT_Troubleshooting/README.md)
@@ -98,7 +98,7 @@ Expand the track that matches your current goal and check off modules as you pro
 | **06** | `06_Microsoft_365/` | Licensing, Entra ID, Exchange, Teams, Intune, Defender, Purview, Graph API & enterprise triage | [Open Phase 06](./06_Microsoft_365/README.md) |
 | **07** | `07_PowerShell_Automation/` | Object pipeline, error handling, bulk M365 provisioning, runspaces, Graph `$batch` & `pktmon` | [Open Phase 07](./07_PowerShell_Automation/README.md) |
 | **08** | `08_Version_Control/` | Git fundamentals, DAG branching, conflict resolution, `rebase -i`, `reflog` & DevSecOps CI/CD | [Open Phase 08](./08_Version_Control/README.md) |
-| **09** | `09_IT_Troubleshooting/` | **Interactive M365 Training Lab** (Case 01/34 + `.docx`) & **30 Real-World Incident Playbooks** | [Open Phase 09](./09_IT_Troubleshooting/README.md) |
+| **09** | `09_IT_Troubleshooting/` | **Interactive M365 Training Lab** (Cases 01–04 / 34) & **30 Real-World Incident Playbooks** | [Open Phase 09](./09_IT_Troubleshooting/README.md) |
 
 ---
 
@@ -199,8 +199,7 @@ Click any folder below to expand and jump straight to any file in the repository
 - [README.md](./09_IT_Troubleshooting/README.md) — Unified Troubleshooting Hub
 - **Interactive Training Labs:**
   - [Interactive_Training/README.md](./09_IT_Troubleshooting/Interactive_Training/README.md) — 12-Module Simulator Hub
-  - [Interactive_Training/M365_Troubleshooting.md](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) — Case 01 / 34 Live Simulation (`INC0001001`, Quiz & Interview Mode)
-  - [Interactive_Training/1. M365_Troubleshooting.docx](./09_IT_Troubleshooting/Interactive_Training/1.%20M365_Troubleshooting.docx) — Word Companion Document
+  - [Interactive_Training/M365_Troubleshooting.md](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) — Cases 01–04 / 34 Live Simulations (`INC0001001`–`INC0001004`, Quizzes & Interview Mode)
 - **Real-World Incident Playbooks (30 Cases):**
   - [Incident_Playbooks/README.md](./09_IT_Troubleshooting/Incident_Playbooks/README.md) — Expandable 30-Case Directory
   - [Incident_Playbooks/M365_Troubleshooting.md](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) — 9 M365 Support Cases

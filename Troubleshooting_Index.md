@@ -67,8 +67,8 @@ flowchart LR
 
 | Symptom | Start here | Continue with |
 |---|---|---|
-| Cannot sign in, password prompt loop, or MFA notifications missing | [M365 sign-in scenario](./06_Microsoft_365/4.%20M365_Troubleshooting.md) | [Foundations](./01_Fundamentals/5.%20Troubleshooting_Foundations.md) · [M365 Playbook Cases 1, 2, 6](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) |
-| Outlook won't open, emails stuck in Outbox, or mail delayed | [Interactive Outlook Lab (Case 01)](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) | [M365 mail-flow scenarios](./06_Microsoft_365/4.%20M365_Troubleshooting.md) · [M365 intermediate](./06_Microsoft_365/2.%20M365_Intermediate.md) |
+| Cannot sign in, password prompt loop, or MFA notifications missing | [Interactive Password Loop Lab (Case 03)](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) | [M365 sign-in scenario](./06_Microsoft_365/4.%20M365_Troubleshooting.md) · [M365 Playbook Cases 1, 2, 6](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) |
+| Outlook won't open, stuck in Outbox, mail delayed, or Disconnected | [Interactive Outlook Labs (Cases 01–04)](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) | [M365 mail-flow scenarios](./06_Microsoft_365/4.%20M365_Troubleshooting.md) · [M365 intermediate](./06_Microsoft_365/2.%20M365_Intermediate.md) |
 | Cannot access shared mailbox, Teams video/meeting, SharePoint, or OneDrive | [M365 resource access](./06_Microsoft_365/4.%20M365_Troubleshooting.md) | [M365 Playbook Cases 2–5, 8–9](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md) · [M365 advanced](./06_Microsoft_365/3.%20M365_Advanced.md) |
 | Guest access, retention/eDiscovery, or hybrid migration problem | [M365 advanced scenarios](./06_Microsoft_365/4.%20M365_Troubleshooting.md) | [M365 advanced](./06_Microsoft_365/3.%20M365_Advanced.md) |
 
@@ -91,7 +91,7 @@ flowchart LR
 <details open>
 <summary>🛠️ Expand Interactive Training & 30 Incident Playbooks</summary>
 
-- **Interactive Simulator:** [09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) *(Case 01 of 34 live + [Word Companion](./09_IT_Troubleshooting/Interactive_Training/1.%20M365_Troubleshooting.docx))*
+- **Interactive Simulator:** [09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md](./09_IT_Troubleshooting/Interactive_Training/M365_Troubleshooting.md) *(Cases 01–04 of 34 live)*
 - **Incident Playbooks Directory:** [09_IT_Troubleshooting/Incident_Playbooks/README.md](./09_IT_Troubleshooting/Incident_Playbooks/README.md)
   - [Microsoft 365 Incident Playbook (9 Cases)](./09_IT_Troubleshooting/Incident_Playbooks/M365_Troubleshooting.md)
   - [Networking Incident Playbook (11 Cases)](./09_IT_Troubleshooting/Incident_Playbooks/Networking_Troubleshooting.md)
